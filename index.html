@@ -25,6 +25,16 @@
   .btn-ok:hover { background:#166f37; border-color:#166f37; }
   .btn-no { color:#b91c1c; border-color:#e7b4b4; background:#fff; }
   .btn-no:hover { background:#fff5f5; }
+  /* v0.9.176: a message to chosen PCs */
+  #msgDlg { max-width:520px; width:calc(100% - 28px); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  #msgDlg h3 { margin:0 0 6px; }
+  .msgpcs { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:6px; max-height:230px; overflow-y:auto; margin:8px 0; }
+  .msgpcs label { border:1px solid var(--line); border-radius:8px; padding:6px 8px; display:flex; gap:6px; align-items:center; font-size:13.5px; }
+  .msgpcs label.off { color:var(--muted); }
+  #msgText { width:100%; box-sizing:border-box; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:10px; }
+  .msgkind { display:flex; gap:6px; margin:8px 0; }
+  .msgkind button { flex:1; }
+  .msgkind button[aria-pressed="true"] { background:#1b3157; color:#fff; border-color:#1b3157; }
 
   .top { background:var(--navy); color:#f2f5fa; height:60px; padding:0 22px; display:flex; align-items:center; gap:12px; border-bottom:1px solid #20395f; }
   .logo { width:34px; height:34px; border-radius:9px; background:var(--gold); color:var(--navy); display:grid; place-items:center; font-weight:800; font-size:14px; }
@@ -708,6 +718,56 @@ async function shutdownPc(pc, button) {
     fastUntil = Date.now() + 90000; draw(); clearTimeout(timer); timer = setTimeout(poll, 2500);
   } catch (e) { button.disabled = false; alert("Hindi naipadala. Subukan ulit."); }
 }
+// (v0.9.176) A message that pops up on chosen PCs: one tiny Realtime Database note per PC (free), the PC's main PC picks it up
+// within ~20 seconds and the PC shows it on top until the customer presses OK.
+let msgPcs = [];
+function msgDialog() {
+  let d = document.getElementById("msgDlg");
+  if (d) return d;
+  d = el("dialog", { id: "msgDlg", "aria-labelledby": "msgDlgTitle" },
+    el("h3", { id: "msgDlgTitle" }, "Magpadala ng mensahe"),
+    el("p", { class: "empty", style: "margin:0" }, "Lalabas ito sa gitna ng screen ng PC, kahit naglalaro, hanggang pindutin ng customer ang OK."),
+    el("label", { style: "display:flex;gap:6px;align-items:center;margin-top:10px" }, el("input", { type: "checkbox", id: "msgAllPc" }), "Lahat ng PC"),
+    el("div", { class: "msgpcs", id: "msgPcList" }),
+    el("textarea", { id: "msgText", maxlength: "200", rows: "3", placeholder: "Isulat ang mensahe (hanggang 200 letra)" }),
+    el("div", { class: "msgkind" }, el("button", { type: "button", "data-k": "info", "aria-pressed": "true" }, "Paalala"), el("button", { type: "button", "data-k": "warn", "aria-pressed": "false" }, "Babala")),
+    el("p", { class: "notice", id: "msgNote", style: "display:none" }),
+    el("div", { style: "display:flex;gap:8px;justify-content:flex-end" }, el("button", { type: "button", id: "msgClose" }, "Isara"), el("button", { type: "button", class: "btn-ok", id: "msgGo" }, "Ipadala")));
+  document.body.append(d);
+  d.querySelector("#msgClose").onclick = () => d.close();
+  d.querySelector("#msgAllPc").onchange = (e) => d.querySelectorAll("#msgPcList input:not(:disabled)").forEach((c) => { c.checked = e.target.checked; });
+  d.querySelectorAll(".msgkind button").forEach((b) => { b.onclick = () => d.querySelectorAll(".msgkind button").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
+  d.querySelector("#msgGo").onclick = sendMessage;
+  return d;
+}
+function openMessage(pcs) {
+  msgPcs = pcs.filter((p) => p.id && p._shop);
+  const d = msgDialog(), list = d.querySelector("#msgPcList");
+  list.replaceChildren();
+  msgPcs.forEach((pc, i) => list.append(el("label", { class: pc.status === "offline" ? "off" : "" },
+    el("input", Object.assign({ type: "checkbox", value: String(i) }, pc.status === "offline" ? { disabled: "" } : {})), pc.name)));
+  d.querySelector("#msgAllPc").checked = false; d.querySelector("#msgText").value = ""; d.querySelector("#msgNote").style.display = "none";
+  d.showModal();
+}
+async function sendMessage() {
+  const d = msgDialog(), text = d.querySelector("#msgText").value.trim().slice(0, 200);
+  const chosen = [...d.querySelectorAll("#msgPcList input:checked")].map((c) => msgPcs[+c.value]);
+  const kind = d.querySelector('.msgkind button[aria-pressed="true"]').dataset.k, out = d.querySelector("#msgNote");
+  const say = (t, bad) => { out.textContent = t; out.className = "notice" + (bad ? " warn" : ""); out.style.display = ""; };
+  if (!text) return say("Isulat ang mensahe.", true);
+  if (!chosen.length) return say("Pumili ng kahit isang PC.", true);
+  let ok = 0;
+  for (const pc of chosen) {
+    try {
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      const r = await fetch(`${RTDB}/msgs/${uid}/${pc._shop}/${id}.json?auth=${encodeURIComponent(idToken)}`,
+        { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pc: pc.id, text, kind, at: { ".sv": "timestamp" } }) });
+      if (r.ok) ok++;
+    } catch (e) { /* counted below */ }
+  }
+  if (ok === chosen.length) say(`Naipadala sa ${ok} PC. Lalabas ito sa loob ng mga 20 segundo.`);
+  else say(`Naipadala sa ${ok} sa ${chosen.length} PC. Kung wala, i-publish ang bagong Realtime Database Rules (database.rules.json).`, true);
+}
 function pcsPage(s, label) {
   for (const [id, at] of Object.entries(shutdownSent)) if (Date.now() - at > 180000 || s.pcs.some((p) => p.id === id && p.status === "offline")) delete shutdownSent[id];
   const anySd = s.pcs.some((p) => p.sd), grid = el("div", { class: "pcgrid" });
@@ -725,7 +785,8 @@ function pcsPage(s, label) {
     grid.append(tile);
   }
   if (!s.pcs.length) grid.append(el("p", { class: "empty" }, "Wala pang PC."));
-  return el("section", { class: "block" }, el("div", { class: "pagehead" }, el("h2", { style: "margin:0" }, "Mga PC" + (label ? ` · ${label}` : "")), el("span", { class: "empty" }, `Online ${online(s)} / ${s.pcs.length}`)),
+  const msgBtn = el("button", { type: "button", class: "btn-ok msgOpen" }, "Magpadala ng mensahe"); msgBtn.onclick = () => openMessage(s.pcs);
+  return el("section", { class: "block" }, el("div", { class: "pagehead" }, el("h2", { style: "margin:0" }, "Mga PC" + (label ? ` · ${label}` : "")), el("span", { style: "display:flex;gap:10px;align-items:center" }, el("span", { class: "empty" }, `Online ${online(s)} / ${s.pcs.length}`), msgBtn)),
     ...(notice && Date.now() < notice.until && section === "pcs" ? [el("p", { class: "notice", style: "margin:10px 0 0" }, notice.text)] : []),
     ...(anySd ? [] : [el("p", { class: "notice warn", style: "margin:10px 0 0" }, "Naka-off ang shutdown mula sa dashboard. I-on sa admin page ng PC: Settings, Cloud, Shutdown mula sa dashboard.")]),
     el("div", { style: "margin-top:14px" }, grid));
@@ -1058,6 +1119,7 @@ const JOURNAL_MONEY = ["load", "voucher", "refund"];
 const journalWho = (by) => ({ owner: "Owner", phone: "Owner (phone)", dashboard: "Owner (dashboard)", player: "Customer (GCash)", system: "Sistema" }[by] || (String(by).startsWith("staff:") ? `Bantay: ${String(by).slice(6)}` : by));
 function journalText(e) {
   const mins = Math.abs(e.m) ? ` (+${mins_(e.m)})` : "";
+  if (e.t === "load" && e.a < 0) return `Bawas ₱${-e.a} kay ${e.p} (${mins_(e.m)})`;          // (v0.9.176) a wrong load taken back
   if (e.t === "load") return `${e.n === "gcash" ? "GCash" : "Cash"} load ₱${e.a} kay ${e.p}${mins}`;
   if (e.t === "voucher") return `Voucher kay ${e.p}${mins}`;
   return `Refund ₱${e.a} kay ${e.p}`;
@@ -1109,7 +1171,7 @@ function logBlock(s, branch) {
 }
 // ----- Settings: the shop's settings and rates as the cloud has them (read only) -----
 const SETTING_LABELS = { shop_name: "Pangalan ng shop", idle_logout_minutes: "Auto-logout kapag idle (minuto)", after_session: "Pagkatapos ng session", clear_browsers: "Burahin ang browser data",
-  auto_shutdown_minutes: "Auto-shutdown (minuto)", connection_grace_seconds: "Palugit kapag nawala ang koneksyon (segundo)", internet_policy: "Kapag walang internet", custom_amount_enabled: "Ibang halaga ng customer" };
+  auto_shutdown_minutes: "Auto-shutdown (minuto)", connection_grace_seconds: "Palugit kapag nawala ang koneksyon (segundo)", internet_policy: "Kapag walang internet", custom_amount_enabled: "Ibang halaga ng customer", retention_days: "Kusang pagbura ng account (araw; 0 = naka-off)", retention_with_time: "Kasama sa pagbura ang may natitirang oras" };
 const VALUE_LABELS = { after_session: { close_apps: "Isara ang apps", restart: "I-restart ang PC" }, internet_policy: { continue: "Tuloy ang shop", walkin_only: "Walk-in lang" } };
 function toFs(v) {
   if (v === null || v === undefined) return { nullValue: null };
