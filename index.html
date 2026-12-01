@@ -76,6 +76,24 @@
 
   .login { max-width:400px; margin:12vh auto; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:28px; display:grid; gap:12px; box-shadow:var(--shadow); }
   .login h1 { margin:0; font-size:22px; }
+  .loginseg { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; background:#e6ecf5; border-radius:12px; }
+  .loginseg button { min-height:40px; border:0; background:transparent; border-radius:9px; color:var(--muted); font-weight:600; }
+  .loginseg button[aria-pressed="true"] { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(16,35,63,.16); }
+  /* (v0.9.187) the attendant's own page, made for a phone: one column, same cards and buttons as the owner's */
+  #bApp .bwho { display:grid; line-height:1.25; } #bApp .bwho b { font-size:15px; } #bApp .bwho span { font-size:12px; color:#c5d2e8; }
+  .bmain { max-width:640px; margin:0 auto; padding:16px 14px 92px; display:grid; gap:14px; }
+  .bcard { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:var(--shadow); display:grid; gap:10px; }
+  .bcard h2 { margin:0; font-size:16px; display:flex; align-items:center; gap:8px; } .bcard .badge { margin-left:0; }
+  .bitem { border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:grid; gap:8px; }
+  .bitem .t { font-weight:700; font-size:15px; } .bitem .m { color:var(--muted); font-size:13px; }
+  .bitem .acts { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .bitem .acts button { min-height:40px; }
+  .bnums { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; } .bnums div { border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .bnums span { display:block; font-size:12px; color:var(--muted); } .bnums b { font-size:18px; }
+  .bnav { position:fixed; left:0; right:0; bottom:0; background:var(--ink, #10233f); display:flex; justify-content:center; z-index:5; }
+  .bnav a { flex:1; max-width:220px; text-align:center; color:#c5d2e8; padding:13px 6px; font-size:13px; font-weight:600; text-decoration:none; }
+  .bnav a[aria-current="page"] { color:#f5b82e; }
+  .bpc { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:6px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .bpc:last-child { border-bottom:0; }
   .login .langBtn { justify-self:center; background:none; border:none; box-shadow:none; color:var(--muted); text-decoration:underline; min-height:0; padding:4px 8px; font-size:13px; cursor:pointer; }
   .login label { display:grid; gap:5px; font-size:13px; color:var(--muted); }
   .msg { min-height:21px; font-size:14px; color:#b91c1c; margin:0; }
@@ -250,6 +268,20 @@
   .staffrow .acts { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; } .staffrow .acts button { min-height:36px; padding:0 12px; }
   .permedit { border:1px solid #c9d4e4; border-radius:10px; padding:12px; display:grid; gap:12px; }
   .permedit h4 { margin:0; font-size:13px; color:#5a6b85; } .permgrp { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:6px 14px; }
+  .pgrid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; align-items:stretch; }
+  .pbox { border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:grid; gap:4px; align-content:start; }
+  .pbox.wide { grid-column:1 / -1; }
+  .pbox h4 { margin:0 0 4px; font-size:14px; color:var(--ink); display:flex; align-items:center; gap:8px; }
+  .ptag { font-size:11px; font-weight:600; color:#5a6b85; background:#eef1f6; border-radius:6px; padding:2px 7px; }
+  .pchk { display:grid; grid-template-columns:20px 1fr; gap:8px; align-items:center; font-size:14px; min-height:30px; cursor:pointer; }
+  .pchk input { width:18px; height:18px; min-height:0; padding:0; margin:0; }
+  .pchk.sub { padding-left:28px; color:var(--muted); font-size:13px; }
+  .pcap { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:14px; margin-top:6px; color:var(--muted); }
+  .pcap input { width:110px; min-height:36px; border:1px solid #c9d4e4; border-radius:9px; padding:0 10px; }
+  .pcap select { min-height:36px; border:1px solid #c9d4e4; border-radius:9px; padding:0 10px; background:#fff; }
+  .pphones { display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:13px; color:var(--muted); margin-top:4px; } .pphones button { min-height:34px; padding:0 12px; }
+  .plock { margin:0; background:#f1f5f9; border:1px dashed #c9d4e4; border-radius:10px; padding:10px 12px; font-size:13px; color:#5a6b85; }
+  @media (max-width:640px) { .pgrid { grid-template-columns:1fr; } }
   @media (max-width:640px) { .staffrow { grid-template-columns:1fr; } .staffrow .acts { justify-content:flex-start; } }
   .raterow { display:grid; grid-template-columns:auto minmax(70px, 1fr) auto minmax(80px, 1fr) auto auto; gap:8px; align-items:center; }
   .raterow button { min-height:38px; padding:0 12px; }
@@ -258,10 +290,13 @@
 <body>
 
 <div class="login hidden" id="loginBox">
-  <h1>Dashboard ng owner</h1>
-  <p class="foot" style="margin:0">Mag-login gamit ang email at password na ibinigay ng MarvsPC.</p>
+  <h1 id="loginTitle">Dashboard ng owner</h1>
+  <div class="loginseg" role="group" aria-label="Sino ang magla-login"><button type="button" id="segOwner" aria-pressed="true">Owner</button><button type="button" id="segBantay" aria-pressed="false">Bantay</button></div>
+  <p class="foot" style="margin:0" id="loginHint">Mag-login gamit ang email at password na ibinigay ng MarvsPC.</p>
   <form id="loginForm" style="display:grid;gap:12px">
-    <label>Email<input id="email" type="email" autocomplete="username" required></label>
+    <label class="ownerOnly">Email<input id="email" type="email" autocomplete="username" required></label>
+    <label class="bantayOnly hidden">Shop ID<input id="bShop" maxlength="80" autocomplete="off" spellcheck="false"></label>
+    <label class="bantayOnly hidden">Username<input id="bUser" maxlength="20" autocomplete="username" spellcheck="false"></label>
     <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
     <button class="primary" type="submit">Pumasok</button>
     <p class="msg" id="loginMsg" role="status"></p>
@@ -1693,6 +1728,14 @@
   ["lampas sa limit ngayong araw", "over today's limit"], ["mali ang utos", "wrong order"], ["walang ganitong username", "no such username"],
   ["kulang ang oras ng account", "the account does not have enough time"], ["mali ang GCash reference", "wrong GCash reference"],
   ["nagamit na ang GCash reference", "the GCash reference was used already"], ["walang dahilan", "no reason"],
+  ["Nag-login ang bantay sa cloud dashboard (phone)", "The attendant logged in on the cloud dashboard (phone)"], ["cloud dashboard (phone)", "cloud dashboard (phone)"],
+  ["Nag-logout ang bantay sa cloud dashboard (phone)", "The attendant logged out of the cloud dashboard (phone)"],
+  ["Na-logout ang bantay sa cloud dashboard: walang galaw", "The attendant was logged out of the cloud dashboard: no activity"],
+  ["Na-logout ang bantay sa cloud dashboard: naka-off o walang pahintulot", "The attendant was logged out of the cloud dashboard: switched off or not allowed"],
+  ["Na-logout ang bantay sa cloud dashboard: pinalitan ang password", "The attendant was logged out of the cloud dashboard: the password was changed"],
+  ["Na-logout ang bantay sa cloud dashboard", "The attendant was logged out of the cloud dashboard"],
+  ["Login sa cloud", "Cloud login"], ["Puwedeng mag-login sa cloud dashboard (phone)", "May log in on the cloud dashboard (phone)"],
+  ["Auto-logout kapag walang galaw", "Auto-logout when idle"], ["{} minuto", "{} minutes"],
 ];
   if (window.I18N) window.I18N.add(PAIRS);
 })();
@@ -1942,10 +1985,44 @@ I18N.add([
   ["Mali ang utos.", "Wrong order."], ["✓ Na-load si {}: +{}.", "✓ Loaded {}: +{}."], ["✓ Nabawasan si {}: −{}.", "✓ Deducted from {}: −{}."], ["Hindi naisagawa: {}", "Not done: {}"],
   ["Hindi pa sumasagot ang PC. Patay ba ito, o walang internet? Tingnan ang Log bago ulitin.", "The PC has not answered yet. Is it off, or without internet? Check the Log before trying again."],
   ["mula sa dashboard", "from the dashboard"],
+  // ----- the attendant's cloud login (v0.9.187)
+  ["Login ng bantay", "Attendant login"], ["Sino ang magla-login", "Who logs in"], ["Bantay", "Attendant"], ["Owner", "Owner"], ["Shop ID", "Shop ID"], ["Username", "Username"],
+  ["Ang Shop ID, username at password na ibinigay ng owner mo.", "The Shop ID, username and password your owner gave you."],
+  ["Sinusuri ng PC ng shop ang password mo… (mga 5–20 segundo)", "A PC of the shop is checking your password… (about 5–20 seconds)"],
+  ["Hindi kilala ang Shop ID, o hindi pa naka-update ang mga PC ng shop.", "Unknown Shop ID, or the PCs of the shop are not updated yet."],
+  ["Walang sumagot na PC ng shop. May naka-on bang PC? Subukan ulit.", "No PC of the shop answered. Is a PC on? Try again."],
+  ["Mali ang username o password.", "Wrong username or password."], ["Naka-lock muna ang account na ito.", "This account is locked for now."],
+  ["Hindi pinapayagan ng owner ang login mo sa cloud. Sabihin sa owner.", "Your owner does not allow your cloud login. Tell your owner."],
+  ["Natagalan ang pagsagot. Subukan ulit.", "The answer took too long. Try again."], ["Hindi naituloy. Subukan ulit.", "It did not go through. Try again."],
+  ["Hindi nakapag-login.", "Could not log in."], ["Natitirang subok: {}.", "Tries left: {}."], ["Subukan ulit pagkatapos ng {} minuto.", "Try again after {} minutes."],
+  ["Bantay: {}", "Attendant: {}"], ["Na-logout ka dahil walang galaw.", "You were logged out because there was no activity."], ["Na-logout ka. Mag-login ulit.", "You were logged out. Log in again."],
+  ["Sariling benta ngayong araw", "Own sales today"], ["Iaabot sa owner: {} na cash.", "Hand to the owner: {} in cash."], ["Mga load", "Loads"],
+  ["Benta ng shop ngayong araw", "Shop sales today"], ["Kabuuan", "Total"], ["Natanggap ang cash", "Cash received"],
+  ["Natanggap na ang ₱{} na cash ni {}?", "Was the ₱{} cash of {} received?"], ["Pumasok ba ang ₱{} sa GCash? Ref {}", "Did ₱{} arrive in GCash? Ref {}"],
+  ["Siya ba talaga si {} na nasa {}?", "Is this really {} on {}?"], ["Pagkain · {} · ₱{}", "Food · {} · ₱{}"], ["Cash · {}", "Cash · {}"], ["GCash · Ref {} · {}", "GCash · Ref {} · {}"],
+  ["Hindi pa sumasagot ang PC. Patay ba ito, o walang internet?", "The PC has not answered yet. Is it off, or without internet?"], ["Hindi naipadala. Subukan ulit.", "Not sent. Try again."],
+  ["Wala pang ibinigay na pahintulot ang owner para rito.", "The owner has not given permission for this yet."], ["Username ng customer", "Customer's username"],
+  ["Hanggang ₱{} lang ang puwede mong i-load. Tawagin ang owner para sa mas malaki.", "You can load up to ₱{} only. Call the owner for more."],
+  ["Hanggang ₱", "Up to ₱"], ["bawat load (0 = walang limit)", "per load (0 = no limit)"], ["sa PC lang", "on the PC only"], ["Login sa cloud", "Cloud login"],
+  ["Puwedeng mag-login sa cloud dashboard (phone)", "May log in on the cloud dashboard (phone)"], ["Auto-logout kapag walang galaw", "Auto-logout when idle"], ["{} minuto", "{} minutes"],
+  ["Naka-login ngayon: {} phone", "Logged in now: {} phones"], ["I-logout lahat", "Log out all"], ["I-logout ang lahat ng phone ni {}?", "Log out all the phones of {}?"],
+  ["Na-logout ang lahat ng phone ni {}.", "All the phones of {} were logged out."],
+  ["🔒 Hindi kailanman maibibigay sa bantay: Settings, Rates, Lisensya, Backup, Mga bantay at admin password. Ipinapatupad ito ng Rules ng Firebase at sinusuri ulit ng PC.",
+   "🔒 Never given to an attendant: Settings, Rates, License, Backup, Attendants and the admin password. The Firebase Rules enforce it and the PC checks again."],
+  ["Mga bahagi", "Parts"], ["Mga account", "Accounts"],
 ]);
 
 </script>
 <!-- I18N:END -->
+<div id="bApp" class="hidden">
+  <header class="top">
+    <div class="logo" aria-hidden="true">MP</div><div class="bwho"><b id="bName"></b><span id="bShopName"></span></div>
+    <div class="who"><button type="button" class="langBtn" id="langBtnB" data-noi18n title="Tagalog / English">English</button><button type="button" id="bLogout">Logout</button></div>
+  </header>
+  <main class="bmain" id="bView"></main>
+  <nav class="bnav" id="bNav" aria-label="Mga bahagi"></nav>
+</div>
+
 <script>
 // Public project key (not a secret). The data is protected by the Firestore rules, not by this key.
 const API_KEY = "AIzaSyBVsogVXAX6BX8wwfNoosjL0BHci4h2Mgk", PROJECT = "cashlesspisonet";
@@ -2718,8 +2795,8 @@ function moneySay(t, bad) { const n = moneyDialog().querySelector("#moneyNote");
 function moneyDraw() {
   const d = moneyDialog(), k = money.kind, load = k === "load";
   d.querySelector("#moneyTitle").textContent = `Load / Bawas: ${money.u}`;
-  d.querySelector("#moneyLeft").textContent = money.m == null ? "Naglalaro ngayon." : `Natitira: ${mins(money.m)}`;
-  d.querySelectorAll(".seg [data-k]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+  d.querySelector("#moneyLeft").textContent = money.m === undefined ? "" : money.m == null ? "Naglalaro ngayon." : `Natitira: ${mins(money.m)}`;
+  d.querySelectorAll(".seg [data-k]").forEach((b) => { b.setAttribute("aria-pressed", String(b.dataset.k === k)); b.hidden = !!(money.kinds && !money.kinds.includes(b.dataset.k)); });
   d.querySelectorAll(".seg [data-m]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === money.method)));
   d.querySelectorAll("#moneyPresets button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.a === money.amount && !d.querySelector("#moneyAmount").value)));
   d.querySelector("#moneyRefRow").style.display = load && money.method === "gcash" ? "" : "none";
@@ -2748,6 +2825,7 @@ function openMoney(s, user, m) {
 async function sendMoney() {
   const d = moneyDialog(), load = money.kind === "load", a = money.amount;
   const ref = d.querySelector("#moneyRef").value.replace(/\s/g, ""), why = d.querySelector("#moneyWhy").value.trim();
+  if (money.bantay) return sendMoneyB();                  // (v0.9.187) the attendant's phone: through the PCs, with her permissions
   if (!money.s.remote) return moneySay("Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", true);
   if (!(a >= 1 && a <= 10000)) return moneySay("Pumili ng halaga (₱1 hanggang ₱10,000).", true);
   if (money.maxPhp && a > money.maxPhp) return moneySay(`Hanggang ₱${money.maxPhp} lang bawat isa (limit ng Approve mula sa phone).`, true);
@@ -2791,6 +2869,208 @@ async function moneyWait() {
   }
   if (Date.now() - m.sentAt > 90000) { d.querySelector("#moneyGo").disabled = false; moneySay("Hindi pa sumasagot ang PC. Patay ba ito, o walang internet? Tingnan ang Log bago ulitin.", true); m.op = null; return; }
   setTimeout(moneyWait, 3000);
+}
+// ===== (v0.9.187) The attendant's own login, from a phone (pisonet: every PC is its own Hub; this page shows them all). =====
+// No Firebase account: the phone talks to the Realtime Database only, and the PCs check everything (hub/staffcloud.py):
+// blogin/<g>/<rid> (the password, deleted by the PC at once) -> bq/<sess> (only what the owner allowed) -> bdo/<g>/<sess>/<id> (actions).
+const BKEY = "marvspc_bantay", BSHOP = "marvspc_bshop";
+const gk = (shop) => "g_" + String(shop || "").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 80);
+const rid = (n) => { const a = new Uint8Array(n); crypto.getRandomValues(a); return btoa(String.fromCharCode(...a)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let B = null, bTimer = null, bPing = null;
+function bSaved() { try { return JSON.parse(localStorage.getItem(BKEY) || "null"); } catch (e) { return null; } }
+const LOGIN_WHY = { bad_staff_login: "Mali ang username o password.", staff_locked: "Naka-lock muna ang account na ito.", no_cloud: "Hindi pinapayagan ng owner ang login mo sa cloud. Sabihin sa owner.",
+  stale: "Natagalan ang pagsagot. Subukan ulit.", failed: "Hindi naituloy. Subukan ulit." };
+async function bantayLogin(shop, user, pw) {
+  const g = gk(shop.trim()), id = rid(18);
+  const r = await fetch(`${RTDB}/blogin/${g}/${id}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ u: user, p: pw, at: { ".sv": "timestamp" } }) }).catch(() => null);
+  if (!r || !r.ok) throw new Error("Hindi kilala ang Shop ID, o hindi pa naka-update ang mga PC ng shop.");
+  for (let i = 0; i < 30; i++) {
+    await sleep(2000);
+    const x = await fetch(`${RTDB}/blogin/${g}/${id}.json`).then((y) => (y.ok ? y.json() : null)).catch(() => null);
+    if (x && x.res) {
+      const res = x.res;
+      if (!res.ok) throw new Error((LOGIN_WHY[res.why] || "Hindi nakapag-login.") + (res.left != null ? ` Natitirang subok: ${res.left}.` : "") + (res.sec ? ` Subukan ulit pagkatapos ng ${Math.ceil(res.sec / 60)} minuto.` : ""));
+      return { g, sess: res.sess, u: res.u, n: res.n, idle: res.idle || 15, shop: shop.trim() };
+    }
+  }
+  throw new Error("Walang sumagot na PC ng shop. May naka-on bang PC? Subukan ulit.");
+}
+function bStart(b) {
+  B = { ...b, data: null, view: "req", lastAct: Date.now(), busy: {} };
+  try { localStorage.setItem(BKEY, JSON.stringify(b)); } catch (e) { /* this visit only */ }
+  $("#loginBox").classList.add("hidden"); $("#app").classList.add("hidden"); $("#bApp").classList.remove("hidden");
+  $("#bName").textContent = `Bantay: ${b.n || b.u}`; $("#bShopName").textContent = b.shop;
+  clearInterval(bTimer); clearInterval(bPing);
+  bTimer = setInterval(() => { if (!document.hidden) bLoad(); }, 4000);
+  bPing = setInterval(bIdle, 15000);
+  bLoad();
+}
+for (const ev of ["click", "keydown", "touchstart", "scroll"]) addEventListener(ev, () => { if (B) B.lastAct = Date.now(); }, { passive: true });
+async function bIdle() {
+  if (!B) return;
+  const idle = ((B.data && B.data.me && B.data.me.idle) || B.idle || 15) * 60000;
+  if (Date.now() - B.lastAct > idle) return bOut("Na-logout ka dahil walang galaw.", true);
+  if (Date.now() - B.lastAct < 60000 && Date.now() - (B.pinged || 0) > 55000) { B.pinged = Date.now(); bSend({ k: "ping" }).catch(() => {}); }
+}
+async function bSend(body) {
+  const id = rid(12);
+  const r = await fetch(`${RTDB}/bdo/${B.g}/${B.sess}/${id}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, at: { ".sv": "timestamp" } }) });
+  if (!r.ok) throw new Error("out");
+  return id;
+}
+async function bOut(text, tell) {
+  if (B && tell !== false) await bSend({ k: "out" }).catch(() => {});
+  try { localStorage.removeItem(BKEY); } catch (e) { /* nothing kept */ }
+  B = null; clearInterval(bTimer); clearInterval(bPing);
+  $("#bApp").classList.add("hidden"); $("#loginBox").classList.remove("hidden"); loginMode("bantay");
+  $("#loginMsg").textContent = text || "";
+}
+async function bLoad() {
+  if (!B) return;
+  const r = await fetch(`${RTDB}/bq/${B.sess}.json`).catch(() => null);
+  if (!r) return;                                                       // no internet for a moment: keep what is shown
+  const x = r.ok ? await r.json() : null;
+  if (!x || !x.me) return bOut("Na-logout ka. Mag-login ulit.", false);
+  B.data = x; bDraw();
+}
+const bParts = () => Object.entries((B.data && B.data.h) || {}).map(([hub, v]) => ({ hub, ...v }));
+const bCan = (...k) => { const p = (B.data && B.data.me && B.data.me.p) || []; return k.some((x) => p.includes(x)); };
+function bNav() {
+  const items = [["req", "Request"], ...(bCan("players_view", "cash_load", "deduct_load") ? [["acc", "Account"]] : []), ["pcs", "Mga PC"]];
+  $("#bNav").replaceChildren(...items.map(([k, t]) => { const a = el("a", { href: "#", ...(B.view === k ? { "aria-current": "page" } : {}) }, t); a.onclick = (e) => { e.preventDefault(); B.view = k; bDraw(); }; return a; }));
+}
+async function bDo(key, body, okText) {
+  if (B.busy[key]) return;
+  B.busy[key] = "Sandali…"; bDraw();
+  try {
+    const id = await bSend(body);
+    for (let i = 0; i < 40; i++) {
+      await sleep(1500);
+      const res = await fetch(`${RTDB}/bq/${B.sess}/res/${id}.json`).then((y) => (y.ok ? y.json() : null)).catch(() => null);
+      if (res) { B.busy[key] = res.ok ? okText : "Hindi naisagawa: " + (res.x || MONEY_WHY[res.w] || res.w); setTimeout(() => { delete B.busy[key]; bLoad(); }, 2500); bDraw(); return res; }
+    }
+    B.busy[key] = "Hindi pa sumasagot ang PC. Patay ba ito, o walang internet?";
+  } catch (e) { B.busy[key] = "Hindi naipadala. Subukan ulit."; }
+  setTimeout(() => { if (B) { delete B.busy[key]; bDraw(); } }, 4000); bDraw();
+}
+function bButtons(key, list) {
+  if (B.busy[key]) return el("p", { class: "m", style: "margin:0;font-weight:600" }, B.busy[key]);
+  const btns = list.filter(Boolean).map(([t, cls, fn]) => { const b = el("button", { type: "button", class: cls }, t); b.onclick = fn; return b; });
+  return btns.length ? el("div", { class: "acts", style: btns.length === 1 ? "grid-template-columns:1fr" : "" }, ...btns) : null;
+}
+function bDraw() {
+  if (!B || !B.data) return;
+  bNav();
+  const parts = bParts(), view = $("#bView");
+  if (B.view === "acc") return view.replaceChildren(...bAccounts(parts));
+  if (B.view === "pcs") {
+    const pcs = parts.flatMap((p) => p.pc || []).sort((a, b) => String(a.n).localeCompare(String(b.n), undefined, { numeric: true }));
+    return view.replaceChildren(el("section", { class: "bcard" }, el("h2", {}, "Mga PC"),
+      pcs.length ? el("div", {}, ...pcs.map((pc) => el("div", { class: "bpc" }, el("div", {}, el("b", {}, pc.n), pc.u ? el("span", { class: "m" }, ` · ${pc.u}`) : ""),
+        el("span", { class: "pill p-" + (pc.s === "in_use" ? "in_use" : pc.s) }, el("i"), (STATUS[pc.s] || pc.s) + (pc.s === "in_use" && pc.l != null ? ` · ${clock(pc.l)}` : ""))))) : el("p", { class: "empty" }, "Wala pang PC.")));
+  }
+  const out = [];
+  const own = parts.filter((p) => p.own).map((p) => p.own);
+  if (own.length) {
+    const c = own.reduce((a, b) => a + b.cash_php, 0), g = own.reduce((a, b) => a + b.gcash_php, 0), n = own.reduce((a, b) => a + b.loads, 0);
+    out.push(el("section", { class: "bcard" }, el("h2", {}, "Sariling benta ngayong araw"), el("div", { class: "bnums" },
+      el("div", {}, el("span", {}, "Cash"), el("b", {}, peso(c))), el("div", {}, el("span", {}, "GCash"), el("b", {}, peso(g))), el("div", {}, el("span", {}, "Mga load"), el("b", {}, n))),
+      el("p", { class: "m", style: "margin:0;color:var(--muted);font-size:13px" }, `Iaabot sa owner: ${peso(c)} na cash.`)));
+  }
+  const sales = parts.filter((p) => p.sales).map((p) => p.sales);
+  if (sales.length) {
+    const t = sales.reduce((a, b) => ({ t: a.t + b.t, c: a.c + b.c, g: a.g + b.g }), { t: 0, c: 0, g: 0 });
+    out.push(el("section", { class: "bcard" }, el("h2", {}, "Benta ng shop ngayong araw"), el("div", { class: "bnums" },
+      el("div", {}, el("span", {}, "Kabuuan"), el("b", {}, peso(t.t))), el("div", {}, el("span", {}, "Cash"), el("b", {}, peso(t.c))), el("div", {}, el("span", {}, "GCash"), el("b", {}, peso(t.g))))));
+  }
+  const reqs = parts.flatMap((p) => p.req || []).sort((a, b) => String(a.c).localeCompare(String(b.c)));
+  const rs = parts.flatMap((p) => p.rs || []), fd = parts.flatMap((p) => p.fd || []);
+  const items = [
+    ...reqs.map((q) => el("div", { class: "bitem" }, el("div", { class: "t" }, `₱${q.a} · ${q.u}`),
+      el("div", { class: "m" }, `${q.k === "cash" ? "Cash" : "GCash"}${q.r ? ` · Ref ${q.r}` : ""} · ${timeText(q.c)}`),
+      bButtons("q" + q.id, [bCan("approve_request") && [q.k === "cash" ? "Natanggap ang cash" : "Approve", "btn-ok", () => { if (confirm(q.k === "cash" ? `Natanggap na ang ₱${q.a} na cash ni ${q.u}?` : `Pumasok ba ang ₱${q.a} sa GCash? Ref ${q.r}`)) bDo("q" + q.id, { k: "req", rid: q.id, d: "approve", hub: q.hub }, `✓ Naaprubahan ang ₱${q.a} ni ${q.u}.`); }],
+        bCan("reject_request") && ["Reject", "btn-no", () => { if (confirm(`I-reject ang ₱${q.a} ni ${q.u}?`)) bDo("q" + q.id, { k: "req", rid: q.id, d: "reject", hub: q.hub }, `✓ Na-reject ang ₱${q.a} ni ${q.u}.`); }]]))),
+    ...rs.map((q) => el("div", { class: "bitem" }, el("div", { class: "t" }, `Nakalimot ng password · ${q.u}`), el("div", { class: "m" }, `${q.pc} · ${timeText(q.c)}`),
+      bButtons("r" + q.id, [["Aprubahan", "btn-ok", () => { if (confirm(`Siya ba talaga si ${q.u} na nasa ${q.pc}?`)) bDo("r" + q.id, { k: "rs", rid: q.id, d: "approve", hub: q.hub }, `✓ Naaprubahan ang reset ng password ni ${q.u}.`); }],
+        ["Reject", "btn-no", () => bDo("r" + q.id, { k: "rs", rid: q.id, d: "reject", hub: q.hub }, `✓ Na-reject ang reset ng password ni ${q.u}.`)]]))),
+    ...fd.map((o) => el("div", { class: "bitem" }, el("div", { class: "t" }, `Pagkain · ${o.pc} · ₱${o.t}`), el("div", { class: "m" }, `${o.x || ""} · ${({ cash: "Cash", gcash: "GCash", bank: "Bank" })[o.k] || o.k} · ${o.s === "accepted" ? "tinanggap na" : "bago"}`),
+      bButtons("f" + o.id, [o.s !== "accepted" && bCan("food_accept") && ["Tanggapin ang bayad", "btn-ok", () => bDo("f" + o.id, { k: "fd", rid: o.id, a: "accept", hub: o.hub }, `✓ Tinanggap ang bayad ng ${o.pc}`)],
+        o.s === "accepted" && bCan("food_deliver") && ["Naihatid na", "btn-ok", () => bDo("f" + o.id, { k: "fd", rid: o.id, a: "deliver", hub: o.hub }, `✓ Naihatid ang order ng ${o.pc}`)],
+        bCan("food_reject") && ["Tanggihan", "btn-no", () => { if (confirm(`Tanggihan ang order ng ${o.pc} (₱${o.t})?`)) bDo("f" + o.id, { k: "fd", rid: o.id, a: "reject", hub: o.hub }, `✓ Tinanggihan ang order ng ${o.pc}`); }]]))),
+  ];
+  const waiting = reqs.length + rs.length + fd.length;
+  if (bCan("approve_request", "reject_request", "approve_reset", "food_accept", "food_deliver", "food_reject")) {
+    out.unshift(el("section", { class: "bcard", id: "bReq" }, el("h2", {}, "Mga request", waiting ? el("span", { class: "badge" }, waiting) : ""),
+      ...(items.length ? items : [el("p", { class: "empty", style: "margin:0" }, "Walang naghihintay na request.")])));
+  }
+  if (!out.length) out.push(el("section", { class: "bcard" }, el("p", { class: "empty", style: "margin:0" }, "Wala pang ibinigay na pahintulot ang owner para rito.")));
+  view.replaceChildren(...out);
+}
+function bAccounts(parts) {
+  const out = [];
+  if (bCan("cash_load", "deduct_load")) {
+    const u = el("input", { type: "search", id: "bUserFind", placeholder: "Username ng customer", maxlength: "20", "aria-label": "Username ng customer" });
+    const go = el("button", { type: "button", class: "btn-ok", id: "bMoneyGo" }, "Load / Bawas"); go.onclick = () => { if (u.value.trim()) openMoneyB(u.value.trim(), undefined); };
+    out.push(el("section", { class: "bcard" }, el("h2", {}, "Load / Bawas"), el("div", { class: "toolbar", style: "display:grid;grid-template-columns:1fr auto;gap:8px" }, u, go)));
+  }
+  if (bCan("players_view")) {
+    const acc = (parts.find((p) => p.acc) || {}).acc || [];
+    out.push(el("section", { class: "bcard" }, el("h2", {}, "Mga account"), acc.length ? el("div", {}, ...acc.map((a) => {
+      const row = el("div", { class: "bpc" }, el("div", {}, el("b", {}, a.u), el("span", { class: "m" }, ` · ${mins(a.m)}`)));
+      if (bCan("cash_load", "deduct_load")) { const b = el("button", { type: "button", class: "moneyBtn", "data-u": a.u }, "Load / Bawas"); b.onclick = () => openMoneyB(a.u, a.m); row.append(b); }
+      return row;
+    })) : el("p", { class: "empty", style: "margin:0" }, "Wala pang account.")));
+  }
+  return out;
+}
+function openMoneyB(user, m) {
+  const me = B.data.me, kinds = [...(bCan("cash_load") ? ["load"] : []), ...(bCan("deduct_load") ? ["deduct"] : [])];
+  money = { bantay: true, u: user, m, kind: kinds[0], kinds, method: "cash", amount: 0, maxPhp: me.m || 0, rates: (me.rates || []).map((r) => ({ amount: +r.a, minutes: +r.mn })) };
+  const d = moneyDialog();
+  d.querySelector("#moneyAmount").value = ""; d.querySelector("#moneyRef").value = ""; d.querySelector("#moneyWhy").value = "";
+  moneySay(""); moneyDraw(); d.showModal();
+}
+async function sendMoneyB() {
+  const d = moneyDialog(), load = money.kind === "load", a = money.amount;
+  const ref = d.querySelector("#moneyRef").value.replace(/\s/g, ""), why = d.querySelector("#moneyWhy").value.trim();
+  if (!(a >= 1 && a <= 10000)) return moneySay("Pumili ng halaga (₱1 hanggang ₱10,000).", true);
+  if (money.maxPhp && a > money.maxPhp) return moneySay(`Hanggang ₱${money.maxPhp} lang ang puwede mong i-load. Tawagin ang owner para sa mas malaki.`, true);
+  if (money.rates.length && bestMinutes(money.rates, a) == null) return moneySay(`Hindi mabubuo ang ₱${a} mula sa mga rate ng shop.`, true);
+  if (load && money.method === "gcash" && !/^\d{10,20}$/.test(ref)) return moneySay("Ilagay ang GCash reference (10 hanggang 20 numero).", true);
+  if (!load && why.length < 3) return moneySay("Ilagay ang dahilan ng Bawas.", true);
+  const hub = bParts().filter((p) => p.pc && p.at && Date.now() - p.at < 120000).map((p) => p.hub)[0] || (bParts()[0] || {}).hub;
+  if (!hub) return moneySay("Walang naka-on na PC ng shop ngayon. Subukan kapag may naka-on na.", true);
+  if (!confirm(load ? `I-load ang ₱${a} kay ${money.u} (${money.method === "gcash" ? "GCash" : "Cash"})?` : `Ibawas ang ₱${a} kay ${money.u}?`)) return;
+  d.querySelector("#moneyGo").disabled = true; moneySay("Naipadala. Hinihintay ang PC…");
+  try {
+    const id = await bSend({ k: "money", t: money.kind, u: money.u, a, m: money.method, hub, ...(load && money.method === "gcash" ? { ref } : {}), ...(!load ? { r: why } : {}) });
+    for (let i = 0; i < 40; i++) {
+      await sleep(1500);
+      const res = await fetch(`${RTDB}/bq/${B.sess}/res/${id}.json`).then((y) => (y.ok ? y.json() : null)).catch(() => null);
+      if (!res) continue;
+      d.querySelector("#moneyGo").disabled = false;
+      if (res.ok) {
+        moneySay((res.m >= 0 ? `✓ Na-load si ${money.u}: +${mins(res.m)}.` : `✓ Nabawasan si ${money.u}: −${mins(-res.m)}.`) + (res.b != null ? ` Natitira: ${mins(res.b)}.` : ""));
+        if (res.b != null) money.m = res.b;
+        money.amount = 0; d.querySelector("#moneyAmount").value = ""; moneyDraw(); bLoad();
+      } else moneySay("Hindi naisagawa: " + (res.x || MONEY_WHY[res.w] || res.w), true);
+      return;
+    }
+    moneySay("Hindi pa sumasagot ang PC. Patay ba ito, o walang internet?", true);
+  } catch (e) { moneySay("Hindi naipadala. Subukan ulit.", true); }
+  d.querySelector("#moneyGo").disabled = false;
+}
+function loginMode(mode) {
+  const b = mode === "bantay";
+  $("#segOwner").setAttribute("aria-pressed", String(!b)); $("#segBantay").setAttribute("aria-pressed", String(b));
+  document.querySelectorAll(".ownerOnly").forEach((x) => x.classList.toggle("hidden", b));
+  document.querySelectorAll(".bantayOnly").forEach((x) => x.classList.toggle("hidden", !b));
+  $("#email").required = !b; $("#bShop").required = b; $("#bUser").required = b;
+  $("#loginTitle").textContent = b ? "Login ng bantay" : "Dashboard ng owner";
+  $("#loginHint").textContent = b ? "Ang Shop ID, username at password na ibinigay ng owner mo." : "Mag-login gamit ang email at password na ibinigay ng MarvsPC.";
+  if (b && !$("#bShop").value) { try { $("#bShop").value = localStorage.getItem(BSHOP) || ""; } catch (e) { /* none */ } }
+  $("#loginMsg").textContent = "";
 }
 // Find accounts by the start of the username (at most 20 reads, only when pressed).
 async function searchAccounts(shopId, prefix) {
@@ -3381,6 +3661,7 @@ const STAFF_PERMS = [
   ["Pagkain", [["food_accept", "Tanggapin ang bayad"], ["food_deliver", "Naihatid na"], ["food_reject", "Tanggihan ang order"], ["food_menu", "Baguhin ang menu at presyo"]]],
   ["Remote", [["remote_view", "Tingnan ang screen"], ["remote_control", "May kontrol (mouse at keyboard)"]]],
   ["Ulat", [["own_sales", "Sariling benta ngayong araw"], ["sales_report", "Sales Report ng buong shop"], ["report_export", "I-print o CSV"], ["view_log", "Log"]]],
+  ["Login sa cloud", [["cloud_login", "Puwedeng mag-login sa cloud dashboard (phone)"]]],
 ];
 const staffCache = {}, staffMsg = {}, staffOpen = {}, staffDraft = {};
 function staffLoad(s) {
@@ -3424,17 +3705,50 @@ function staffCard(s, editable) {
   k.classList.add("wide");
   return k;
 }
+// (v0.9.187) the same boxes as the PC's admin page: one box per group, two columns, the load cap in its box, and the cloud login
+const PERM_ORDER = ["Load at request", "Customer accounts", "Pagkain", "Ulat", "PC at session", "Remote"], PC_ONLY = ["PC at session", "Remote"];
+const bsessCache = {};
+async function cloudLogins(s) {                       // who is logged in from a phone now (the free Realtime Database; owner only)
+  const r = await fetch(`${RTDB}/bsess/${gk(s.shopId)}.json?auth=${encodeURIComponent(idToken)}`).catch(() => null);
+  bsessCache[s.shopId] = r && r.ok ? (await r.json()) || {} : {};
+  if (section === "settings") draw();
+}
+async function logoutPhones(s, user) {
+  const all = bsessCache[s.shopId] || {}, g = gk(s.shopId), auth = `?auth=${encodeURIComponent(idToken)}`;
+  for (const [sess, v] of Object.entries(all)) {
+    if (String(v.u || "").toLowerCase() !== user.toLowerCase()) continue;
+    for (const path of [`bq/${sess}`, `bsess/${g}/${sess}`, `bsx/${sess}`]) await fetch(`${RTDB}/${path}.json${auth}`, { method: "DELETE" }).catch(() => {});
+  }
+  staffMsg[s.shopId] = { ok: `Na-logout ang lahat ng phone ni ${user}.` };
+  cloudLogins(s);
+}
 function permEditor(s, e) {
-  const d = staffDraft[s.shopId] = staffDraft[s.shopId] || { k: new Set((e.p || {}).k || []), m: (e.p || {}).m || 0 };
-  const groups = STAFF_PERMS.map(([title, items]) => el("div", {}, el("h4", {}, title), el("div", { class: "permgrp" }, ...items.map(([k, label]) => {
+  const d = staffDraft[s.shopId] = staffDraft[s.shopId] || { k: new Set((e.p || {}).k || []), m: (e.p || {}).m || 0, i: (e.p || {}).i || 15 };
+  const byTitle = Object.fromEntries(STAFF_PERMS.map(([t, items]) => [t, items]));
+  const check = (k, label) => {
     const b = el("input", { type: "checkbox", "data-k": k }); b.checked = d.k.has(k); b.onchange = () => { if (b.checked) d.k.add(k); else d.k.delete(k); };
-    return el("label", { class: "cfgrow check" }, b, el("span", {}, label));
-  }))));
-  const cap = el("input", { type: "number", min: 0, max: 100000, value: d.m, id: "stCap" }); cap.oninput = () => { d.m = cap.value; };
+    return el("label", { class: "pchk" + (k === "delete_zero_only" ? " sub" : "") }, b, el("span", {}, label));
+  };
+  const boxes = PERM_ORDER.filter((t) => byTitle[t]).map((t) => {
+    const box = el("div", { class: "pbox" }, el("h4", {}, t, PC_ONLY.includes(t) ? el("span", { class: "ptag" }, "sa PC lang") : ""), ...byTitle[t].map(([k, label]) => check(k, label)));
+    if (t === "Load at request") {
+      const cap = el("input", { type: "number", min: 0, max: 100000, value: d.m, id: "stCap", inputmode: "numeric" }); cap.oninput = () => { d.m = cap.value; };
+      box.append(el("label", { class: "pcap" }, el("span", {}, "Hanggang ₱"), cap, el("span", {}, "bawat load (0 = walang limit)")));
+    }
+    return box;
+  });
+  if (!bsessCache[s.shopId]) { bsessCache[s.shopId] = {}; cloudLogins(s); }
+  const phones = Object.values(bsessCache[s.shopId] || {}).filter((v) => String(v.u || "").toLowerCase() === e.u.toLowerCase()).length;
+  const idle = el("select", { id: "stIdle" }, ...[5, 15, 30, 60].map((m) => el("option", { value: String(m) }, `${m} minuto`))); idle.value = String(d.i); idle.onchange = () => { d.i = +idle.value; };
+  const out = el("button", { type: "button", id: "stPhonesOut" }, "I-logout lahat"); out.onclick = () => { if (confirm(`I-logout ang lahat ng phone ni ${e.n}?`)) logoutPhones(s, e.u); };
+  const cloudBox = el("div", { class: "pbox wide" }, el("h4", {}, "Login sa cloud"), check("cloud_login", "Puwedeng mag-login sa cloud dashboard (phone)"),
+    el("label", { class: "pcap" }, el("span", {}, "Auto-logout kapag walang galaw"), idle),
+    el("div", { class: "pphones" }, el("span", { id: "stPhones" }, `Naka-login ngayon: ${phones} phone`), phones ? out : ""));
   const save = el("button", { type: "button", class: "primary", id: "stSave" }, "I-save ang pahintulot");
-  save.onclick = () => saveStaff(s, e.u, { p: { k: [...d.k].sort(), m: Math.max(0, Math.min(100000, parseInt(d.m, 10) || 0)) } }, `Nai-save ang pahintulot ni ${e.n}.`);
-  return el("div", { class: "permedit", id: "permEdit" }, ...groups,
-    el("label", { class: "cfgrow" }, el("span", {}, "Pinakamalaking load bawat isa (₱, 0 = walang limit)"), cap), el("div", {}, save));
+  save.onclick = () => saveStaff(s, e.u, { p: { k: [...d.k].sort(), m: Math.max(0, Math.min(100000, parseInt(d.m, 10) || 0)), i: [5, 15, 30, 60].includes(+d.i) ? +d.i : 15 } }, `Nai-save ang pahintulot ni ${e.n}.`);
+  return el("div", { class: "permedit", id: "permEdit" }, el("div", { class: "pgrid" }, ...boxes, cloudBox),
+    el("p", { class: "plock" }, "🔒 Hindi kailanman maibibigay sa bantay: Settings, Rates, Lisensya, Backup, Mga bantay at admin password. Ipinapatupad ito ng Rules ng Firebase at sinusuri ulit ng PC."),
+    el("div", {}, save));
 }
 async function saveStaff(s, username, change, okText) {
   const base = `${STORE}/${docUrl(s.shopId)}/config/`;
@@ -3918,15 +4232,31 @@ async function open() {
 }
 $("#loginForm").addEventListener("submit", async (ev) => {
   ev.preventDefault();
+  if ($("#segBantay").getAttribute("aria-pressed") === "true") {          // (v0.9.187) the attendant
+    $("#loginMsg").textContent = "Sinusuri ng PC ng shop ang password mo… (mga 5–20 segundo)";
+    try {
+      const b = await bantayLogin($("#bShop").value, $("#bUser").value.trim(), $("#pw").value);
+      try { localStorage.setItem(BSHOP, $("#bShop").value.trim()); } catch (e) { /* none */ }
+      $("#pw").value = ""; $("#loginMsg").textContent = ""; bStart(b);
+    } catch (e) { $("#loginMsg").textContent = e.message; }
+    return;
+  }
   $("#loginMsg").textContent = "Sandali…";
   try { await signIn($("#email").value.trim(), $("#pw").value); $("#pw").value = ""; $("#loginMsg").textContent = ""; await open(); }
   catch (e) { $("#loginMsg").textContent = e.message; }
 });
+$("#segOwner").addEventListener("click", () => loginMode("owner"));
+$("#segBantay").addEventListener("click", () => loginMode("bantay"));
+$("#bLogout").addEventListener("click", () => bOut("", true));
 $("#logout").addEventListener("click", leave);
 for (const b of document.querySelectorAll(".langBtn")) b.addEventListener("click", () => setLang(I18N.lang === "en" ? "tl" : "en", true));
 if (savedLang()) setLang(savedLang(), false);
 $("#refresh").addEventListener("click", () => { lastStamp = ""; accCloud = {}; logCache = {}; cfgCache = {}; for (const k in annCache) delete annCache[k]; for (const k in annMsg) delete annMsg[k]; cfgDraft = {}; cfgMsg = {}; salesCache = {}; salesState = { key: "", data: null, prev: null, busy: false, error: "", note: "" }; load().catch(() => {}); });
-(async () => { if (await resume()) { $("#who").textContent = "naka-login"; open(); } else $("#loginBox").classList.remove("hidden"); })();
+(async () => {
+  const b = bSaved();
+  if (b && b.sess) return bStart(b);                                       // (v0.9.187) an attendant's phone stays logged in (until idle)
+  if (await resume()) { $("#who").textContent = "naka-login"; open(); } else $("#loginBox").classList.remove("hidden");
+})();
 </script>
 </body>
 </html>
