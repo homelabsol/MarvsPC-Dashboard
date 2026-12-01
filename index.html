@@ -67,6 +67,7 @@
 
   .login { max-width:400px; margin:12vh auto; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:28px; display:grid; gap:12px; box-shadow:var(--shadow); }
   .login h1 { margin:0; font-size:22px; }
+  .login .langBtn { justify-self:center; background:none; border:none; box-shadow:none; color:var(--muted); text-decoration:underline; min-height:0; padding:4px 8px; font-size:13px; cursor:pointer; }
   .login label { display:grid; gap:5px; font-size:13px; color:var(--muted); }
   .msg { min-height:21px; font-size:14px; color:#b91c1c; margin:0; }
 
@@ -233,6 +234,14 @@
   .cfgrow.check input { width:20px; min-height:20px; }
   .cfgrow select { min-height:42px; border:1px solid #c9d4e4; border-radius:10px; padding:0 10px; background:#fff; width:100%; }
   .raterows { display:grid; gap:8px; }
+  .stafflist { display:grid; gap:8px; }
+  .page:has(.spanel[data-tab=staff].on) .savebar { display:none; }
+  .staffrow { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:10px; align-items:center; padding:10px 12px; border:1px solid #e1e7f0; border-radius:10px; }
+  .staffrow .who b { display:block; font-size:14px; } .staffrow .who span { color:#5a6b85; font-size:13px; }
+  .staffrow .acts { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; } .staffrow .acts button { min-height:36px; padding:0 12px; }
+  .permedit { border:1px solid #c9d4e4; border-radius:10px; padding:12px; display:grid; gap:12px; }
+  .permedit h4 { margin:0; font-size:13px; color:#5a6b85; } .permgrp { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:6px 14px; }
+  @media (max-width:640px) { .staffrow { grid-template-columns:1fr; } .staffrow .acts { justify-content:flex-start; } }
   .raterow { display:grid; grid-template-columns:auto minmax(70px, 1fr) auto minmax(80px, 1fr) auto auto; gap:8px; align-items:center; }
   .raterow button { min-height:38px; padding:0 12px; }
 </style>
@@ -247,6 +256,7 @@
     <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
     <button class="primary" type="submit">Pumasok</button>
     <p class="msg" id="loginMsg" role="status"></p>
+    <button type="button" class="langBtn linkish" id="langBtnLogin" data-noi18n title="Tagalog / English">English</button>
   </form>
 </div>
 
@@ -254,7 +264,7 @@
   <div id="callBar" class="hidden" role="alert" aria-live="assertive"></div>
   <header class="top">
     <div class="logo" aria-hidden="true">MP</div><b>MarvsPC-Piso</b>
-    <div class="who"><span id="who"></span><button type="button" id="refresh">I-refresh</button><button type="button" id="logout">Logout</button></div>
+    <div class="who"><span id="who"></span><button type="button" class="langBtn" id="langBtn" data-noi18n title="Tagalog / English">English</button><button type="button" id="refresh">I-refresh</button><button type="button" id="logout">Logout</button></div>
   </header>
   <div class="shell">
     <nav class="side" id="side" aria-label="Mga bahagi ng dashboard"></nav>
@@ -267,6 +277,1640 @@
   </div>
 </div>
 
+<!-- I18N:BEGIN (made by tools/embed_dash_i18n.py from hub/web/i18n.js, i18n-admin.js and cloud/dashboard/i18n-dash.js; do not edit here) -->
+<script>window.I18N_SELF = true;</script>
+<script>/* hub/web/i18n.js */
+/* MarvsPC-Piso: Tagalog or English (v0.9.179, user Nob 30, 2026: "pag English lahat ng salita sa buong program ay dapat maging
+   English at walang Tagalog ang mananatili; kapag Tagalog as is").
+
+   The pages are written in Tagalog. When the shop's language (Settings, Pangkalahatan) is English, this file turns every
+   text on the page into English as it appears, also text written later by the page or sent by the main PC (a message, an
+   error), and the words of alert/confirm. Tagalog = nothing is touched. What the owner typed (shop name, announcements,
+   food) is left as typed, unless it happens to be one of the sentences below.
+
+   PAIRS: [Tagalog, English]. "{}" stands for any part (a name, an amount, a time); it is translated too. In the English,
+   {} take the parts in order, or {1} {2} ... to put them in another order. */
+(function () {
+  "use strict";
+  const PAIRS = [
+    // ---------- words and buttons used everywhere ----------
+    ["Isara", "Close"], ["Bumalik", "Back"], ["Kanselahin", "Cancel"], ["Sandali…", "Please wait…"], ["Sandali lang…", "Please wait…"],
+    ["May error. Subukan ulit.", "Something went wrong. Try again."], ["Oo", "Yes"], ["Hindi", "No"], ["Hindi pa", "Not yet"],
+    ["Huwag na", "Never mind"], ["Naka-on", "On"], ["Naka-off", "Off"], ["Sigurado?", "Sure?"], ["Sigurado ka?", "Are you sure?"], ["I-refresh", "Refresh"], ["Halaga", "Amount"],
+    ["Ibang halaga (₱)", "Other amount (₱)"], ["Halimbawa: 37", "Example: 37"], ["Cash", "Cash"], ["GCash", "GCash"], ["Bank", "Bank"],
+    ["Password", "Password"], ["Username", "Username"], ["Magpatuloy", "Continue"], ["Logout", "Logout"], ["Park", "Park"],
+    ["Bantay:", "Attendant:"], ["Para sa bantay", "For the attendant"], ["Paano nagbayad?", "How did they pay?"],
+    ["Paano magbabayad?", "How will you pay?"], ["GCash reference number", "GCash reference number"], ["GCash QR ng shop", "Shop's GCash QR"],
+    ["Ipadala ang bayad", "Send the payment"], ["Pumili ng halaga.", "Choose an amount."], ["Ilagay ang GCash reference number.", "Enter the GCash reference number."],
+    ["Palitan ang password", "Change password"], ["Natitira", "Left"], ["natitira", "left"], ["Natira: ", "Left: "], ["Kabuuan", "Total"], ["Kabuuan:", "Total:"],
+    ["kabuuan", "total"], ["Lahat", "All"], ["Buksan", "Open"], ["Bayad", "Payment"], ["Tinanggihan", "Rejected"], ["Naihatid na", "Delivered"],
+    ["Mag-login", "Login"], ["Mag-load", "Load"], ["Walk-in", "Walk-in"], ["Rates", "Rates"], ["Top-up", "Top-up"], ["History", "History"],
+
+    // ---------- lock screen (station.html) ----------
+    ["● Tinitingnan ng bantay ang PC na ito", "● The attendant is viewing this PC"], ["Tinitingnan ng bantay ang PC na ito", "The attendant is viewing this PC"],
+    ["Bagong account", "New account"], ["Para sa bantay (Super admin)", "For the attendant (Super admin)"],
+    ["Magbubukas ng PC para sa customer na walang account.", "Opens the PC for a customer without an account."],
+    ["Ang bantay lang ang makakagamit nito.", "Only the attendant can use this."], ["Walk-in para sa", "Walk-in for"],
+    ["Mag-logout", "Logout"], ["walang account", "no account"], ["sa account", "to an account"], ["Username ng customer", "Customer's username"],
+    ["Buksan ang PC", "Open the PC"],
+    ["Ilagay ang kasalukuyan mong password, at ang bago (6 na character pataas).", "Enter your current password and the new one (6 characters or more)."],
+    ["Kasalukuyang password", "Current password"], ["Bagong password", "New password"], ["Ulitin", "Repeat"], ["Palitan", "Change"],
+    ["Nakalimutan ang password?", "Forgot your password?"], ["Buong pangalan", "Full name"], ["hal. Juan Dela Cruz", "e.g. Juan Dela Cruz"],
+    ["Username (3-20 letra o numero)", "Username (3-20 letters or numbers)"], ["Password (6 pataas)", "Password (6 or more)"],
+    ["Ulitin ang password", "Repeat the password"], ["Phone number (hindi required)", "Phone number (optional)"],
+    ["Pumapayag akong i-save ng shop ang phone number ko para sa account na ito.", "I agree that the shop saves my phone number for this account."],
+    ["Gumawa ng account", "Create account"], ["Walang GCash QR. Piliin ang Cash at magbayad sa bantay.", "No GCash QR. Choose Cash and pay the attendant."],
+    ["Ilagay ang username mo. Ipapadala ang request sa bantay, at siya ang mag-a-approve. Pagkatapos, ikaw mismo ang pipili ng bagong password dito sa PC na ito.",
+     "Enter your username. The request goes to the attendant, who approves it. Then you choose your new password here on this PC."],
+    ["Humingi ng reset", "Ask for a reset"], ["Naipadala na ang request", "The request was sent"],
+    ["Lapitan ang bantay at sabihin ang username mo. Hihingan ka niya ng patunay na ikaw ang may-ari ng account. Mag-a-update ito kapag na-approve na. Hanggang 15 minuto ang request.",
+     "Go to the attendant and tell them your username. They will ask for proof that the account is yours. This updates once it is approved. The request lasts up to 15 minutes."],
+    ["Naaprubahan na", "Approved"], ["Pumili ng bagong password. Mayroon kang 10 minuto.", "Choose a new password. You have 10 minutes."],
+    ["Bagong password (6 pataas)", "New password (6 or more)"], ["Ulitin ang bagong password", "Repeat the new password"], ["Itakda ang password", "Set password"],
+    ["Naka-park ang PC na ito", "This PC is parked"], ["Tuloy ang oras habang wala ang naglalaro. Natitirang oras:", "The time keeps running while the player is away. Time left:"],
+    ["Password ng naka-park na account", "Password of the parked account"], ["Ituloy ang paglalaro", "Continue playing"],
+    ["Walang naka-login: magsa-shutdown ang PC sa", "Nobody is logged in: the PC shuts down in"],
+    ["para makatipid sa kuryente. Mag-login para hindi ituloy.", "to save electricity. Log in to stop it."],
+    ["TEST MODE: hindi tototohanin ang shutdown. Sa Shop mode lang ito nagsa-shutdown.", "TEST MODE: the shutdown is not real. It only shuts down in Shop mode."],
+    ["Powered by:", "Powered by:"], ["Sundan kami sa Facebook", "Follow us on Facebook"],
+    ["I-scan ang QR code gamit ang phone mo para makita ang page.", "Scan the QR code with your phone to see the page."],
+    ["QR ng {}", "QR of {}"], ["Para sa owner", "For the owner"], ["Buksan ang admin page", "Open the admin page"], ["Owner mode (30 minuto)", "Owner mode (30 minutes)"],
+    ["Owner mode + buksan ang folder ng program", "Owner mode + open the program folder"], ["Isara ang lock screen", "Close the lock screen"],
+    ["Owner mode: tanggal ang mga block at hindi babalik ang lock screen sa loob ng 30 minuto. Kung nakalimutan ang password, ilagay ang recovery code at piliin ang Owner mode.",
+     "Owner mode: the blocks are lifted and the lock screen will not come back for 30 minutes. If you forgot the password, enter the recovery code and choose Owner mode."],
+    ["I-load ang account", "Load the account"], ["I-load · ₱{} {} kay {}", "Load · ₱{} {} to {}"], ["Buksan ang PC · Ituloy ang {}", "Open the PC · Continue {}"],
+    ["Buksan ang PC · ₱{} {}", "Open the PC · ₱{} {}"], ["{} · natitira ngayon: {}", "{} · left now: {}"],
+    ["Na-load si {}: +{}. Natitira: {}.", "Loaded {}: +{}. Left: {}."], ["Hindi magkapareho ang bagong password.", "The new passwords do not match."],
+    ["Napalitan na ang password mo. Gamitin ang bago sa susunod na pag-login.", "Your password was changed. Use the new one next time you log in."],
+    ["Pasok na!", "You're in!"], ["Naka-login pa ang account mo sa {}.", "Your account is still logged in on {}."],
+    ["I-logout sa {} at dito na maglaro", "Log out on {} and play here"], ["Wala ka nang oras. Mag-load muna.", "You have no time left. Load first."],
+    ["Hindi magkapareho ang password.", "The passwords do not match."], ["Ang password ay hindi bababa sa 6 na character.", "The password must be at least 6 characters."],
+    ["Nagawa na ang account mo. Mag-load para makapaglaro.", "Your account was created. Load to play."],
+    ["Ibigay ang", "Give"], ["Piliin ang halaga, ibigay sa bantay, at", "Choose the amount, give it to the attendant, and"],
+    ["sa bantay. Pagkatapos niyang tanggapin, madadagdag ang", "to the attendant. Once they accept it, you get"], ["sa account mo.", "on your account."],
+    ["madadagdag ang oras sa account mo pagkatapos niyang tanggapin.", "the time is added to your account once they accept it."],
+    ["Ipadala ang request", "Send the request"],
+    ["Naipadala ang request. Ibigay ang ₱{} sa bantay. Pagkatanggap niya, madadagdag ang {} sa account mo.", "Request sent. Give ₱{} to the attendant. Once they receive it, {} is added to your account."],
+    ["Naipadala ang ₱{}. Kapag na-approve ng bantay, madadagdag ang {} at puwede ka nang mag-login.", "₱{} was sent. Once the attendant approves it, {} is added and you can log in."],
+    ["Na-logout dahil walang galaw nang matagal. Buo ang natitirang oras.", "Logged out after a long time with no activity. Your time left is kept."],
+    ["Naubos ang oras. Salamat!", "Time is up. Thank you!"],
+    ["Natapos ang session dahil nawala ang koneksyon. Hindi nasingil ang oras na iyon. Buo ang natitirang oras mo.", "The session ended because the connection was lost. That time was not charged. Your time left is kept."],
+    ["Na-logout dahil nag-restart ang PC. Buo ang natitirang oras.", "Logged out because the PC restarted. Your time left is kept."],
+    ["Pina-logout ng bantay. Buo ang natitirang oras.", "Logged out by the attendant. Your time left is kept."],
+    ["Pina-logout mula sa ibang PC. Buo ang natitirang oras.", "Logged out from another PC. Your time left is kept."],
+    ["Hindi maabot ang main PC", "Cannot reach the main PC"],
+    ["Natapos na ang session mo. Tawagin ang bantay (walk-in) habang hinihintay ang koneksyon. Buo ang natitirang oras mo.", "Your session ended. Call the attendant (walk-in) while waiting for the connection. Your time left is kept."],
+    ["Kumokonekta sa Hub…", "Connecting to the Hub…"], ["Sandali lang. Kapag hindi bumalik, tawagin ang bantay.", "One moment. If it does not come back, call the attendant."],
+    ["Walang internet", "No internet"], ["Walk-in lang muna. Tawagin ang bantay (cash o GCash) para magbukas ng PC.", "Walk-in only for now. Call the attendant (cash or GCash) to open a PC."],
+    ["Gumamit muna ng ibang PC.", "Please use another PC."], ["Hindi magagamit ang PC", "This PC cannot be used"], ["Walang lisensya.", "No license."],
+    ["Makipag-ugnayan sa owner.", "Contact the owner."], ["Inihahanda ang PC…", "Preparing the PC…"], ["Magre-restart ito para sa susunod na customer.", "It will restart for the next customer."],
+    ["Walang sagot. Subukan ulit o lapitan ang bantay.", "No answer. Try again or go to the attendant."], ["Hindi naaprubahan ang request. Lapitan ang bantay.", "The request was not approved. Go to the attendant."],
+    ["Nag-expire ang request. Humingi ulit.", "The request expired. Ask again."], ["Napalitan na ang password. Mag-login na.", "The password was changed. Log in now."],
+    ["Mali ang admin password o recovery code.", "Wrong admin password or recovery code."], ["Masyadong maraming maling subok. Maghintay ng 5 minuto.", "Too many wrong tries. Wait 5 minutes."],
+    ["Hindi tumatakbo ang Guard. I-restart ang PC.", "The Guard is not running. Restart the PC."], ["Buksan ito gamit ang start.bat", "Open this with start.bat"],
+    ["Ang lock screen ay para sa Station program, hindi sa browser.", "The lock screen is for the Station program, not for a browser."],
+
+    // ---------- timer (timer.html) ----------
+    ["Paliitin", "Make smaller"], ["Palakihin", "Make bigger"], ["⚠ Isang minuto na lang. I-save ang ginagawa mo.", "⚠ One minute left. Save your work."],
+    ["Walk-in · magpa-top up sa bantay", "Walk-in · top up at the attendant"], ["Nawala ang koneksyon. Mag-save na.", "Connection lost. Save now."],
+    ["I-end na ngayon", "End now"], ["Aalis saglit? Tuloy ang oras, naka-lock ang PC.", "Stepping away? The time keeps running, the PC is locked."],
+    ["Ibalik ang Game Menu sa harap", "Bring the Game Menu to the front"], ["🎮 Game Menu", "🎮 Game Menu"],
+    ["May nag-hang na game o app? Isara dito.", "A game or app froze? Close it here."], ["✖ Isara ang app", "✖ Close an app"], ["Isara ang app", "Close an app"],
+    ["Umorder ng pagkain o inumin", "Order food or drinks"], ["🍔 Pagkain", "🍔 Food"], ["Pagkain", "Food"],
+    ["Wala ang bantay? Tutunog ang phone ng owner.", "No attendant around? The owner's phone will ring."], ["Tawagan ang owner", "Call the owner"],
+    ["Ibaba ang tawag", "Hang up"], ["Mga bukas na program", "Open programs"], ["Naibayad", "Paid"], ["Nagamit", "Used"],
+    ["‹ Mas bago", "‹ Newer"], ["Mas luma ›", "Older ›"],
+    ["Mahina pa ang password mo (4 digit). Pagkalabas mo, pindutin sa lock screen ang", "Your password is still weak (4 digits). When you leave, press on the lock screen"],
+    ["Username ng bantay", "Attendant's username"], ["Dagdag oras", "Add time"], ["I-end ang session", "End the session"], ["Idagdag", "Add"],
+    ["I-end ang session? Mananatili sa account ang natitirang oras.", "End the session? The time left stays on the account."], ["Oo, i-end na", "Yes, end it"],
+    ["Mag-logout ang bantay", "Attendant logout"], ["Park mode", "Park mode"], [": aalis ka saglit (bibili, iihi, matutulog) at babalik ka.", ": you step away for a while (to buy, to the restroom, to rest) and come back."],
+    ["Ila-lock ang PC at", "The PC is locked and"], ["tuloy ang bawas ng oras", "the time keeps running"],
+    [". Hindi ka mala-logout dahil walang galaw, at hindi magsa-shutdown ang PC hangga't may oras ka. Para bumalik, ilagay ang PIN mo.",
+     ". You will not be logged out for no activity, and the PC will not shut down while you have time. To come back, enter your PIN."],
+    ["I-park ang PC", "Park the PC"], ["Mag-logout na? Mananatili sa account mo ang natitirang oras.", "Log out now? The time left stays on your account."],
+    ["Oo, mag-logout", "Yes, log out"], ["Hilahin para ilipat", "Drag to move"], ["Nandiyan ka pa ba?", "Are you still there?"],
+    ["Kapag walang galaw, ila-logout ka at mase-save ang natitirang oras mo.", "With no activity you will be logged out and your time left is saved."],
+    ["Oo, nandito pa ako", "Yes, I'm here"], ["Tinatapos ang session…", "Ending the session…"],
+    ["{} Mag-save na. Matatapos ang session sa {}.{}", "{} Save now. The session ends in {}.{}"], ["Walang internet.", "No internet."], ["Nawala ang koneksyon.", "Connection lost."],
+    ["Walk-in na lang muna sa bantay.", "Walk-in at the attendant for now."],
+    ["Kausap mo na ang owner. Magsalita sa headset.", "You are talking to the owner. Speak into the headset."],
+    ["Hindi maabot ang boses sa phone. Naka-WiFi ba ang phone ng owner na kapareho ng shop?", "The voice cannot reach the phone. Is the owner's phone on the shop's WiFi?"],
+    ["Sumagot ang owner. Kumokonekta ang boses…", "The owner answered. Connecting the voice…"], ["Natanggap ng owner. Hintayin siya.", "The owner got it. Please wait for them."],
+    ["Natanggap ng owner. Hintayin ang boses niya…", "The owner got it. Wait for their voice…"], ["Tapos na ang tawag.", "The call ended."],
+    ["Walang sumagot. Tawagin ang bantay.", "No answer. Call the attendant."], ["Tinatawagan ang owner…", "Calling the owner…"],
+    ["Tinawagan ang owner. Hintayin ang sagot.", "The owner was called. Wait for the answer."],
+    ["Naipadala, pero baka hindi maabot ang phone ng owner. Tawagin din ang bantay.", "Sent, but the owner's phone may not get it. Call the attendant too."],
+    ["Tinawagan ang owner, pero hindi magagamit ang headset (walang boses). Tawagin din ang bantay.", "The owner was called, but the headset cannot be used (no voice). Call the attendant too."],
+    ["Wala pang history.", "No history yet."], ["Hinihintay ang approval: ₱{} (ref …{}), {}", "Waiting for approval: ₱{} (ref …{}), {}"],
+    ["Walang bukas na program.", "No open programs."], ["Hindi maisara. Sabihan ang bantay.", "Could not close it. Tell the attendant."], ["Naisara: {}", "Closed: {}"],
+    ["Idagdag · ₱{} {}", "Add · ₱{} {}"], ["Naidagdag ang {} min.", "{} min added."], ["Tinapos ang session.", "The session was ended."],
+    ["Ibigay ang bayad sa bantay. Pagkatanggap niya, madadagdag ang oras sa account mo.", "Give the payment to the attendant. Once they receive it, the time is added to your account."],
+    ["Naipadala. Ibigay ang ₱{} sa bantay; pagkatanggap niya, madadagdag ang oras.", "Sent. Give ₱{} to the attendant; once they receive it, the time is added."],
+    ["Naipadala ang ₱{}. Madadagdag ang oras pag-approve ng bantay.", "₱{} was sent. The time is added once the attendant approves it."],
+    ["Load", "Load"], ["Load / top-up", "Load / top-up"], ["Nagamit (laro)", "Used (play)"], ["Adjustment ng bantay", "Attendant's adjustment"], ["Refund", "Refund"],
+    ["Voucher", "Voucher"], ["Bawas", "Deduction"], ["Pag-sync sa cloud", "Cloud sync"], ["galing sa ibang PC", "from another PC"],
+
+    // ---------- Game Menu (menu.html) ----------
+    ["Itago ang Game Menu; nasa taskbar ito", "Hide the Game Menu; it stays on the taskbar"], ["▁ Itago", "▁ Hide"], ["⏸ Park (isara muna)", "⏸ Park (step away)"],
+    ["⏻ Logout", "⏻ Logout"], ["🔍 Hanapin...", "🔍 Search..."], ["🔥 Pinakasikat", "🔥 Most popular"], ["🧰 Apps / Tools", "🧰 Apps / Tools"],
+    ["💻 Specs ng PC", "💻 PC specs"], ["🏆 Top Points", "🏆 Top Points"], ["🎁 Premyo", "🎁 Prizes"], ["💰 Rates", "💰 Rates"], ["Anunsyo", "Announcements"],
+    ["📢 Anunsyo", "📢 Announcements"], ["🖼️ Advertisement", "🖼️ Advertisement"], ["Hindi ngayon. Subukan ulit.", "Not now. Try again."],
+    ["Resulta para sa \"{}\"", "Results for \"{}\""], ["Walang nahanap.", "Nothing found."], ["Wala pang laman ang tab na ito.", "This tab is empty."],
+    ["Binubuksan ang", "Opening"], ["Binubuksan ang {}", "Opening {}"], ["Hindi mabuksan. Sabihan ang bantay.", "Could not open it. Tell the attendant."],
+    ["Games", "Games"], ["Apps", "Apps"], ["Browser", "Browser"], ["Wala pang points. Mag-load para makasali!", "No points yet. Load to join!"],
+    ["Ikaw:", "You:"], ["Ikaw", "You"], ["Premyo", "Prizes"], ["Points", "Points"], ["Points at premyo", "Points and prizes"],
+    ["₱{} pa para sa susunod na point", "₱{} more for the next point"], ["Top Points · {}", "Top Points · {}"], ["Tuloy-tuloy", "All time"], ["Lahat ng panahon", "All time"], ["pa para sa susunod na point", "more for the next point"], ["naghihintay pa sa main PC", "waiting for the main PC"],
+    ["Hindi makuha ang Game Menu: {}. Sinusubukan ulit…", "Could not get the Game Menu: {}. Trying again…"],
+    ["I-park ang PC? Tuloy ang oras mo; bumalik gamit ang password mo.", "Park the PC? Your time keeps running; come back with your password."],
+    ["Mag-logout na? Mase-save ang natitirang oras mo.", "Log out now? Your time left will be saved."], ["Iba pang games", "Other games"],
+
+    // ---------- food store (store.html) ----------
+    ["🍔 Pagkain at inumin", "🍔 Food and drinks"], ["Order mo", "Your order"], ["Mag-checkout", "Checkout"], ["Alisin lahat", "Remove all"],
+    ["Ibabayad mo sa bantay pagdala ng pagkain sa PC mo.", "You pay the attendant when the food is brought to your PC."], ["QR ng bayad", "Payment QR"],
+    ["I-scan ang QR, bayaran ang eksaktong halaga, at ilagay sa ibaba ang reference number.", "Scan the QR, pay the exact amount, and enter the reference number below."],
+    ["Reference number ng bayad", "Payment reference number"], ["hal. 1234567890123", "e.g. 1234567890123"], ["Ipadala ang order", "Send the order"],
+    ["Naipadala, hinihintay ang bantay", "Sent, waiting for the attendant"], ["Tinanggap na, inihahanda", "Accepted, being prepared"], ["Kinansela mo", "You cancelled"],
+    ["Wala pang laman ang menu.", "The menu is empty."], ["Hanggang 10 bawat item at 20 lahat sa isang order.", "Up to 10 of each item and 20 in all per order."],
+    ["Pindutin ang pagkain para idagdag.", "Tap a food to add it."], ["Mga order ko", "My orders"],
+    ["Hindi mabuksan ang QR. Pumili ng ibang bayad.", "Could not open the QR. Choose another payment."], ["I-scan ang GCash QR", "Scan the GCash QR"],
+    ["I-scan ang QR ng bank", "Scan the bank QR"], [", bayaran ang eksaktong halaga, at ilagay sa ibaba ang reference number.", ", pay the exact amount, and enter the reference number below."],
+    ["Naipadala na ang order mo! Hintayin ang bantay.", "Your order was sent! Wait for the attendant."], ["Hindi mabuksan. Isara at buksan ulit.", "Could not open it. Close and open again."],
+    ["Inumin", "Drinks"], ["Pancit", "Noodles"], ["Kanin at Ulam", "Rice meals"], ["Pang-himagas", "Desserts"], ["Iba pa", "Others"], ["Meron pa", "Available"], ["Ubos na", "Sold out"],
+
+    // ---------- pop-up (popup.html) ----------
+    ["Mensahe mula sa shop", "Message from the shop"], ["Babala mula sa shop", "Warning from the shop"],
+
+    // ---------- messages from the main PC that a customer or attendant can see ----------
+    ["Mali ang username o password.", "Wrong username or password."], ["Mali ang username o password. Natitirang subok: {}.", "Wrong username or password. Tries left: {}."],
+    ["Ilagay ang username at password.", "Enter the username and password."], ["Wala ka nang natitirang oras. Mag-load muna.", "You have no time left. Load first."],
+    ["Naka-login pa ang account mo sa {}. I-logout muna doon, o hintayin ang ilang segundo.", "Your account is still logged in on {}. Log out there first, or wait a few seconds."],
+    ["Ang username na iyan ay nakalaan sa walk-in. Pumili ng iba.", "That username is reserved for walk-ins. Choose another."],
+    ["Kinuha na ang username na ito. Pumili ng iba.", "This username is taken. Choose another."], ["Puwede ang username na ito.", "This username is available."],
+    ["Ang username na iyan ay nakalaan sa walk-in.", "That username is reserved for walk-ins."], ["Sandali lang. Subukan ulit pagkalipas ng isang minuto.", "One moment. Try again in a minute."],
+    ["Ilagay ang buong pangalan (2 hanggang 60 letra).", "Enter your full name (2 to 60 letters)."], ["Phone number: 11 digits na nagsisimula sa 09.", "Phone number: 11 digits starting with 09."],
+    ["Ang password ay hindi bababa sa {} na character.", "The password must be at least {} characters."], ["Ang password ay hindi lalampas sa {} na character.", "The password must be at most {} characters."],
+    ["Palitan ng ibang password ang bago.", "Use a different new password."], ["Walang ganitong username.", "No such username."], ["Walang account na may ganyang username.", "No account with that username."],
+    ["Ang GCash reference number ay 10-20 numero.", "The GCash reference number is 10-20 digits."], ["Nagamit na ang reference number na ito.", "This reference number was already used."],
+    ["May 3 ka nang request na naghihintay. Hintayin muna ang bantay.", "You already have 3 requests waiting. Wait for the attendant first."],
+    ["Para sa walk-in, magpa-top up sa bantay.", "For a walk-in, top up at the attendant."], ["Hindi puwedeng i-park ang walk-in. Magpa-top up sa bantay kung kailangan.", "A walk-in cannot be parked. Top up at the attendant if needed."],
+    ["Walang password ang walk-in.", "A walk-in has no password."], ["Naka-maintenance ang PC na ito.", "This PC is under maintenance."],
+    ["May naka-login na sa PC na ito.", "Someone is already logged in on this PC."], ["May gumagamit na sa PC na ito.", "This PC is already in use."],
+    ["Walang naka-login sa PC na ito.", "Nobody is logged in on this PC."], ["Walang naglalaro sa PC na ito.", "Nobody is playing on this PC."],
+    ["Walang internet. Walk-in lang muna: tawagin ang bantay (cash o GCash).", "No internet. Walk-in only for now: call the attendant (cash or GCash)."],
+    ["Walang internet. Walk-in lang muna: tawagin ang bantay.", "No internet. Walk-in only for now: call the attendant."],
+    ["Walang internet, o hindi maabot ang cloud. Subukan ulit.", "No internet, or the cloud cannot be reached. Try again."],
+    ["Walang rate para sa ₱{}. Pumili sa mga halaga sa listahan.", "No rate for ₱{}. Choose an amount from the list."],
+    ["Hindi mabubuo ang ₱{} mula sa mga rate ({}).", "₱{} cannot be made from the rates ({})."], ["Hindi mabubuo ang ₱{} mula sa mga rate ({}). Subukan ang {}.", "₱{} cannot be made from the rates ({}). Try {}."],
+    ["Hanggang ₱{} lang ang ibang halaga. Pumili sa listahan o lumapit sa bantay.", "Other amounts go up to ₱{} only. Choose from the list or go to the attendant."],
+    ["Mag-login muna ang bantay.", "The attendant must log in first."], ["Naka-lock muna ang Walk-in. Subukan ulit pagkatapos ng {} segundo.", "Walk-in is locked for now. Try again after {} seconds."],
+    ["Limang maling subok. Naka-lock ang Walk-in nang {} segundo.", "Five wrong tries. Walk-in is locked for {} seconds."],
+    ["Wala kang pahintulot dito. Owner lang ang makakagawa nito.", "You are not allowed to do this. Only the owner can."],
+    ["Hanggang ₱{} lang ang puwede mong i-load. Tawagin ang owner para sa mas malaki.", "You can load up to ₱{} only. Call the owner for more."],
+    ["Pumili muna ng pagkain.", "Choose some food first."], ["Pumili ng paraan ng bayad.", "Choose a way to pay."], ["Hindi pa available ang paraan ng bayad na ito. Pumili ng iba.", "This way to pay is not available yet. Choose another."],
+    ["Ilagay ang reference number ng bayad (6 hanggang 30 na letra o numero).", "Enter the payment reference number (6 to 30 letters or numbers)."],
+    ["May item na ubos na o wala na sa menu. Balikan ang listahan.", "An item is sold out or no longer on the menu. Check the list again."],
+    ["Hanggang {} lang ang bawat item.", "Up to {} of each item only."], ["Hanggang {} na piraso lang sa isang order.", "Up to {} pieces only per order."],
+    ["May dalawa ka nang order na hinihintay. Hintayin muna itong dumating.", "You already have two orders waiting. Wait for them first."],
+    ["Hindi na mapapawalang-bisa ang order na ito. Sabihin sa bantay.", "This order can no longer be cancelled. Tell the attendant."],
+    ["Nabayaran na sa GCash o bank ito. Sabihin sa bantay kung ipapawalang-bisa.", "This was already paid by GCash or bank. Tell the attendant to cancel it."],
+    ["Walang ganitong order.", "No such order."], ["Walang ganitong item.", "No such item."], ["Wala na ang item na ito sa Game Menu.", "This item is no longer in the Game Menu."],
+    ["Bagong PC ito sa server. Hinihintay na tanggapin ito ng owner o technician sa admin page (Mga PC, Tanggapin).", "This is a new PC of the server. Waiting for the owner or technician to accept it on the admin page (PCs, Accept)."],
+    ["Hindi na pending ang request na ito (baka nag-expire na).", "This request is no longer pending (it may have expired)."],
+    ["Subukan ulit sa ilang segundo.", "Try again in a few seconds."], ["Mag-login ulit.", "Please log in again."],
+  ];
+
+  // Short pieces inside longer text (times, words): used when no whole sentence matched.
+  const FRAG = [
+    [/(\d+) oras (\d+) min/g, "$1 hr $2 min"], [/(\d+) oras/g, "$1 hr"], [/(\d+) minuto/g, "$1 minutes"], [/(\d+) segundo/g, "$1 seconds"],
+    [/(\d+) araw/g, "$1 days"], [/\bEnero\b/g, "January"], [/\bPebrero\b/g, "February"], [/\bMarso\b/g, "March"], [/\bAbril\b/g, "April"],
+    [/\bMayo\b/g, "May"], [/\bHunyo\b/g, "June"], [/\bHulyo\b/g, "July"], [/\bAgosto\b/g, "August"], [/\bSetyembre\b/g, "September"],
+    [/\bOktubre\b/g, "October"], [/\bNobyembre\b/g, "November"], [/\bDisyembre\b/g, "December"], [/Naghihintay ng approval/g, "Waiting for approval"], [/Naipadala, hinihintay ang bantay/g, "Sent, waiting for the attendant"],
+    [/Tinanggap na, inihahanda/g, "Accepted, being prepared"], [/Naihatid na/g, "Delivered"], [/Kinansela mo/g, "You cancelled"], [/Tinanggihan/g, "Rejected"],
+    [/ kay /g, " to "], [/\bbenta\b/g, "sales"], [/\bkinita\b/g, "earned"], [/\bnatitira\b/g, "left"], [/\bNatitira\b/g, "Left"], [/\bngayon\b/g, "now"], [/\bLahat\b/g, "All"],
+  ];
+
+  const norm = (s) => s.replace(/\s+/g, " ").trim();
+  const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const exact = new Map(), tmpl = [];
+  function addPairs(list) {
+    for (const [tl, en] of list) {
+      const k = norm(tl);
+      if (k.includes("{}")) tmpl.push([new RegExp("^" + k.split("{}").map(escRe).join("(.+?)") + "$", "s"), en]);
+      else exact.set(k, en);
+    }
+    tmpl.sort((a, b) => b[0].source.length - a[0].source.length);   // the longest (most precise) sentence first
+  }
+  addPairs(PAIRS);
+
+  function whole(t, depth) {                              // a sentence we know, or null
+    if (exact.has(t)) return exact.get(t);
+    if (depth < 3) for (const [re, en] of tmpl) {
+      const m = t.match(re);
+      if (!m) continue;
+      const parts = m.slice(1).map((p) => core(norm(p), depth + 1));
+      let i = 0;
+      return /\{\d\}/.test(en) ? en.replace(/\{(\d)\}/g, (_, n) => parts[+n - 1] ?? "") : en.replace(/\{\}/g, () => parts[i++] ?? "");
+    }
+    return null;
+  }
+  function frag(t) {
+    let out = t;
+    for (const [re, rep] of FRAG) out = out.replace(re, rep);
+    return out;
+  }
+  // Text the page joined together (two sentences, or parts with " · " between): each piece on its own.
+  const SPLIT = /(\s·\s|(?<=[.!?])\s+(?=[A-Z0-9⚠✓₱(]))/;
+  function core(t, depth) {
+    if (exact.has(t)) return exact.get(t);
+    const pieces = t.split(SPLIT);
+    if (pieces.length > 1) {                              // every sentence known on its own: that is the safest reading
+      const each = pieces.map((x, i) => (i % 2 ? x : whole(x, depth)));
+      if (each.every((x) => x !== null)) return each.join("");
+    }
+    const w = whole(t, depth);
+    if (w !== null) return w;
+    if (pieces.length > 1) return pieces.map((x, i) => (i % 2 ? x : (whole(x, depth) ?? frag(x)))).join("");
+    return frag(t);
+  }
+  function tr(s) {                                       // keeps the spaces around the text (they join it to the next piece)
+    if (s == null) return s;
+    s = String(s);
+    if (!/[A-Za-z]/.test(s)) return s;
+    const t = norm(s);
+    const out = core(t, 0);
+    if (out === t) return s.trim().includes("\n") ? s.split("\n").map((x) => (x.trim() ? tr(x) : x)).join("\n") : s;   // lines of an alert
+    const lead = s.match(/^\s*/)[0], tail = s.match(/\s*$/)[0];
+    return lead + out + tail;
+  }
+
+  // ---------- the page ----------
+  let LANG = "tl";
+  const SKIP = new Set(["SCRIPT", "STYLE", "TEXTAREA", "CODE"]);
+  const ATTRS = ["placeholder", "title", "aria-label", "alt", "data-label"];   // data-label: a table cell on a phone (cloud dashboard)
+  const seen = new WeakMap();                            // node -> {orig, shown}: what the page wrote, and what we showed
+  const seenAttr = new WeakMap();                        // element -> {attr: {orig, shown}}
+  function skipped(el) { return !el || SKIP.has(el.tagName) || (el.closest && el.closest("[data-noi18n]")); }
+  function doText(n) {
+    if (skipped(n.parentElement)) return;
+    const rec = seen.get(n), cur = n.data;
+    if (rec && cur === rec.shown) return;
+    const shown = tr(cur);
+    seen.set(n, { orig: cur, shown });
+    if (shown !== cur) n.data = shown;
+  }
+  function doAttrs(el) {
+    if (!el || (el.tagName !== "TEXTAREA" && skipped(el)) || (el.closest && el.closest("[data-noi18n]"))) return;
+    let map = seenAttr.get(el);
+    for (const a of ATTRS.concat(el.tagName === "INPUT" && /^(button|submit)$/i.test(el.type) ? ["value"] : [])) {
+      if (!el.hasAttribute(a)) continue;
+      const cur = el.getAttribute(a), rec = map && map[a];
+      if (rec && cur === rec.shown) continue;
+      const shown = tr(cur);
+      map = map || {}; map[a] = { orig: cur, shown }; seenAttr.set(el, map);
+      if (shown !== cur) el.setAttribute(a, shown);
+    }
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return doText(root);
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
+    if (root.nodeType === 1) { if (skipped(root)) return; doAttrs(root); }
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) n.nodeType === 3 ? doText(n) : doAttrs(n);
+  }
+  function restore(root) {                               // back to what the page wrote (Tagalog)
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (n.nodeType === 3) { const r = seen.get(n); if (r && n.data === r.shown) n.data = r.orig; seen.delete(n); }
+      else { const m = seenAttr.get(n); if (m) for (const [a, r] of Object.entries(m)) if (n.getAttribute(a) === r.shown) n.setAttribute(a, r.orig); seenAttr.delete(n); }
+    }
+  }
+  const observer = new MutationObserver((list) => {
+    for (const m of list) {
+      if (m.type === "characterData") doText(m.target);
+      else if (m.type === "attributes") doAttrs(m.target);
+      else m.addedNodes.forEach(walk);
+    }
+  });
+  function set(lang) {
+    lang = lang === "en" ? "en" : "tl";
+    if (lang === LANG) return;
+    LANG = lang;
+    document.documentElement.lang = lang === "en" ? "en" : "fil";
+    if (lang === "en") {
+      walk(document.documentElement);
+      observer.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS.concat(["value"]) });
+    } else {
+      observer.disconnect();
+      restore(document.documentElement);
+    }
+    window.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
+  }
+  const nativeAlert = window.alert.bind(window), nativeConfirm = window.confirm.bind(window), nativePrompt = window.prompt.bind(window);
+  window.alert = (m) => nativeAlert(LANG === "en" ? tr(m) : m);
+  window.confirm = (m) => nativeConfirm(LANG === "en" ? tr(m) : m);
+  window.prompt = (m, d) => nativePrompt(LANG === "en" ? tr(m) : m, d);
+
+  async function load() {
+    if (window.I18N_SELF) return;                        // (v0.9.184) the cloud dashboard picks its own language (no main PC)
+    try {
+      const r = await fetch("/api/lang", { cache: "no-store" });
+      if (r.ok) set((await r.json()).lang);
+    } catch (e) { /* the main PC is not reachable: keep what is shown */ }
+  }
+  // (v0.9.181) a page with many more words (the admin page) brings its own list: i18n-admin.js
+  function add(list) { addPairs(list); if (LANG === "en") walk(document.documentElement); }
+  window.I18N = { set, add, tr: (s) => (LANG === "en" ? tr(s) : s), get lang() { return LANG; }, load };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();
+  if (!window.I18N_SELF) setInterval(load, 60000);       // a change in Settings reaches the open screens within a minute
+})();
+
+</script>
+<script>/* hub/web/i18n-admin.js */
+/* MarvsPC-Piso: the English of the admin page, its messages and the Log (v0.9.181; the engine is i18n.js).
+   [Tagalog, English]; "{}" = any part, translated too; {1} {2} put the parts in another order. */
+(function () {
+  "use strict";
+  const PAIRS = [
+  ["Sino ang papasok", "Who is logging in"],
+  ["Bantay", "Attendant"],
+  ["Ilagay ang admin password.", "Enter the admin password."],
+  ["Username ng bantay", "Attendant's username"],
+  ["Pumasok", "Log in"],
+  ["Pangunahing menu", "Main menu"],
+  ["Mga request", "Requests"],
+  ["Pagkain", "Food"],
+  ["Points at premyo", "Points and prizes"],
+  ["Mga PC", "PCs"],
+  ["Itsura", "Appearance"],
+  ["Ilagay ang license key", "Enter the license key"],
+  ["Isara muna", "Close for now"],
+  ["Walang aktibong lisensya", "No active license"],
+  ["Hindi magagamit ang mga PC", "The PCs cannot be used"],
+  ["(walang login at walang walk-in) hangga't walang lisensya. Ang naglalaro ngayon ay tatapusin ang oras niya.", "(no login and no walk-in) until there is a license. Whoever is playing now finishes their time."],
+  ["License key o emergency code", "License key or emergency code"],
+  ["I-activate", "Activate"],
+  ["(walang internet, o may problema ang lisensya): ibigay sa provider ang numerong", "(no internet, or a license problem): give the provider the number"],
+  [", at ilagay sa itaas ang emergency code na ibibigay niya. Bubukas ang system nang", ", and enter above the emergency code they give you. The system opens for"],
+  ["araw.", "days."],
+  ["Paalala: hindi pa ito handa sa PC na ito; kailangan munang makakonekta sa cloud kahit isang beses.", "Note: this is not ready on this PC yet; it must connect to the cloud at least once."],
+  ["Para sa license key, kailangang naka-connect ang cloud:", "For a license key, the cloud must be connected:"],
+  ["Settings, Cloud", "Settings, Cloud"],
+  ["Walang internet. Walk-in lang muna ang mga PC.", "No internet. The PCs are walk-in only for now."],
+  ["Sariling benta ngayong araw", "Own sales today"],
+  ["Sariling benta ngayon", "Own sales today"],
+  ["load", "loads"],
+  ["Cash na iaabot", "Cash to hand over"],
+  ["Buod ngayong araw", "Today's summary"],
+  ["Benta / load ngayon", "Sales / loads today"],
+  ["Kinita ngayon (nagamit na oras)", "Earned today (time used)"],
+  ["ang nagamit", "used"],
+  ["Online na PC", "PCs online"],
+  ["Naghihintay ng approval", "Waiting for approval"],
+  ["Naglalaro", "Playing"],
+  ["Natitirang oras", "Time left"],
+  ["Aksyon", "Actions"],
+  ["Para i-approve", "To approve"],
+  ["Tingnan lahat", "See all"],
+  ["Reset ng password", "Password reset"],
+  ["Kita: huling 7 araw", "Income: last 7 days"],
+  ["Benta / load", "Sales / loads"],
+  ["Kinita (nagamit)", "Earned (used)"],
+  ["Benta at kinita sa huling 7 araw", "Sales and earnings in the last 7 days"],
+  ["Mabilis na gawin", "Quick actions"],
+  ["o ibang halaga (₱)", "or another amount (₱)"],
+  ["I-load", "Load"],
+  ["Dagdag o bawas na minuto", "Add or remove minutes"],
+  ["Minuto (+/−)", "Minutes (+/−)"],
+  ["Dahilan", "Reason"],
+  ["I-save", "Save"],
+  ["Mga customer ngayong araw", "Customers today"],
+  ["Buong Sales Report", "Full Sales Report"],
+  ["Pangalan", "Name"],
+  ["Naibayad", "Paid"],
+  ["Oras na nagamit", "Time used"],
+  ["GCash na naghihintay ng approval", "GCash waiting for approval"],
+  ["Tingnan muna sa GCash app mo kung pumasok ang bayad at tugma ang reference number bago i-approve.", "Check in your GCash app that the payment came in and the reference number matches before approving."],
+  ["Oras", "Time"],
+  ["Request na reset ng password", "Password reset requests"],
+  ["Pumunta sa customer at", "Go to the customer and"],
+  ["tiyaking siya ang may-ari ng account", "make sure they own the account"],
+  ["bago i-approve: tanungin ang pangalan, phone, o kung kailan siya huling naglaro. Pagka-approve, siya mismo ang pipili ng bagong password sa PC niya; hindi mo malalaman ang password.", "before approving: ask for the name, phone, or when they last played. Once approved, they choose the new password on their PC; you will never know it."],
+  ["Huling laro", "Last played"],
+  ["Wallpaper ng lock screen", "Lock screen wallpaper"],
+  ["Mag-upload ng", "Upload"],
+  ["isang larawan", "one picture"],
+  ["para sa lock screen ng mga customer PC.", "for the lock screen of the customer PCs."],
+  ["Walang blur o animation", "No blur or animation"],
+  [", isang larawan lang, kaya hindi bibigat ang PC. Paliliitin ito ng pahinang ito sa hindi hihigit sa 1920 × 1080 (karaniwang 100 hanggang 500 KB) bago ipadala.", ", just one picture, so the PC stays light. This page shrinks it to at most 1920 × 1080 (usually 100 to 500 KB) before sending."],
+  ["Wala pang wallpaper", "No wallpaper yet"],
+  ["Pumili ng larawan (JPG, PNG, o WebP)", "Choose a picture (JPG, PNG, or WebP)"],
+  ["Dilim sa ibabaw ng larawan (para malinaw ang sulat)", "Darkness over the picture (so the text is clear)"],
+  ["Wala", "None"],
+  ["Kaunti", "Light"],
+  ["Katamtaman", "Medium"],
+  ["Madilim", "Dark"],
+  ["I-save ang wallpaper", "Save the wallpaper"],
+  ["Alisin ang wallpaper", "Remove the wallpaper"],
+  ["Paalala:", "Note:"],
+  ["ikaw ang may pananagutan na may karapatan kang gamitin ang larawan. Huwag gumamit ng mga karakter ng laro o logo ng ibang kumpanya na wala kang pahintulot.", "you are responsible for having the right to use the picture. Do not use game characters or other companies' logos without permission."],
+  ["Pangalan ng shop, numero ng PC, at rates", "Shop name, PC number, and rates"],
+  ["Palitan ang", "Change the"],
+  ["kulay ng letra", "text color"],
+  [", ilagay ang", ", put your"],
+  ["logo", "logo"],
+  ["mo sa halip na pangalan ng shop, at piliin ang", "instead of the shop name, and choose the"],
+  ["laki at kulay ng rates", "size and color of the rates"],
+  [". Para ito sa", ". This is for the"],
+  ["lock screen ng lahat ng customer PC", "lock screen of all customer PCs"],
+  [". Kapag naka-connect ang cloud,", ". When the cloud is connected,"],
+  ["iisa ang itsura ng buong shop", "the whole shop has one look"],
+  [": kukunin ito ng lahat ng PC na sumali sa shop (sa diskless, ang server ang may hawak para sa lahat ng client). Lalabas ito sa loob ng 5 hanggang 10 minuto.", ": every PC that joined the shop takes it (in diskless, the server holds it for all clients). It shows within 5 to 10 minutes."],
+  ["Pangalan ng shop, ipakita bilang", "Show the shop name as"],
+  ["Letra (pangalan ng shop)", "Text (shop name)"],
+  ["Logo (PNG, JPG, o WebP; kusang pinapaliit)", "Logo (PNG, JPG, or WebP; shrunk automatically)"],
+  ["I-upload ang logo", "Upload the logo"],
+  ["Alisin ang logo", "Remove the logo"],
+  ["Kulay ng letra ng pangalan ng shop", "Text color of the shop name"],
+  ["Kulay ng plato sa likod nito", "Color of the plate behind it"],
+  ["Kulay ng letra ng numero ng PC (PC-02)", "Text color of the PC number (PC-02)"],
+  ["Kulay ng kahon ng numero ng PC", "Color of the PC number box"],
+  ["Laki ng letra ng rates", "Text size of the rates"],
+  ["Maliit", "Small"],
+  ["Malaki", "Large"],
+  ["Napakalaki", "Extra large"],
+  ["Kulay ng presyo (₱)", "Price color (₱)"],
+  ["Kulay ng oras", "Time color"],
+  ["Ibalik sa dati", "Reset to default"],
+  ["Pagka-login ng customer, ang Game Menu ang buong screen: mga poster ng games, apps at browser. Isang pindot lang para buksan.", "After the customer logs in, the Game Menu fills the screen: posters of games, apps and browsers. One tap opens them."],
+  ["Ipakita ang Game Menu pagka-login", "Show the Game Menu after login"],
+  ["I-lock sa Game Menu", "Lock to the Game Menu"],
+  [": walang desktop, taskbar at Start menu ang customer (sa customer PC na naka-Shop mode lang; bumabalik ang desktop sa Owner mode)", ": the customer has no desktop, taskbar or Start menu (only on customer PCs in Shop mode; the desktop comes back in Owner mode)"],
+  ["Itsura ng Game Menu", "Game Menu look"],
+  ["Ikaw lang (dito sa admin page) ang makakapagpalit nito, hindi ang customer. Isang larawan at patag na dilim lang:", "Only you (here on the admin page) can change this, not the customer. One picture and a flat darkness only:"],
+  ["walang blur o animation", "no blur or animation"],
+  [", kaya hindi bumibigat ang PC habang naglalaro.", ", so the PC stays light while playing."],
+  ["Ayos", "Layout"],
+  ["🖼️ Poster", "🖼️ Poster"],
+  ["🟦 Icon", "🟦 Icon"],
+  ["Kulay ng menu", "Menu color"],
+  ["Pamagat sa banner", "Banner title"],
+  ["Blangko = pangalan ng shop", "Blank = shop name"],
+  ["Dilim ng background", "Background darkness"],
+  ["Icon ng mga tab", "Tab icons"],
+  ["Mga kahon sa gilid", "Side boxes"],
+  ["I-save ang itsura", "Save the look"],
+  ["Mga larawan", "Pictures"],
+  ["Banner sa itaas", "Top banner"],
+  ["Walang banner (kulay ng menu)", "No banner (menu color)"],
+  ["Malapad na larawan. Ang iba ay ginugupit sa gitna para sumakto.", "A wide picture. Others are cropped in the middle to fit."],
+  ["Pumili ng larawan", "Choose a picture"],
+  ["Alisin", "Remove"],
+  ["Logo ng shop", "Shop logo"],
+  ["PNG, walang background", "PNG, no background"],
+  ["Walang logo (pamagat lang)", "No logo (title only)"],
+  ["Nasa gitna ng banner.", "In the middle of the banner."],
+  ["hanggang 600 × 800", "up to 600 × 800"],
+  ["Walang advertisement", "No advertisement"],
+  ["Sa kanan ng Game Menu: promo, poster o logo.", "On the right of the Game Menu: a promo, poster or logo."],
+  ["Walang background (madilim)", "No background (dark)"],
+  ["Sa likod ng lahat. Ang dilim ay pinipili sa kaliwa.", "Behind everything. The darkness is chosen on the left."],
+  ["📢 Anunsyo sa Game Menu", "📢 Announcements in the Game Menu"],
+  ["Hanggang 3 maikling mensahe at isang linya ng contact, sa kahon sa kanan ng Game Menu ng customer. Walang laman = walang kahon. Iisa para sa buong shop; puwede ring palitan sa cloud dashboard (Settings).", "Up to 3 short messages and one contact line, in the box on the right of the customer's Game Menu. Empty = no box. One for the whole shop; it can also be changed on the cloud dashboard (Settings)."],
+  ["Mensahe 1", "Message 1"],
+  ["hal. PROMO: ₱20 = 1 oras at 10 minuto ngayong Sabado!", "e.g. PROMO: ₱20 = 1 hour and 10 minutes this Saturday!"],
+  ["Mensahe 2", "Message 2"],
+  ["hal. Bagong game: Black Myth Wukong", "e.g. New game: Black Myth Wukong"],
+  ["Mensahe 3", "Message 3"],
+  ["hal. Bawal kumain malapit sa keyboard", "e.g. No eating near the keyboard"],
+  ["Contact (isang linya)", "Contact (one line)"],
+  ["hal. GCash 0917 123 4567 · FB: MarvsPisonet", "e.g. GCash 0917 123 4567 · FB: MarvsPisonet"],
+  ["I-save ang anunsyo", "Save the announcements"],
+  ["Mga laman", "Items"],
+  ["Iisang listahan para sa buong shop (sa pisonet, dumadaan sa cloud). Kapag wala ang program sa lokasyon, kusang hinahanap ng PC ang parehong folder sa ibang drive (hal.", "One list for the whole shop (in a pisonet, it goes through the cloud). When the program is not at its place, the PC looks for the same folder on another drive (e.g."],
+  ["), at ang pangalawang lokasyon.", "), and the second location."],
+  ["Magdagdag", "Add"],
+  ["🔍 Hanapin ang mga game at app", "🔍 Find games and apps"],
+  ["Drive o folder na hahanapin (blangko = lahat ng drive ng PC na ito)", "Drive or folder to search (blank = every drive of this PC)"],
+  ["hal. G:\\ o D:\\Games", "e.g. G:\\ or D:\\Games"],
+  ["Hanapin", "Search"],
+  ["Idagdag?", "Add?"],
+  ["Pangalan (puwedeng palitan)", "Name (can be changed)"],
+  ["Lokasyon", "Location"],
+  ["hal. Valorant", "e.g. Valorant"],
+  ["Pangalan ng bagong tab", "Name of the new tab"],
+  ["hal. FPS, MOBA, Pambata", "e.g. FPS, MOBA, Kids"],
+  ["Lokasyon ng program", "Program location"],
+  ["Pangalawang lokasyon (kung iba ang folder)", "Second location (if the folder differs)"],
+  ["hal. C:\\Laro\\laro.exe", "e.g. C:\\Game\\game.exe"],
+  ["Dagdag na utos (kung kailangan)", "Extra arguments (if needed)"],
+  ["Iwanang blangko", "Leave blank"],
+  ["Kung hindi alam, iwanang blangko.", "If you don't know, leave it blank."],
+  ["Preview ng poster", "Poster preview"],
+  ["Walang poster? Kusang icon ng .exe ang lalabas.", "No poster? The .exe icon shows by itself."],
+  ["Itago muna", "Hide for now"],
+  ["⭐ Ilagay sa Pinakasikat ngayon", "⭐ Put in Most popular now"],
+  ["Kanselahin ang pag-edit", "Cancel editing"],
+  ["Kusang nadadagdagan ang points ng customer tuwing mag-load (Cash o GCash). Ang walk-in ay walang points. Makikita ng customer sa", "A customer's points grow by themselves with every load (Cash or GCash). Walk-ins get no points. The customer sees in the"],
+  ["ang Top Points at ang premyo.", "the Top Points and the prizes."],
+  ["Naka-on ang points", "Points are on"],
+  ["Bawat ₱ na load = 1 point", "Every ₱ loaded = 1 point"],
+  ["Bilang ng points", "Points count"],
+  ["Bawat buwan (nagre-reset tuwing ika-1)", "Monthly (resets on the 1st)"],
+  ["Tuloy-tuloy (walang reset)", "All time (no reset)"],
+  ["Ilan ang ipapakita", "How many to show"],
+  ["Itago ang bahagi ng pangalan (hal. mar***)", "Hide part of the name (e.g. mar***)"],
+  ["Premyo (makikita ng customer; hanggang 8 linya)", "Prizes (the customer sees them; up to 8 lines)"],
+  ["🥇 Top 1: ₱200 na load\n🥈 Top 2: ₱100 na load\n🥉 Top 3: Libreng 1 oras", "🥇 Top 1: ₱200 load\n🥈 Top 2: ₱100 load\n🥉 Top 3: 1 free hour"],
+  ["Points ngayon", "Points now"],
+  ["I-reset ngayon", "Reset now"],
+  ["Dagdag/bawas", "Added/removed"],
+  ["Dagdag o bawas na points", "Add or remove points"],
+  ["Points (may - kapag bawas)", "Points (with - to remove)"],
+  ["hal. Panalo sa tournament", "e.g. Tournament winner"],
+  ["May bagong order!", "New order!"],
+  ["Patahimikin", "Mute"],
+  ["Mga order ng pagkain", "Food orders"],
+  ["GCash o bank:", "GCash or bank:"],
+  ["tingnan muna sa app kung pumasok ang bayad at tugma ang reference, saka pindutin ang", "check in the app that the payment came in and the reference matches, then press"],
+  ["Tanggapin", "Accept"],
+  ["pindutin ang", "press"],
+  ["Naihatid", "Delivered"],
+  ["kapag nabayaran na ng customer.", "once the customer has paid."],
+  ["Tapos na ngayon", "Done today"],
+  ["Menu ng pagkain", "Food menu"],
+  ["Ito ang makikita ng customer sa tindahan sa PC niya. Ilagay ang larawan (paliliitin ito ng pahina bago ipadala) at ang presyo. Pindutin ang", "This is what the customer sees in the store on their PC. Add a picture (the page shrinks it before sending) and the price. Press"],
+  ["kapag wala na, hindi na ito lalabas sa customer.", "when it runs out, so the customer no longer sees it."],
+  ["Magdagdag ng item", "Add an item"],
+  ["hal. Pancit Canton", "e.g. Pancit Canton"],
+  ["Presyo (₱)", "Price (₱)"],
+  ["Uri", "Category"],
+  ["Larawan", "Picture"],
+  ["Ganito lalabas ang larawan sa menu", "This is how the picture shows in the menu"],
+  ["I-save ang item", "Save the item"],
+  ["Bayad sa pagkain", "Food payment"],
+  ["ay palaging puwede. Para sa", "is always allowed. For"],
+  [", ginagamit ang GCash QR ng shop (Settings). Para sa", ", the shop's GCash QR is used (Settings). For"],
+  [", mag-upload ng QR ng bank mo dito.", ", upload your bank's QR here."],
+  ["Bank QR ng shop", "Shop's bank QR"],
+  ["Tanggalin ang bank QR", "Remove the bank QR"],
+  ["Log ng mga pagbabago", "Change log"],
+  ["Kung sino ang nagbago ng ano sa system, at kailan: settings, mga rate, mga PC, mga account, pera, mga bantay, at mga login.", "Who changed what in the system, and when: settings, rates, PCs, accounts, money, attendants, and logins."],
+  ["Hindi ito mababago o mabubura", "It cannot be changed or deleted"],
+  ["ng kahit sino, kahit ng owner.", "by anyone, not even the owner."],
+  ["Suriin din sa cloud", "Also check in the cloud"],
+  ["Sino", "Who"],
+  ["halimbawa: rate, juan, PC-02", "example: rate, juan, PC-02"],
+  ["I-filter", "Filter"],
+  ["I-download (CSV)", "Download (CSV)"],
+  ["Ano ang ginawa", "What was done"],
+  ["Mas luma pa", "Older"],
+  ["Mga PC ng shop", "The shop's PCs"],
+  ["Magpadala ng mensahe", "Send a message"],
+  ["bagong PC ang naghihintay na tanggapin. Hindi ito magagamit at hindi kukuha ng lisensya hangga't hindi tinatanggap. Tanggapin lang ang mga PC na kilala mo (tingnan ang MAC).", "new PC(s) waiting to be accepted. They cannot be used and take no license until accepted. Accept only PCs you know (check the MAC)."],
+  ["Tanggapin lahat", "Accept all"],
+  ["Bago (naghihintay)", "New (waiting)"],
+  ["Pindutin ang PC para sa detalye at aksyon", "Press a PC for details and actions"],
+  ["Hanapin: pangalan, username o phone", "Search: name, username or phone"],
+  ["Kabuuang naibayad", "Total paid"],
+  ["Ginawa", "Created"],
+  ["Baguhin", "Edit"],
+  ["Itakda ang password ng customer (6 pataas; kung nasa harap lang siya)", "Set the customer's password (6 or more; only if they are in front of you)"],
+  ["Petsa", "Date"],
+  ["Detalye", "Details"],
+  ["Araw", "Day"],
+  ["Linggo", "Week"],
+  ["Buwan", "Month"],
+  ["Nakaraan", "Previous"],
+  ["hanggang", "to"],
+  ["Susunod", "Next"],
+  ["Ipakita", "Show"],
+  ["I-print / PDF", "Print / PDF"],
+  ["I-download (Excel/CSV)", "Download (Excel/CSV)"],
+  ["Bawat araw", "Per day"],
+  ["Benta", "Sales"],
+  ["Pagkain (kasama)", "Food (included)"],
+  ["Bawat PC", "Per PC"],
+  ["Cash na iaabot ng bawat bantay", "Cash each attendant hands over"],
+  ["Iaabot na cash", "Cash to hand over"],
+  ["Ipakita bawat araw", "Show per day"],
+  ["Pagkain na nabenta (naihatid na)", "Food sold (delivered)"],
+  ["Dami", "Quantity"],
+  ["Sino ang bumili", "Who bought"],
+  ["Mga customer sa panahong ito", "Customers in this period"],
+  ["Magdagdag ng rate", "Add a rate"],
+  ["I-save ang rates", "Save the rates"],
+  ["Mga bahagi ng Settings", "Settings sections"],
+  ["Pangkalahatan", "General"],
+  ["Seguridad", "Security"],
+  ["Mga bantay", "Attendants"],
+  ["Pagsubok", "Testing"],
+  ["Shop at mga PC", "Shop and PCs"],
+  ["Pangalan ng shop at kung paano kikilos ang mga customer PC. Gumagana lang ito sa mga PC na naka-set up na \"Para sa customer\".", "The shop name and how the customer PCs behave. It works only on PCs set up \"For customers\"."],
+  ["Pangalan ng shop", "Shop name"],
+  ["Auto-logout kapag idle (minuto)", "Auto-logout when idle (minutes)"],
+  ["Pagkatapos ng bawat customer", "After each customer"],
+  ["Isara ang lahat ng program", "Close every program"],
+  ["Isara at i-restart ang PC (para sa Deep Freeze / diskless)", "Close and restart the PC (for Deep Freeze / diskless)"],
+  ["Auto-shutdown kapag walang naka-login (minuto)", "Auto-shutdown when nobody is logged in (minutes)"],
+  ["0 = hindi magsa-shutdown", "0 = no shutdown"],
+  ["0 = Off. Halimbawa: 10, 20, 45, 90.", "0 = Off. Example: 10, 20, 45, 90."],
+  ["Kapag walang internet", "When there is no internet"],
+  ["Tuloy ang shop (hindi kailangan ang internet)", "The shop goes on (no internet needed)"],
+  ["Walk-in lang pagkatapos ng palugit", "Walk-in only after the grace time"],
+  ["\"Walk-in lang\": may libreng palugit ang naglalaro, matatapos ang session, at ang bantay na lang ang magbubukas ng PC.", "\"Walk-in only\": players get a free grace time, the session ends, and only the attendant opens PCs."],
+  ["Palugit kapag nawala ang koneksyon (minuto)", "Grace time when the connection is lost (minutes)"],
+  ["Libre ang oras na ito. Pagkatapos, awtomatikong matatapos ang session at maglo-lock ang PC.", "This time is free. After it, the session ends and the PC locks."],
+  ["Libre. Pagkatapos nito, matatapos ang session at maglo-lock ang PC.", "Free. After it, the session ends and the PC locks."],
+  ["Ang wika ng lock screen, timer, Game Menu at tindahan sa lahat ng PC ng shop.", "The language of the lock screen, timer, Game Menu and store on every PC of the shop."],
+  ["Payagan ang customer na maglagay ng ibang halaga (ayon pa rin sa rates)", "Let customers enter other amounts (still by the rates)"],
+  ["Burahin ang browser data (naka-login na Facebook, Gmail, atbp.)", "Clear browser data (logged-in Facebook, Gmail, etc.)"],
+  ["Kusang pagbura ng account", "Automatic account deletion"],
+  ["Binubura ang customer account na matagal nang hindi nagamit, tuwing 4:00 AM. Nakatala sa Log ang bawat nabura, at mananatili sa Sales Report ang benta. Sa pisonet, pareho ito sa lahat ng PC ng shop.", "Deletes customer accounts not used for a long time, every day at 4:00 AM. Each deletion is in the Log, and the sales stay in the Sales Report. In a pisonet, it is the same on every PC of the shop."],
+  ["Burahin ang account na hindi nagamit nang", "Delete accounts not used for"],
+  ["Naka-off", "Off"],
+  ["30 araw", "30 days"],
+  ["60 araw", "60 days"],
+  ["90 araw", "90 days"],
+  ["180 araw", "180 days"],
+  ["1 taon", "1 year"],
+  ["Kasama ang may natitira pang oras", "Including accounts with time left"],
+  ["Kapag hindi naka-check, ang wala nang oras lang (₱0 at 0 minuto) ang mabubura. Lalabas sa Customer accounts ang \"mabubura sa X araw\" isang linggo bago mabura, may", "When unchecked, only accounts with no time (₱0 and 0 minutes) are deleted. Customer accounts shows \"deleted in X days\" a week before, with"],
+  ["Panatilihin", "Keep"],
+  ["Ang QR na ii-scan ng customer kapag magbabayad sa GCash. PNG o JPG.", "The QR the customer scans to pay by GCash. PNG or JPG."],
+  ["Koneksyon sa cloud", "Cloud connection"],
+  ["I-connect ang email at password ng owner para makita ang shop sa dashboard kahit nasa labas. Hindi ipinapadala ang mga password, phone number, at buong pangalan ng mga customer.", "Connect the owner's email and password to see the shop on the dashboard from anywhere. Customers' passwords, phone numbers and full names are never sent."],
+  ["Kopyahin", "Copy"],
+  ["Email ng owner", "Owner's email"],
+  ["I-connect", "Connect"],
+  ["I-disconnect", "Disconnect"],
+  ["Ipadala sa cloud ang balance at ledger (journal), para maibalik kung masira ang Hub PC", "Send the balances and ledger (journal) to the cloud, so they can be restored if the Hub PC breaks"],
+  ["I-upload ulit ang kasaysayan ng benta", "Upload the sales history again"],
+  ["Ibalik mula sa cloud: nakatago dahil may laman na ang Hub na ito. Lumalabas ito sa bagong Hub na walang laman.", "Restore from the cloud: hidden because this Hub already has data. It shows on a new, empty Hub."],
+  ["Ibalik ang database mula sa cloud", "Restore the database from the cloud"],
+  ["Bago at walang laman ang Hub na ito, at gusto kong ibalik ang data ng piniling shop mula sa cloud", "This Hub is new and empty, and I want to restore the chosen shop's data from the cloud"],
+  ["Gamitin ang mga account at balance ng shop na ito (hindi kokopyahin)", "Use this shop's accounts and balances (not copied)"],
+  ["Sumali sa shop na ito (gamitin ang mga account)", "Join this shop (use its accounts)"],
+  ["Bagong shop ito (walang ibabalik)", "This is a new shop (nothing to restore)"],
+  ["Pag-edit mula sa dashboard", "Editing from the dashboard"],
+  ["Kapag naka-on, mapapalitan ang rates at settings sa dashboard kahit nasa labas ka. Sinusuri ng Hub ang bawat halaga at ipinapatupad sa loob ng ~1 minuto. Nakatala sa Log bilang \"Owner (dashboard)\".", "When on, rates and settings can be changed on the dashboard from anywhere. The Hub checks every value and applies it within ~1 minute. Logged as \"Owner (dashboard)\"."],
+  ["Payagan ang pag-edit ng Settings at rates mula sa dashboard", "Allow editing Settings and rates from the dashboard"],
+  ["Pag-approve mula sa phone", "Approving from the phone"],
+  ["I-approve o i-reject ang mga request mula sa dashboard. Tingnan muna sa GCash app kung pumasok ang bayad at tugma ang reference number. Ang halaga ay laging galing sa Hub.", "Approve or reject requests from the dashboard. Check the GCash app first that the payment came in and the reference matches. The amount always comes from the Hub."],
+  ["Payagan ang pag-approve mula sa phone", "Allow approving from the phone"],
+  ["Hanggang ₱ bawat request", "Up to ₱ per request"],
+  ["Hanggang ₱ bawat araw", "Up to ₱ per day"],
+  ["I-save ang limitasyon", "Save the limits"],
+  ["Shutdown mula sa dashboard", "Shutdown from the dashboard"],
+  ["Kapag naka-on, may", "When on, there is an"],
+  ["I-shutdown", "Shut down"],
+  ["ang bawat PC sa pahinang Mga PC ng dashboard. Kapag may naglalaro, matatapos ang session at maiiwan sa account ang natitirang oras. Mamamatay ang PC sa loob ng mga 1 minuto. Nakatala sa Log bilang \"Owner (dashboard)\".", "button for each PC on the dashboard's PCs page. If someone is playing, the session ends and the time left stays on the account. The PC turns off within about 1 minute. Logged as \"Owner (dashboard)\"."],
+  ["Payagan ang shutdown ng mga PC mula sa dashboard", "Allow shutting down PCs from the dashboard"],
+  ["Tawag ng customer sa owner", "Customer calls to the owner"],
+  ["May button na", "There is a"],
+  ["sa timer ng customer; tutunog ang phone mo (libreng", "button on the customer's timer; your phone rings (free"],
+  ["app). Setup: i-install ang ntfy, pindutin ang", "app). Setup: install ntfy, press"],
+  [", ilagay ang topic sa ibaba, at itakda sa pinakamalakas ang tunog. Huwag ibigay ang topic sa iba.", ", enter the topic below, and set the sound to the loudest. Do not share the topic."],
+  ["Payagan ang customer na tumawag sa owner", "Let customers call the owner"],
+  ["Kopyahin ang topic", "Copy the topic"],
+  ["Subukan (magpapadala ng notification)", "Test (sends a notification)"],
+  ["Ang cloud ang titingin kung may kapareho nang username, pangalan, o phone. Kailangan ng internet sa paggawa ng bagong account. I-upload muna ang mga umiiral na account bago buksan ang \"Kailangan ng cloud.\"", "The cloud checks for the same username, name, or phone. Making a new account needs the internet. Upload the existing accounts first before switching on \"Needs the cloud.\""],
+  ["I-upload ang mga account sa cloud", "Upload the accounts to the cloud"],
+  ["Kailangan ng cloud sa paggawa ng bagong account", "Making a new account needs the cloud"],
+  ["Lisensya", "License"],
+  ["Isang unit ang kukuha ng isang puwesto sa license key. Ibibigay ng provider ang key pagkatapos magbayad. Kailangan ang cloud na naka-connect.", "Each unit takes one seat on the license key. The provider gives the key after payment. The cloud must be connected."],
+  ["Suriin ngayon", "Check now"],
+  ["Emergency: ibigay sa provider ang numerong", "Emergency: give the provider the number"],
+  ["; ilagay sa itaas ang code na ibibigay niya (bukas ang system nang 3 araw).", "; enter above the code they give you (the system opens for 3 days)."],
+  ["Suriin ang account sa cloud", "Check an account in the cloud"],
+  ["Kung hindi makapag-login ang isang account sa PC na ito: ilagay ang username at tingnan kung bakit.", "If an account cannot log in on this PC: enter the username and see why."],
+  ["Suriin", "Check"],
+  ["6 na character pataas. Kung standard password ang ginamit sa pag-install, palitan ito dito. Ang ibang nakabukas na admin page ay lalabas at kailangang mag-login ulit.", "6 characters or more. If a standard password was used at install, change it here. Other open admin pages are signed out and must log in again."],
+  ["Palitan ang admin password", "Change the admin password"],
+  ["Para makapasok sa Owner mode kapag nakalimutan ang admin password. Kapag gumawa ng bago, hindi na gagana ang luma.", "To enter Owner mode when the admin password is forgotten. A new one makes the old one stop working."],
+  ["Gumawa ng bagong recovery code", "Make a new recovery code"],
+  ["Mga account ng bantay", "Attendant accounts"],
+  ["Bawat bantay ay may sariling username at password, hiwalay sa admin password mo. Ito rin ang gamit nila sa Walk-in ng lock screen. Ikaw lang ang gumagawa, nagre-reset, nagdi-disable at pumipili ng pahintulot. Ang maling password ng bantay ay nagla-lock lang sa account niya, hindi sa iyo.", "Each attendant has their own username and password, separate from your admin password. They also use it for Walk-in on the lock screen. Only you create, reset, disable and set permissions. An attendant's wrong password locks only their account, not yours."],
+  ["Huling gamit", "Last used"],
+  ["Load ngayon", "Loads today"],
+  ["Cash na dapat iabot", "Cash to hand over"],
+  ["Kalagayan", "Status"],
+  ["Bagong bantay", "New attendant"],
+  ["Password (6 na character pataas)", "Password (6 characters or more)"],
+  ["Gumawa ng random", "Make a random one"],
+  ["Gumawa", "Create"],
+  ["Pahintulot ni", "Permissions of"],
+  ["I-check ang puwedeng gawin ng bantay na ito. Agad itong gagana, kahit bukas ang admin page niya. Ang hindi naka-check ay hindi lalabas sa kanya at tatanggihan ng PC.", "Tick what this attendant may do. It works right away, even with their admin page open. What is not ticked does not show to them and the PC refuses it."],
+  ["Hanggang ₱", "Up to ₱"],
+  ["bawat load, walk-in o approve", "per load, walk-in or approval"],
+  ["(0 = walang limit)", "(0 = no limit)"],
+  ["🔒 Owner lang, hindi maibibigay: Settings, Rates, Itsura, Game Menu, settings ng Points, Mga bantay, Lisensya, Backup, admin password, at dagdag o bawas na minuto.", "🔒 Owner only, cannot be given: Settings, Rates, Appearance, Game Menu, Points settings, Attendants, License, Backup, admin password, and adding or removing minutes."],
+  ["I-save ang pahintulot", "Save the permissions"],
+  ["Log ng bantay", "Attendant log"],
+  ["Kung sino ang nagbukas ng PC, nagdagdag ng oras, o nag-end ng session, kailan, at magkano. Hindi ito nabubura.", "Who opened a PC, added time, or ended a session, when, and how much. It is never deleted."],
+  ["Backup ng buong database", "Backup of the whole database"],
+  ["Ledger, session, account, settings, menu at order ng pagkain, bantay, at lahat ng PC. Awtomatiko tuwing 4 AM, 10 AM, 4 PM at 10 PM: buong kopya muna, tapos mga pagbabago lang. 14 na araw ang tinatago.", "Ledger, sessions, accounts, settings, food menu and orders, attendants, and all PCs. Automatic at 4 AM, 10 AM, 4 PM and 10 PM: a full copy first, then only the changes. Kept for 14 days."],
+  ["Mag-backup ngayon", "Back up now"],
+  ["I-download", "Download"],
+  ["Ibalik ang napiling backup", "Restore the chosen backup"],
+  ["Karagdagang kopya sa ibang lugar (ibang drive, USB, o NAS)", "Extra copy in another place (another drive, USB, or NAS)"],
+  ["D:\\Backup o \\\\NAS\\backup", "D:\\Backup or \\\\NAS\\backup"],
+  ["Backup ng mga account", "Account backup"],
+  ["Bawat gabi, file ng mga account at balanse (14 na araw). Isang PC lang sa shop ang kumukuha mula sa cloud; lahat ng PC ay may sariling kopya. Password hash lang ang laman. Kung nasira o na-hack ang cloud, dito ito maibabalik.", "Every night, a file of the accounts and balances (14 days). One PC of the shop takes it from the cloud; every PC has its own copy. Only password hashes are stored. If the cloud is broken or hacked, it can be restored from here."],
+  ["I-download ang file", "Download the file"],
+  ["Ibalik sa cloud", "Restore to the cloud"],
+  ["Pati ang mga account na nagbago (ibabalik sa balanse at password ng file)", "Also accounts that changed (they go back to the file's balance and password)"],
+  ["Subukan ang palugit kapag nawala ang koneksyon", "Test the grace time when the connection is lost"],
+  ["Magpapanggap ang Hub na hindi nito maabot ang napiling PC, para makita ang countdown at ang malinis na pagtatapos. Mag-login muna sa PC na iyon.", "The Hub pretends it cannot reach the chosen PC, to see the countdown and the clean ending. Log in on that PC first."],
+  ["Putulin ang koneksyon", "Cut the connection"],
+  ["Ibalik na", "Restore it"],
+  ["Putulin ang internet (pagsubok)", "Cut the internet (test)"],
+  ["Ibalik ang internet", "Restore the internet"],
+  ["Gumagana lang kapag \"Walk-in lang\" ang napili sa Pangkalahatan (at nai-save). Para sa lahat ng PC.", "Works only when \"Walk-in only\" is chosen in General (and saved). For all PCs."],
+  ["Bersyon ng program", "Program version"],
+  ["Para mag-update: kopyahin ang folder na", "To update: copy the folder"],
+  ["(mula sa zip) sa PC at i-double-click ang", "(from the zip) to the PC and double-click"],
+  [". Sa Hub PC muna, saka sa mga customer PC.", ". The Hub PC first, then the customer PCs."],
+  ["I-reset ang password ni", "Reset the password of"],
+  ["Ibigay ang bagong password sa bantay. Hindi ito makikita ulit pagkatapos isara ito. Mala-logout ang bantay sa lahat ng PC.", "Give the new password to the attendant. It cannot be seen again after closing this. The attendant is logged out on every PC."],
+  ["Bagong password (6 na character pataas)", "New password (6 characters or more)"],
+  ["Walk-in: buksan ang", "Walk-in: open"],
+  ["Magbabayad ang customer sa iyo (cash o GCash). Piliin ang halagang binayaran; ang oras ay ayon sa rates. Para sa mas malaki, mag-Cash load pagkatapos.", "The customer pays you (cash or GCash). Choose the amount paid; the time follows the rates. For more, do a Cash load afterwards."],
+  ["GCash reference number (10 hanggang 20 numero)", "GCash reference number (10 to 20 digits)"],
+  ["Piliin ang halaga", "Choose the amount"],
+  ["o ibang halaga ₱", "or another amount ₱"],
+  ["hal. Mali ang na-load", "e.g. Wrong amount loaded"],
+  ["Lalabas ito sa gitna ng screen ng PC, kahit naglalaro, hanggang pindutin ng customer ang OK.", "It shows in the middle of the PC's screen, even during a game, until the customer presses OK."],
+  ["Lahat ng PC", "All PCs"],
+  ["Isulat ang mensahe (hanggang 200 letra)", "Write the message (up to 200 letters)"],
+  ["Paalala", "Notice"],
+  ["Babala", "Warning"],
+  ["Ipadala", "Send"],
+  ["Burahin ang account?", "Delete the account?"],
+  ["I-type ang username para sigurado", "Type the username to be sure"],
+  ["Huwag", "Don't"],
+  ["Burahin", "Delete"],
+  ["Kontrol: ON", "Control: ON"],
+  ["Kontrol: OFF", "Control: OFF"],
+  ["Kumokonekta sa PC…", "Connecting to the PC…"],
+  ["{} (bantay)", "{} (attendant)"],
+  ["Wala pang admin password. Patakbuhin muna ang install.bat sa Hub PC.", "No admin password yet. Run install.bat on the Hub PC first."],
+  ["Ilagay ang sariling username at password mo bilang bantay.", "Enter your own username and password as an attendant."],
+  ["Password ng bantay", "Attendant's password"],
+  ["Bakante", "Free"],
+  ["Naghihintay (bago)", "Waiting (new)"],
+  ["Force logout", "Force logout"],
+  ["Palitan ang pangalan ng {}", "Rename {}"],
+  ["Hindi natanggap ang PC.", "The PC was not accepted."],
+  ["Tanggapin ang lahat ng bagong PC na naghihintay?\n\nTanggapin lang kung kilala mo ang mga PC na ito.", "Accept all new PCs that are waiting?\n\nAccept only if you know these PCs."],
+  ["Sigurado ka bang aalisin ang {}?\n\nHindi mabubura ang benta at log nito. Kapag binuksan ulit ang PC, babalik ito nang kusa.", "Are you sure you want to remove {}?\n\nIts sales and log are not deleted. When the PC is turned on again, it comes back by itself."],
+  ["Hindi naalis ang PC.", "The PC was not removed."],
+  ["Wala pang PC. Buksan ang start.bat sa mga PC.", "No PCs yet. Open start.bat on the PCs."],
+  ["Bersyon", "Version"],
+  ["(lumang bersyon, i-update)", "(old version, update it)"],
+  ["Alisin ang PC", "Remove the PC"],
+  ["Server mode: ang mga PC dito ay mga client na nakakonekta sa server na ito.", "Server mode: the PCs here are clients connected to this server."],
+  ["BABALA: may {} tinanggihang pagrehistro ngayon dahil kapareho ng pangalan o phone ng umiiral na account. Tingnan sa Log, uri: Customer accounts.", "WARNING: {} sign-up(s) were refused today for having the same name or phone as an existing account. See the Log, type: Customer accounts."],
+  ["Tingnan ang screen", "View the screen"],
+  ["Naglalaro: {}", "Playing: {}"],
+  ["Kumokonekta sa PC… (hanggang 3 segundo)", "Connecting to the PC… (up to 3 seconds)"],
+  ["Hindi sumasagot ang PC. Baka offline, o hindi pa updated ang program doon (v0.9.120 pataas ang kailangan).", "The PC does not answer. It may be offline, or its program is not updated yet (v0.9.120 or later is needed)."],
+  ["May error sa remote. Subukan ulit.", "Remote error. Try again."],
+  ["I-logout si {} sa {}? Mase-save ang natitirang oras niya.", "Log out {} on {}? Their time left is saved."],
+  ["Bagong pangalan ng PC:", "New PC name:"],
+  ["{} · ibibigay sa bantay ang pera", "{} · the money goes to the attendant"],
+  ["Natanggap ang cash", "Cash received"],
+  ["Walang naghihintay.", "Nothing waiting."],
+  ["Cash: ibibigay sa bantay", "Cash: given to the attendant"],
+  ["({} naghihintay)", "({} waiting)"],
+  ["{} · phone {} · naibayad ₱{}", "{} · phone {} · paid ₱{}"],
+  ["Walang request.", "No requests."],
+  ["Naghihintay", "Waiting"],
+  ["Naaprubahan, hinihintay ang customer", "Approved, waiting for the customer"],
+  ["I-approve ang reset ng password ni {}? Siguraduhing siya ang may-ari ng account.", "Approve the password reset of {}? Make sure they own the account."],
+  ["I-reject ang ₱{} ni {}?", "Reject ₱{} of {}?"],
+  ["Na-save. Natitira kay {}: {}.", "Saved. {1} has {2} left."],
+  ["{} account ang kusang mabubura sa loob ng 7 araw (hindi nagamit nang matagal). Pindutin ang Panatilihin kung ayaw mong mabura.", "{} account(s) will be deleted automatically within 7 days (not used for a long time). Press Keep if you don't want that."],
+  ["({} accounts, ipinapakita ang {})", "({} accounts, showing {})"],
+  ["({} accounts)", "({} accounts)"],
+  ["Walang nakita.", "Nothing found."],
+  ["⚠ mahinang password", "⚠ weak password"],
+  ["mabubura sa {} araw", "deleted in {} days"],
+  ["mabubura ngayong gabi", "deleted tonight"],
+  ["Naglalaro ngayon", "Playing now"],
+  ["Bawas", "Deduct"],
+  ["Ibawas", "Deduct"],
+  ["Ibawas ang ₱{}", "Deduct ₱{}"],
+  ["I-load ang ₱{}", "Load ₱{}"],
+  ["₱{} = {} · Bagong oras: {}", "₱{} = {} · New time: {}"],
+  ["Load kay {}", "Load to {}"],
+  ["Bawas kay {}", "Deduct from {}"],
+  ["Natitira ngayon: {}", "Left now: {}"],
+  ["Natitira ngayon: {}. Para sa maling load: ibabawas sa oras at sa benta.", "Left now: {}. For a wrong load: it comes off the time and the sales."],
+  ["Magsasara na kami sa loob ng 15 minuto. Salamat!", "We are closing in 15 minutes. Thank you!"],
+  ["Pakihinaan ang ingay. Salamat!", "Please keep the noise down. Thank you!"],
+  ["May promo ngayon! Magtanong sa bantay.", "Promo today! Ask the attendant."],
+  ["Magsasara na kami sa loob ng 15 minuto", "We are closing in 15 minutes"],
+  ["Pakihinaan ang ingay", "Please keep the noise down"],
+  ["May promo ngayon!", "Promo today!"],
+  ["Naipadala sa {} PC.", "Sent to {} PC(s)."],
+  ["Burahin ang account na {}?", "Delete the account {}?"],
+  ["May natitira pa siyang {}. Mawawala ito sa lahat ng PC at hindi na maibabalik. Mananatili sa Sales Report at Log ang benta.", "They still have {} left. It disappears from every PC and cannot be brought back. The sales stay in the Sales Report and Log."],
+  ["Mawawala ito sa lahat ng PC at hindi na maibabalik. Mananatili sa Sales Report at Log ang benta.", "It disappears from every PC and cannot be brought back. The sales stay in the Sales Report and Log."],
+  ["Baguhin: {}", "Edit: {}"],
+  ["Na-save.", "Saved."],
+  ["Napalitan ang password. Sabihin ito sa customer at ipapalit niya mamaya. Mas mainam ang \"Request na reset\" sa itaas.", "The password was changed. Tell the customer, and they should change it later. The \"Password reset requests\" above is better."],
+  ["History ni {}", "History of {}"],
+  ["Natitira ({})", "Left ({})"],
+  ["Nagamit ({})", "Used ({})"],
+  ["Binawas ng bantay", "Removed by the attendant"],
+  ["Pending: ₱{} (ref …{}), {}", "Pending: ₱{} (ref …{}), {}"],
+  ["Wala pang history.", "No history yet."],
+  ["Na-save ang rates.", "The rates were saved."],
+  ["Kasama ang mga account na may natitira pang oras. Mawawala ang oras nila kapag nabura. Ituloy?", "Accounts with time left are included. Their time is lost when deleted. Continue?"],
+  ["Na-save. Tatakbo tuwing 4:00 AM.", "Saved. It runs every day at 4:00 AM."],
+  ["Na-save. Naka-off ang kusang pagbura.", "Saved. Automatic deletion is off."],
+  ["Na-save ang QR.", "The QR was saved."],
+  ["Ilagay ang kasalukuyan at ang bagong password.", "Enter the current and the new password."],
+  ["Ang bagong password ay dapat 6 na character pataas.", "The new password must be 6 characters or more."],
+  ["Napalitan na ang admin password. Gamitin ito sa susunod na login.", "The admin password was changed. Use it next time you log in."],
+  ["Gumawa ng bagong recovery code? Hindi na gagana ang luma.", "Make a new recovery code? The old one stops working."],
+  ["Bagong recovery code: {} (isulat o kunan ng litrato; isang beses lang ito ipapakita)", "New recovery code: {} (write it down or take a photo; it is shown only once)"],
+  ["{} hanggang {}", "{} to {}"],
+  ["walang kumpara", "no comparison"],
+  ["{} {}% kumpara sa nakaraan ({})", "{} {}% compared to before ({})"],
+  ["Benta / load (perang pumasok)", "Sales / loads (money in)"],
+  ["Benta / load (perang pumasok, kasama ang pagkain {})", "Sales / loads (money in, food {} included)"],
+  ["Kinita: halaga ng oras na nagamit", "Earned: value of the time used"],
+  ["Bilang ng load", "Number of loads"],
+  ["Customers na naglaro", "Customers who played"],
+  ["Bagong account ({} lahat)", "New accounts ({} in all)"],
+  ["Average kada araw", "Average per day"],
+  ["{} customer", "{} customer(s)"],
+  ["Walang benta", "No sales"],
+  ["Walang customer sa panahong ito.", "No customers in this period."],
+  ["Walang naglaro.", "Nobody played."],
+  ["inaprubahan sa phone", "approved on the phone"],
+  ["sa admin page ng PC", "on the PC's admin page"],
+  ["ang customer mismo ang nag-GCash", "the customer paid by GCash themselves"],
+  ["Sales Report · {}", "Sales Report · {}"],
+  ["Ginawa: {}", "Made: {}"],
+  ["Walang datos sa nakaraang panahon", "No data for the previous period"],
+  ["{} {}% kumpara sa {} ({})", "{} {}% compared to {} ({})"],
+  ["KINITA · halaga ng oras na nagamit ng mga customer", "EARNED · value of the time customers used"],
+  ["BENTA / LOAD · perang pumasok", "SALES / LOADS · money in"],
+  ["(kasama ang pagkain {})", "(food {} included)"],
+  ["Lahat ng account", "All accounts"],
+  ["KABUUAN", "TOTAL"],
+  ["Kinita", "Earned"],
+  ["Pagkain na nabenta", "Food sold"],
+  ["(huling {})", "(last {})"],
+  ["Gamit bawat PC", "Use per PC"],
+  ["Walang naglaro", "Nobody played"],
+  ["Paraan ng bayad", "Payment method"],
+  ["Paraan", "Method"],
+  ["Bahagi", "Share"],
+  ["Cash (sa bantay)", "Cash (to the attendant)"],
+  ["Walang customer sa panahong ito", "No customers in this period"],
+  ["Inihanda ni (bantay)", "Prepared by (attendant)"],
+  ["Sinuri ni (owner)", "Checked by (owner)"],
+  ["MarvsPC-Piso · Benta = perang pumasok sa load (binibilang sa oras ng pag-load). Kinita = halaga ng oras na nagamit, ayon sa presyong binayaran ng customer (binibilang sa pagtatapos ng session).", "MarvsPC-Piso · Sales = money in from loads (counted when loaded). Earned = value of the time used, at the price the customer paid (counted when the session ends)."],
+  ["Hindi ma-download.", "Could not download."],
+  ["Puputulin ang koneksyon ng napiling PC sa loob ng {} segundo. Kung may naglalaro roon, matatapos ang session pagkatapos ng palugit. Ituloy?", "The chosen PC's connection will be cut for {} seconds. If someone plays there, the session ends after the grace time. Continue?"],
+  ["Pinutol ang koneksyon ng {} sa loob ng {} segundo. Tingnan ang timer sa PC na iyon.", "Cut the connection of {} for {} seconds. Look at the timer on that PC."],
+  ["Magpapanggap ang Hub na walang internet sa loob ng {} segundo. Kung \"Walk-in lang\" ang napili, matatapos ang session ng mga naglalaro pagkatapos ng palugit. Ituloy?", "The Hub will pretend there is no internet for {} seconds. If \"Walk-in only\" is chosen, the players' sessions end after the grace time. Continue?"],
+  ["Walang internet (pagsubok) sa loob ng {} segundo. Tingnan ang timer ng naglalaro.", "No internet (test) for {} seconds. Look at the player's timer."],
+  ["Wala itong epekto: \"Tuloy ang shop\" ang napili sa itaas. Piliin ang \"Walk-in lang\" at i-save muna.", "No effect: \"The shop goes on\" is chosen above. Choose \"Walk-in only\" and save first."],
+  ["Ibinalik ang internet.", "The internet is back."],
+  ["Ibinalik ang koneksyon.", "The connection is back."],
+  ["✓ Buo ang log: {} linya na na-verify, walang nabago.", "✓ The log is whole: {} lines verified, nothing changed."],
+  ["⚠ BABALA: may nagbago sa log (linya #{}, {}). Ipaalam agad sa MarvsPC at huwag galawin ang PC.", "⚠ WARNING: the log was changed (line #{}, {}). Tell MarvsPC right away and do not touch the PC."],
+  ["✓ Tugma sa cloud ({} tatak na nasuri).", "✓ Matches the cloud ({} seals checked)."],
+  ["Sira ang chain sa lokal.", "The local chain is broken."],
+  ["Oras,Sino,Uri,Ginawa", "Time,Who,Type,Action"],
+  ["Wala pang bantay. Gumawa sa ibaba.", "No attendants yet. Create one below."],
+  ["Naka-lock ({}s)", "Locked ({}s)"],
+  ["Aktibo", "Active"],
+  ["Naka-disable", "Disabled"],
+  ["Wala pa", "Not yet"],
+  ["Pahintulot", "Permissions"],
+  ["I-reset ang password", "Reset the password"],
+  ["I-disable", "Disable"],
+  ["I-enable", "Enable"],
+  ["I-unlock", "Unlock"],
+  ["I-disable si {}? Mananatili ang pangalan niya sa log.", "Disable {}? Their name stays in the log."],
+  ["Burahin si {} sa listahan ng bantay?\n\nHindi na siya makakapag-login. Mananatili ang pangalan niya sa log.", "Remove {} from the attendants?\n\nThey can no longer log in. Their name stays in the log."],
+  ["Wala pang naitala.", "Nothing recorded yet."],
+  ["Na-save ang pahintulot ni {}.", "Saved the permissions of {}."],
+  ["Nagawa si {}. Password: {}. Ibigay ito sa bantay; hindi na ito makikita ulit.", "{} was created. Password: {}. Give it to the attendant; it cannot be seen again."],
+  ["Na-reset. Bagong password: {}. Ibigay ito sa bantay.", "Reset done. New password: {}. Give it to the attendant."],
+  ["Nabuksan ang {} para kay {}: {}. Idagdag ang oras sa pamamagitan ng Cash load.", "{} was opened for {}: {}. Add time with a Cash load."],
+  ["Nabuksan ang {} para kay {}: {}{}. Idagdag ang oras sa pamamagitan ng Cash load.", "{} was opened for {}: {}{}. Add time with a Cash load."],
+  ["{} araw na lang ang subok. Humingi ng license key sa provider para hindi tumigil ang system.", "{} day(s) of trial left. Ask the provider for a license key so the system does not stop."],
+  ["Mag-e-expire ang lisensya sa {} araw. Humingi ng bagong key sa provider para hindi tumigil ang system.", "The license expires in {} day(s). Ask the provider for a new key so the system does not stop."],
+  ["Walang aktibong lisensya: hindi magagamit ang mga PC.", "No active license: the PCs cannot be used."],
+  ["Na-activate.", "Activated."],
+  ["Aktibo ang lisensya.", "The license is active."],
+  ["Expired na, nasa palugit.", "Expired, in the grace period."],
+  ["Walang lisensya pa (subok).", "No license yet (trial)."],
+  ["HINDI AKTIBO ang lisensya.", "The license is NOT ACTIVE."],
+  ["EMERGENCY (pansamantala).", "EMERGENCY (temporary)."],
+  ["(unit {} sa {})", "(unit {} of {})"],
+  ["Server: bawat client PC ay isang unit; {} sa {} client ang may puwesto.", "Server: each client PC is one unit; {} of {} clients have a seat."],
+  ["Nasuri sa cloud.", "Checked in the cloud."],
+  ["I-connect muna ang cloud sa itaas.", "Connect the cloud above first."],
+  ["Naka-on. Naaprubahan mula sa phone ngayong araw: ₱{} sa ₱{}.", "On. Approved from the phone today: ₱{} of ₱{}."],
+  ["Naka-on.", "On."],
+  ["Naka-on na.", "Now on."],
+  ["Naka-off na.", "Now off."],
+  ["Nakopya ang topic. I-paste sa ntfy app.", "The topic was copied. Paste it in the ntfy app."],
+  ["Hindi makopya. Piliin ang topic at kopyahin.", "Could not copy. Select the topic and copy it."],
+  ["Naipadala. Tingnan ang phone mo; kung walang dumating, suriin ang topic sa ntfy app.", "Sent. Check your phone; if nothing came, check the topic in the ntfy app."],
+  ["Hindi naipadala (walang internet o hindi sumagot ang ntfy.sh).", "Not sent (no internet or ntfy.sh did not answer)."],
+  ["I-upload ulit ang buong kasaysayan ng benta (hanggang 90 araw at 24 buwan)? Gumagamit ito ng mga isang daang pagsulat sa libreng quota.", "Upload the whole sales history again (up to 90 days and 24 months)? It uses about a hundred writes of the free quota."],
+  ["Ia-upload ulit sa susunod na mga minuto.", "It will be uploaded again in the next minutes."],
+  ["Naka-on ang journal.", "The journal is on."],
+  ["Naka-off ang journal.", "The journal is off."],
+  ["Puwede nang palitan ang Settings at rates mula sa dashboard.", "Settings and rates can now be changed from the dashboard."],
+  ["Hindi na puwedeng palitan mula sa dashboard.", "They can no longer be changed from the dashboard."],
+  ["Na-save ang limitasyon.", "The limits were saved."],
+  ["Server ito: ang mga account at balanse ay nasa server lang at hindi ilalagay sa cloud (awtomatiko, hindi mababago). Ang benta at buod ay ipinapadala pa rin sa cloud para sa dashboard.", "This is a server: the accounts and balances stay on the server only and are not put in the cloud (automatic, cannot be changed). Sales and the summary still go to the cloud for the dashboard."],
+  ["Na-upload ang {} sa {} account.", "Uploaded {} of {} accounts."],
+  ["Nag-a-upload (hanggang {} bawat araw).", "Uploading (up to {} per day)."],
+  ["May hindi pa na-upload.", "Some are not uploaded yet."],
+  ["Kumpleto.", "Complete."],
+  ["{} pagbabago ang naghihintay.", "{} change(s) waiting."],
+  ["Tapos na.", "Done."],
+  ["Naabot na ang limitasyon ngayong araw; ipagpapatuloy bukas.", "Today's limit was reached; it continues tomorrow."],
+  ["Na-upload ang {}.", "Uploaded {}."],
+  ["Naka-on: kailangan na ng cloud sa paggawa ng bagong account.", "On: making a new account now needs the cloud."],
+  ["{} · mula sa cloud · {} account · {} min", "{} · from the cloud · {} accounts · {} min"],
+  ["{} · kopya sa PC na ito · {} account · {} min", "{} · copy on this PC · {} accounts · {} min"],
+  ["KAKAUNTI (suspect)", "TOO FEW (suspect)"],
+  ["Wala pang backup sa PC na ito. Pindutin ang Mag-backup ngayon.", "No backup on this PC yet. Press Back up now."],
+  ["Huling backup: {} sa PC na ito ({}).", "Last backup: {} on this PC ({})."],
+  ["Server ito: ang kopya sa PC na ito ang kumpletong data (wala sa cloud ang mga account).", "This is a server: the copy on this PC is the complete data (the accounts are not in the cloud)."],
+  ["Ang backup mula sa cloud ngayong gabi ay kinuha ng PC na {}; nasa PC na iyon ang file.", "Tonight's backup from the cloud was taken by the PC {}; the file is on that PC."],
+  ["Wala pang backup mula sa cloud sa PC na ito.", "No backup from the cloud on this PC yet."],
+  ["Huling mula sa cloud: {}.", "Last from the cloud: {}."],
+  ["BABALA:", "WARNING:"],
+  ["Mahigit 1 araw na walang bagong backup.", "More than 1 day without a new backup."],
+  ["BABALA: kakaunti ang account sa pinakabagong file kaysa dati. Huwag burahin ang dating backup at tingnan ang cloud.", "WARNING: the newest file has far fewer accounts than before. Do not delete the older backups and check the cloud."],
+  ["Ibinabalik… {} sa {}", "Restoring… {} of {}"],
+  ["Kumukuha mula sa cloud…", "Getting it from the cloud…"],
+  ["Pumili muna ng backup file.", "Choose a backup file first."],
+  ["Ibabalik sa cloud ang LAHAT ng account mula sa {}: ang mga nawawala ay gagawin ulit, at ang mga nagbago ay ibabalik sa balanse at password sa file na iyon. Ang mga ginamit na minuto pagkatapos ng backup na iyon ay mababalik din. Ituloy?", "ALL accounts from {} go back to the cloud: missing ones are made again, and changed ones go back to the balance and password in that file. Minutes used after that backup come back too. Continue?"],
+  ["Gagawin ulit sa cloud ang mga account na NAWAWALA doon, mula sa {}, kasama ang balanse sa file. Hindi gagalawin ang mga account na nasa cloud pa. Ituloy?", "The accounts MISSING from the cloud are made again from {}, with the balance in the file. Accounts still in the cloud are not touched. Continue?"],
+  ["Hindi makuha ang file.", "Could not get the file."],
+  ["pagbabago lang", "changes only"],
+  ["bago ang pagbabalik", "before the restore"],
+  ["buong kopya", "full copy"],
+  ["nasa karagdagang folder lang", "only in the extra folder"],
+  ["KULANG ang buong kopya", "the full copy is MISSING"],
+  ["Huling backup: {} ({}, {}). Ang database ngayon ay {}.", "Last backup: {} ({}, {}). The database is now {}."],
+  ["Wala pang backup. Pindutin ang Mag-backup ngayon.", "No backup yet. Press Back up now."],
+  ["BABALA: mahigit 1 araw na walang bagong backup.", "WARNING: more than 1 day without a new backup."],
+  ["BABALA: kakaunti ang account o ledger sa pinakabagong kopya kaysa dati. Hindi binubura ang dating maayos na kopya.", "WARNING: the newest copy has far fewer accounts or ledger lines than before. The older good copy is not deleted."],
+  ["Karagdagang kopya: {}", "Extra copy: {}"],
+  ["Ibinabalik…", "Restoring…"],
+  ["Kinokopya sa karagdagang folder…", "Copying to the extra folder…"],
+  ["Kumukuha ng backup…", "Taking a backup…"],
+  ["Pumili muna ng backup.", "Choose a backup first."],
+  ["Ibabalik ang BUONG database mula sa:\n{}\n\nMawawala ang lahat ng nangyari pagkatapos ng backup na iyon (load, benta, account, settings). Magse-save muna ng kopya ng kasalukuyang database para maibalik mo ito. Hindi ito tuloy kapag may naglalaro. Ituloy?", "The WHOLE database will be restored from:\n{}\n\nEverything after that backup is lost (loads, sales, accounts, settings). A copy of the current database is saved first so you can bring it back. It does not run while someone is playing. Continue?"],
+  ["Naka-on: may I-shutdown na sa dashboard.", "On: the dashboard now has Shut down."],
+  ["Hindi naka-connect", "Not connected"],
+  ["May problema", "Problem"],
+  ["Server lang", "Server only"],
+  ["{} / {} na-upload", "{} / {} uploaded"],
+  ["Palugit", "Grace"],
+  ["Walang", "None"],
+  ["Subok", "Trial"],
+  ["Hindi aktibo", "Not active"],
+  ["HINDI", "NO"],
+  ["Wala pang", "None yet"],
+  ["Tingnan", "Check"],
+  ["Maayos", "OK"],
+  ["May QR", "Has QR"],
+  ["Bersyon {}.", "Version {}."],
+  ["Huling update: {} hanggang {}, {} (gumana).", "Last update: {} to {}, {} (worked)."],
+  ["Huling update: {} hanggang {}, {} (HINDI GUMANA, ibinalik ang dati).", "Last update: {} to {}, {} (FAILED, the old one was put back)."],
+  ["Wala pang update na ginawa gamit ang update folder.", "No update has been done with the update folder yet."],
+  ["(sumali sa shop na ito; ang sariling ID ng PC ay {})", "(joined this shop; the PC's own ID is {})"],
+  ["(ilagay ito sa pag-install ng ibang PC ng shop)", "(enter this when installing another PC of the shop)"],
+  ["Hindi pa naka-connect.", "Not connected yet."],
+  ["Naka-connect ({}), pero: {}", "Connected ({}), but: {}"],
+  ["Naka-connect ({}). Huling nai-send: {}.", "Connected ({}). Last sent: {}."],
+  ["kani-kanina lang", "just now"],
+  ["Cloud: hindi pa naka-connect", "Cloud: not connected yet"],
+  ["Cloud: may problema", "Cloud: problem"],
+  ["Cloud: naka-sync {}", "Cloud: synced {}"],
+  ["Hudyat na \"buhay pa\" sa dashboard (Realtime Database): maayos. Huling nai-send {}.", "\"Still alive\" signal to the dashboard (Realtime Database): OK. Last sent {}."],
+  ["Log sa cloud: {} na mahahalagang tala ang naipadala{}", "Log in the cloud: {} important lines sent{}"],
+  ["(huli: {})", "(last: {})"],
+  ["Journal sa cloud: naka-off. Hindi naipapadala ang balance at ledger.", "Journal in the cloud: off. The balances and ledger are not sent."],
+  ["Settings at rates sa cloud: bersyon {}", "Settings and rates in the cloud: version {}"],
+  ["may binago na hindi pa naipapadala.", "there are changes not sent yet."],
+  ["tugma ang cloud at ang Hub.", "the cloud and the Hub match."],
+  ["Benta sa cloud para sa dashboard: {} araw at {} buwan ang naipadala na (isang beses lang bawat araw na tapos na, at bawat buwan).", "Sales in the cloud for the dashboard: {} days and {} months sent (once per finished day, and per month)."],
+  ["Paggamit ngayong araw ng Hub na ito: {} reads at {} writes. Ang libreng limitasyon ng Firebase ay 50,000 reads at 20,000 writes kada araw para sa LAHAT ng shop.", "Today's use of this Hub: {} reads and {} writes. Firebase's free limit is 50,000 reads and 20,000 writes per day for ALL shops."],
+  ["Ibinabalik ang data. Huwag isara ang Hub at huwag munang gumawa ng account o walk-in.", "Restoring the data. Do not close the Hub and do not make accounts or walk-ins yet."],
+  ["Nakahinto muna ang pagpapadala ng Hub na ito sa cloud hanggang pumili ka.", "This Hub stops sending to the cloud until you choose."],
+  ["Para sa bagong Hub PC na wala pang laman. Pumili ng shop na ibabalik; babasahin ang mga account, ledger, session at settings nito mula sa cloud.", "For a new, empty Hub PC. Choose the shop to restore; its accounts, ledger, sessions and settings are read from the cloud."],
+  ["Hakbang {} ng {}: {}", "Step {} of {}: {}"],
+  ["Hindi natapos.", "It did not finish."],
+  ["TAPOS. Naibalik na: {} account, {} walk-in, {} linya ng ledger, {} session.", "DONE. Restored: {} accounts, {} walk-ins, {} ledger lines, {} sessions."],
+  ["Naibalik mula sa cloud noong {}: {} account, {} linya ng ledger, {} session.", "Restored from the cloud on {}: {} accounts, {} ledger lines, {} sessions."],
+  ["Walang shop na maibabalik sa cloud account na ito.", "There is no shop to restore in this cloud account."],
+  ["{} · {} account", "{} · {} accounts"],
+  ["huling update {}", "last update {}"],
+  ["Sinusuri...", "Checking..."],
+  ["Hindi nasuri.", "Not checked."],
+  ["Nakopya", "Copied"],
+  ["I-copy (Ctrl+C)", "Copy (Ctrl+C)"],
+  ["Sumali sa shop na ito? Ang mga account at balance nito ang gagamitin ng Hub na ito. Walang kokopyahin; babasahin sa cloud kapag nag-login ang customer.", "Join this shop? This Hub will use its accounts and balances. Nothing is copied; they are read from the cloud when a customer logs in."],
+  ["Sumali na. Gamit na ng Hub na ito ang mga account ng shop na iyon.", "Joined. This Hub now uses that shop's accounts."],
+  ["Bagong shop ito? Walang ibabalik at magsisimula na itong magpadala sa cloud bilang bagong shop.", "Is this a new shop? Nothing is restored and it starts sending to the cloud as a new shop."],
+  ["Ibalik ang database mula sa cloud? Gagamitin ito sa bagong Hub na walang laman. Hindi na ito mauulit kapag may laman na ang database.", "Restore the database from the cloud? This is for a new, empty Hub. It cannot be done again once the database has data."],
+  ["Naka-connect na. Makikita na ito sa dashboard ng owner.", "Connected. It now shows on the owner's dashboard."],
+  ["I-disconnect ang cloud? Hindi na makikita ng owner ang shop sa dashboard.", "Disconnect the cloud? The owner will no longer see the shop on the dashboard."],
+  ["{}: benta {}, kinita {}", "{}: sales {}, earned {}"],
+  ["Wala pang customer ngayong araw.", "No customers today yet."],
+  ["Points ngayon · {}", "Points now · {}"],
+  ["({} player)", "({} players)"],
+  ["Pisonet: pinagsasama ang points ng lahat ng PC ng shop kada 3 oras (tipid sa cloud).", "Pisonet: the points of every PC of the shop are combined every 3 hours (saves the cloud)."],
+  ["Huling pagsasama: {}", "Last combined: {}"],
+  ["Nasa server ang lahat ng account, kaya agad ang bilang at walang gastos sa cloud.", "All accounts are on the server, so the count is instant and costs no cloud use."],
+  ["Wala pang points sa panahong ito.", "No points in this period yet."],
+  ["Na-save. Makikita ito ng customer sa Game Menu.", "Saved. The customer sees it in the Game Menu."],
+  ["Na-save at nakatala sa Log.", "Saved and recorded in the Log."],
+  ["I-reset sa 0 ang points ng LAHAT mula ngayon? Hindi ito maibabalik (ang benta ay hindi magagalaw).", "Reset EVERYONE's points to 0 from now? This cannot be undone (the sales are not touched)."],
+  ["Itsura ng lock screen", "Lock screen appearance"],
+  ["Bank transfer", "Bank transfer"],
+  ["Kinansela ng customer", "Cancelled by the customer"],
+  ["May bagong order ng pagkain!", "New food order!"],
+  ["May {} bagong order ng pagkain!", "{} new food orders!"],
+  ["Walang naghihintay na order.", "No orders waiting."],
+  ["Cash: kukunin ang bayad pagdala ng pagkain", "Cash: the payment is taken when the food is brought"],
+  ["{}, reference {}", "{}, reference {}"],
+  ["(tinanggap na ang bayad)", "(payment accepted)"],
+  ["Tanggapin ang bayad", "Accept the payment"],
+  ["Naihatid na (bayad na)", "Delivered (already paid)"],
+  ["Tanggihan", "Reject"],
+  ["Wala pa ngayon.", "None today yet."],
+  ["Bayad na ito sa GCash/bank. Tanggihan at ibalik ang bayad sa customer?", "This was paid by GCash/bank. Reject it and give the payment back to the customer?"],
+  ["Tanggihan ang order na ito?", "Reject this order?"],
+  ["Wala pang laman ang menu. Magdagdag sa ibaba.", "The menu is empty. Add below."],
+  ["Walang larawan", "No picture"],
+  ["· UBOS", "· SOLD OUT"],
+  ["Meron na", "Available again"],
+  ["Burahin ang {} sa menu?", "Delete {} from the menu?"],
+  ["I-edit ang item: {}", "Edit the item: {}"],
+  ["+ Bagong tab", "+ New tab"],
+  ["＋ Bagong tab (sariling pangalan)…", "＋ New tab (own name)…"],
+  ["Hindi mabasa ang larawan.", "Could not read the picture."],
+  ["(nakatago)", "(hidden)"],
+  ["{} bukas", "{} opens"],
+  ["Tanggalin", "Delete"],
+  ["Iusog pauna", "Move earlier"],
+  ["⭐ Napili", "⭐ Chosen"],
+  ["☆ Sikat", "☆ Popular"],
+  ["Alisin sa Pinakasikat ngayon", "Remove from Most popular now"],
+  ["Ilagay sa Pinakasikat ngayon", "Put in Most popular now"],
+  ["Iusog pahuli", "Move later"],
+  ["✓ Nasa menu na", "✓ Already in the menu"],
+  ["Idagdag ang {}", "Add {}"],
+  ["Nakita: {}. Napili: {}. Ang nasa menu na ay hindi na idadagdag ulit.", "Found: {}. Chosen: {}. Items already in the menu are not added again."],
+  ["Idagdag ang {} napili", "Add the {} chosen"],
+  ["Naghahanap… {} folder na ang natingnan{}.", "Searching… {} folders checked{}."],
+  ["Walang nakitang game o app dito. Subukan ang ibang drive o folder, o gamitin ang form sa ibaba.", "No game or app found here. Try another drive or folder, or use the form below."],
+  ["Tapos. Tingnan ang listahan: alisin ang check sa ayaw mo, palitan ang pangalan o tab kung kailangan.{}", "Done. Check the list: untick what you don't want, change the name or tab if needed.{}"],
+  ["(Napakarami ng folder: hindi natingnan lahat. Ilagay ang mismong folder ng mga game para sa buo.)", "(Too many folders: not all were checked. Enter the games folder itself for a full search.)"],
+  ["Naidagdag sa Game Menu: {}.", "Added to the Game Menu: {}."],
+  ["Hindi naidagdag: {}", "Not added: {}"],
+  ["Na-save ang itsura. Lalabas ito sa Game Menu ng mga PC sa susunod na pagbukas nito.", "The look was saved. It shows in the PCs' Game Menu the next time it opens."],
+  ["Na-save ang anunsyo. Lalabas ito sa Game Menu ng mga PC.", "The announcements were saved. They show in the PCs' Game Menu."],
+  ["Walang anunsyo: walang kahon sa Game Menu.", "No announcements: no box in the Game Menu."],
+  ["Na-save ang {} ({} KB).", "Saved the {} ({} KB)."],
+  ["Masyadong kumplikado ang larawan. Pumili ng mas simple.", "The picture is too complex. Choose a simpler one."],
+  ["Hindi mabasa ang larawan. JPG, PNG, o WebP lang.", "Could not read the picture. JPG, PNG, or WebP only."],
+  ["Alisin ang {} ng Game Menu?", "Remove the Game Menu's {}?"],
+  ["Inalis ang {}.", "Removed the {}."],
+  ["Alisin ang background ng Game Menu?", "Remove the Game Menu's background?"],
+  ["Inalis ang background.", "Removed the background."],
+  ["Alisin ang logo ng Game Menu?", "Remove the Game Menu's logo?"],
+  ["Inalis ang logo.", "Removed the logo."],
+  ["Wala pang laman. Magdagdag sa ibaba.", "Empty. Add below."],
+  ["⭐ Pinakasikat ngayon: {} / {} ang napili (◀ ▶ para sa pagkakasunod).", "⭐ Most popular now: {} / {} chosen (◀ ▶ for the order)."],
+  ["⭐ Pinakasikat ngayon: wala pang napili, kaya ang 5 na pinakamaraming bumukas ang lumalabas. Pindutin ang ☆ Sikat sa game para pumili (hanggang {}).", "⭐ Most popular now: none chosen, so the 5 opened the most show. Press ☆ Popular on a game to choose (up to {})."],
+  ["Naka-on. Lalabas sa susunod na login (o sa loob ng ilang segundo sa naglalaro).", "On. It shows at the next login (or within seconds for whoever is playing)."],
+  ["Naka-off ang Game Menu.", "The Game Menu is off."],
+  ["Handa na ang poster ({} × {}, {} KB).", "The poster is ready ({} × {}, {} KB)."],
+  ["Ilagay ang pangalan ng bagong tab.", "Enter the name of the new tab."],
+  ["I-edit: {}", "Edit: {}"],
+  ["Hanggang {} lang sa Pinakasikat ngayon. Alisin muna ang isa.", "Up to {} only in Most popular now. Remove one first."],
+  ["Tanggalin ang \"{}\" sa Game Menu?", "Delete \"{}\" from the Game Menu?"],
+  ["Handa na ang larawan ({} × {}, {} KB).", "The picture is ready ({} × {}, {} KB)."],
+  ["Na-save ang bank QR.", "The bank QR was saved."],
+  ["Tanggalin ang bank QR?", "Remove the bank QR?"],
+  ["Naka-set na: {} KB.", "Set: {} KB."],
+  ["Plain ang lock screen (walang wallpaper).", "The lock screen is plain (no wallpaper)."],
+  ["Handa na: {} × {}, {} KB. Pindutin ang I-save.", "Ready: {} × {}, {} KB. Press Save."],
+  ["Na-save. Lalabas ito sa mga customer PC sa loob ng 5 minuto. Kung may ibang PC ang shop mo na naka-connect sa cloud, susunod din sila sa loob ng mga 10 minuto.", "Saved. It shows on the customer PCs within 5 minutes. If your shop has other PCs connected to the cloud, they follow within about 10 minutes."],
+  ["Alisin ang wallpaper? Babalik sa plain ang lock screen.", "Remove the wallpaper? The lock screen goes back to plain."],
+  ["Inalis.", "Removed."],
+  ["Na-save ang dilim.", "The darkness was saved."],
+  ["Wala pang logo", "No logo yet"],
+  ["May logo na: {} KB.", "Logo set: {} KB."],
+  ["Wala pang logo.", "No logo yet."],
+  ["Masyadong kumplikado ang logo. Pumili ng mas simple o mas maliit.", "The logo is too complex. Choose a simpler or smaller one."],
+  ["Hindi mabasa ang larawan. PNG, JPG, o WebP lang.", "Could not read the picture. PNG, JPG, or WebP only."],
+  ["Handa na ang logo: {} × {}, {} KB. Pindutin ang I-upload ang logo.", "The logo is ready: {} × {}, {} KB. Press Upload the logo."],
+  ["Na-upload ang logo. Pindutin ang I-save para gamitin ito sa lock screen.", "The logo was uploaded. Press Save to use it on the lock screen."],
+  ["Alisin ang logo? Babalik sa letra ang pangalan ng shop.", "Remove the logo? The shop name goes back to text."],
+  ["Na-save. Lalabas ito sa mga customer PC sa loob ng 5 minuto.", "Saved. It shows on the customer PCs within 5 minutes."],
+  ["Ibalik ang mga kulay at laki sa dati? (Hindi binubura ang logo.)", "Reset the colors and sizes? (The logo is not deleted.)"],
+  ["Ibinalik sa dati.", "Reset done."],
+  ["Settings at rates", "Settings and rates"],
+  ["Pera at load", "Money and loads"],
+  ["Seguridad at login", "Security and logins"],
+  ["Anunsyo ng Game Menu: {} mensahe", "Game Menu announcements: {} message(s)"],
+  ["BABALA: tinanggihan ang pagrehistro ni {} ({}), kapareho ng pangalan ng account na {}", "WARNING: refused the sign-up of {} ({}), same name as the account {}"],
+  ["BABALA: tinanggihan ang pagrehistro ni {} ({}), kapareho ng phone ng account na {}", "WARNING: refused the sign-up of {} ({}), same phone as the account {}"],
+  ["Bawas na ₱{} ({} min) kay {}: {}", "Deducted ₱{} ({} min) from {}: {}"],
+  ["Bawas na ₱{} (GCash) ({} min) kay {}: {}", "Deducted ₱{} (GCash) ({} min) from {}: {}"],
+  ["Binago ang account ni {}", "Edited the account of {}"],
+  ["Binago ang dilim ng wallpaper: {}", "Changed the wallpaper darkness: {}"],
+  ["Binago ang itsura ng lock screen (pangalan ng shop, numero ng PC, rates): {}", "Changed the lock screen look (shop name, PC number, rates): {}"],
+  ["Binago ang limitasyon ng approve mula sa phone: hanggang ₱{} bawat request, ₱{} bawat araw", "Changed the phone approval limits: up to ₱{} per request, ₱{} per day"],
+  ["Binago ang mga rate. Bago: {}.", "Changed the rates. New: {}."],
+  ["Binago ang pahintulot ni {}", "Changed the permissions of {}"],
+  ["Binago ang pahintulot ni {} ({})", "Changed the permissions of {} ({})"],
+  ["Binago ang settings: {}", "Changed the settings: {}"],
+  ["Binuksan ang Game Menu", "Turned on the Game Menu"],
+  ["Binuksan ang pagpapadala ng balance at ledger sa cloud (journal)", "Turned on sending balances and the ledger to the cloud (journal)"],
+  ["Binuksan ang remote sa {}: tinitingnan at kinokontrol ng owner ang PC", "Opened remote on {}: the owner is viewing and controlling the PC"],
+  ["Binuksan: kailangan ng cloud sa paggawa ng bagong account", "On: making a new account needs the cloud"],
+  ["Binuksan: puwedeng i-shutdown ang mga PC mula sa dashboard", "On: PCs can be shut down from the dashboard"],
+  ["Binuksan: puwedeng mag-approve ng request mula sa phone", "On: requests can be approved from the phone"],
+  ["Binuksan: puwedeng palitan ang Settings at rates mula sa dashboard", "On: Settings and rates can be changed from the dashboard"],
+  ["Binura ang bantay na {}", "Removed the attendant {}"],
+  ["Binura ang customer account na {}", "Deleted the customer account {}"],
+  ["Cash load {}", "Cash load {}"],
+  ["Cash load {} kay {}", "Cash load {} to {}"],
+  ["Dagdag oras sa {} ({}): {} {}, +{} min", "Added time on {} ({}): {} {}, +{} min"],
+  ["Emergency code (numero {}): bukas ang system hanggang {}", "Emergency code (number {}): the system is open until {}"],
+  ["Game Menu: bagong {} ({} KB)", "Game Menu: new {} ({} KB)"],
+  ["Game Menu: inalis ang {}", "Game Menu: removed the {}"],
+  ["Ginamit ang Owner mode", "Owner mode was used"],
+  ["Gumawa ng Super admin: {} ({})", "Created attendant: {} ({})"],
+  ["Hindi gumana ang update sa {}; ibinalik ang dating bersyon ({}). {}", "The update to {} failed; the old version was put back ({}). {}"],
+  ["Hindi naipadala ang binago sa Game Menu: may mas bagong listahan ang ibang PC (iyon ang sinunod)", "The Game Menu change was not sent: another PC had a newer list (that one was followed)"],
+  ["IBINALIK ang buong database mula sa backup {} ({} account, {} linya ng ledger). Ang dating database: {}", "RESTORED the whole database from the backup {} ({} accounts, {} ledger lines). The old database: {}"],
+  ["Ibinalik ang mga account sa cloud mula sa backup {}", "Restored the accounts to the cloud from the backup {}"],
+  ["Ibinalik ang {} puwesto sa lumang license key {}", "Gave back {} seat(s) on the old license key {}"],
+  ["Ibinalik sa dati ang itsura ng lock screen (kulay at laki)", "Reset the lock screen look (colors and sizes)"],
+  ["Ikinonekta ang cloud", "Connected the cloud"],
+  ["In-approve ang reset ng password", "Approved a password reset"],
+  ["In-approve ang {}", "Approved the {}"],
+  ["Inalis ang logo ng shop sa lock screen", "Removed the shop logo from the lock screen"],
+  ["Inalis ang wallpaper ng lock screen", "Removed the lock screen wallpaper"],
+  ["Inalis ang {} sa listahan ng mga PC", "Removed {} from the PC list"],
+  ["Inalis sa PC na ito ang account na {} (binura sa ibang PC)", "Removed the account {} from this PC (deleted on another PC)"],
+  ["Inend ang session sa {}", "Ended the session on {}"],
+  ["Ini-shutdown ang {} mula sa dashboard", "Shut down {} from the dashboard"],
+  ["Inilagay ang admin password", "Set the admin password"],
+  ["Inilagay ang license key {} sa unit na ito", "Entered the license key {} on this unit"],
+  ["Ipinaulit ang pag-upload ng kasaysayan ng benta sa cloud", "Asked to upload the sales history to the cloud again"],
+  ["Isinara ang remote sa {} ({} min {} seg)", "Closed remote on {} ({} min {} sec)"],
+  ["Itsura ng Game Menu: {}, kulay {}", "Game Menu look: {}, color {}"],
+  ["Kinansela ng customer ang order ng {}: {}", "The customer cancelled the order of {}: {}"],
+  ["Kinuha ang Game Menu ng shop mula sa cloud ({} na laman)", "Took the shop's Game Menu from the cloud ({} items)"],
+  ["Kumuha ng backup ng buong database (mula sa Settings)", "Backed up the whole database (from Settings)"],
+  ["Kumuha ng backup ng mga account (mula sa Settings)", "Backed up the accounts (from Settings)"],
+  ["Kusang binura ang {} account na hindi nagamit nang {} araw: {}", "Automatically deleted {} account(s) not used for {} days: {}"],
+  ["Maling admin password ({})", "Wrong admin password ({})"],
+  ["Maling code sa Owner menu ng PC", "Wrong code in the PC's Owner menu"],
+  ["Maling emergency code (numero {})", "Wrong emergency code (number {})"],
+  ["Maling password ng bantay sa {} (username: {})", "Wrong attendant password on {} (username: {})"],
+  ["May bagong PC na naghihintay na tanggapin: {} ({})", "A new PC is waiting to be accepted: {} ({})"],
+  ["May mga halaga mula sa dashboard na tinanggihan ng Hub (wala sa tamang saklaw): {}", "Some values from the dashboard were refused by the Hub (out of range): {}"],
+  ["Menu ng pagkain: {} {}", "Food menu: {} {}"],
+  ["Na-reset ang password ng isang customer", "A customer's password was reset"],
+  ["Na-update ang program mula {} hanggang {}", "The program was updated from {} to {}"],
+  ["Nag-load sa account ni {}: {} {}, +{} min", "Loaded the account of {}: {} {}, +{} min"],
+  ["Nag-login ang bantay sa {}", "The attendant logged in on {}"],
+  ["Nag-login ang owner sa admin page ({})", "The owner logged in to the admin page ({})"],
+  ["Naglagay ng logo ng shop sa lock screen ({} KB)", "Put the shop logo on the lock screen ({} KB)"],
+  ["Naglagay ng wallpaper sa lock screen ({} KB)", "Put a wallpaper on the lock screen ({} KB)"],
+  ["Nagpadala ng mensahe sa {}: {}", "Sent a message to {}: {}"],
+  ["Naihatid ang order ng {}: {} ({})", "Delivered the order of {}: {} ({})"],
+  ["Natapos ang session ({})", "The session ended ({})"],
+  ["Order ng pagkain mula sa {}: {}, {}", "Food order from {}: {}, {}"],
+  ["Pagsubok: pinutol ang internet ({} segundo)", "Test: cut the internet ({} seconds)"],
+  ["Pagsubok: pinutol ang koneksyon ng {} ({} segundo)", "Test: cut the connection of {} ({} seconds)"],
+  ["Pinakasikat ngayon: {}", "Most popular now: {}"],
+  ["Pinalitan ang GCash QR", "Changed the GCash QR"],
+  ["Pinalitan ang admin password", "Changed the admin password"],
+  ["Pinalitan ang bank QR", "Changed the bank QR"],
+  ["Pinalitan ang karagdagang folder ng backup ng database: {}", "Changed the extra database backup folder: {}"],
+  ["Pinalitan ni {} ang sarili niyang password", "{} changed their own password"],
+  ["Pinanatili ang account na {} (hindi muna kusang mabubura)", "Kept the account {} (not deleted automatically for now)"],
+  ["Pinatay ang Game Menu", "Turned off the Game Menu"],
+  ["Pinatay ang pagpapadala ng balance at ledger sa cloud (journal)", "Turned off sending balances and the ledger to the cloud (journal)"],
+  ["Pinatay: hindi na kailangan ang cloud sa paggawa ng bagong account", "Off: making a new account no longer needs the cloud"],
+  ["Pinatay: hindi na puwedeng i-shutdown ang mga PC mula sa dashboard", "Off: PCs can no longer be shut down from the dashboard"],
+  ["Pinatay: hindi na puwedeng mag-approve mula sa phone", "Off: approving from the phone is no longer allowed"],
+  ["Pinatay: hindi na puwedeng palitan ang Settings at rates mula sa dashboard", "Off: Settings and rates can no longer be changed from the dashboard"],
+  ["Points ni {}: {} ({})", "Points of {}: {} ({})"],
+  ["Points: {}", "Points: {}"],
+  ["Points: in-reset sa 0 ang lahat (mula ngayon)", "Points: everyone reset to 0 (from now)"],
+  ["Sinimulan ang pag-upload ng mga account sa cloud", "Started uploading the accounts to the cloud"],
+  ["Tinanggal ang GCash QR", "Removed the GCash QR"],
+  ["Tinanggal ang bank QR", "Removed the bank QR"],
+  ["Tinanggal sa Game Menu: {}", "Removed from the Game Menu: {}"],
+  ["Tinanggal sa menu ng pagkain: {}", "Removed from the food menu: {}"],
+  ["Tinanggap ang bagong PC: {}", "Accepted the new PC: {}"],
+  ["Tinanggap ang order ng {}: {} ({}, bayad na)", "Accepted the order of {}: {} ({}, paid)"],
+  ["Tinanggihan ang order ng {}: {}", "Rejected the order of {}: {}"],
+  ["Tinanggihan ang pagpapalit ng Settings at rates mula sa dashboard: hindi naka-on ang pag-edit. Ibinalik ang setup ng Hub.", "Refused changing Settings and rates from the dashboard: editing is not on. The Hub's setup was put back."],
+  ["Tinanggihan ang pagrehistro", "Refused a sign-up"],
+  ["Tinanggihan ang pagrehistro: ginagamit na ang username na {}", "Refused a sign-up: the username {} is taken"],
+  ["Tinanggihan ang shutdown ng {} mula sa dashboard: {}", "Refused the shutdown of {} from the dashboard: {}"],
+  ["Tinanggihan ang {} mula sa phone ni {}: {}", "Refused the {} from the phone of {}: {}"],
+  ["hindi naka-on ang shutdown mula sa dashboard", "shutdown from the dashboard is not on"],
+  ["luma na ang utos (higit sa 10 minuto)", "the order is old (more than 10 minutes)"],
+  ["hindi naka-on ang pag-approve mula sa phone", "approving from the phone is not on"],
+  ["luma na ang utos (higit sa isang araw)", "the order is old (more than a day)"],
+  ["Walk-in: binuksan ang {} para kay {}", "Walk-in: opened {} for {}"],
+  ["Walk-in: binuksan ang {} para kay {}, {} {}", "Walk-in: opened {} for {}, {} {}"],
+  ["Dagdag na {} min sa account. Dahilan: {}", "Added {} min to the account. Reason: {}"],
+  ["Bawas na {} min sa account. Dahilan: {}", "Removed {} min from the account. Reason: {}"],
+  ["Ni-disable {}", "Disabled {}"],
+  ["Ni-enable {}", "Enabled {}"],
+  ["Nire-reset ang password ni {}", "Reset the password of {}"],
+  ["Ni-unlock si {}", "Unlocked {}"],
+  ["Maling password ng bantay sa admin page (username: {})", "Wrong attendant password on the admin page (username: {})"],
+  ["Nag-login ang bantay sa admin page", "The attendant logged in on the admin page"],
+  ["Sistema", "System"],
+  ["Owner (dashboard)", "Owner (dashboard)"],
+  ["Owner (admin page)", "Owner (admin page)"],
+  ["Hindi kilala", "Unknown"],
+  ["Mali ang admin password.", "Wrong admin password."],
+  ["Masyadong maraming maling password. Maghintay ng 5 minuto.", "Too many wrong passwords. Wait 5 minutes."],
+  ["Mali ang kasalukuyang admin password.", "Wrong current admin password."],
+  ["Pareho lang ito sa kasalukuyan. Maglagay ng ibang password.", "It is the same as the current one. Enter a different password."],
+  ["Ang admin password ay dapat 6 na character pataas.", "The admin password must be 6 characters or more."],
+  ["Limang maling subok. Naka-lock ang account na ito nang 5 minuto.", "Five wrong tries. This account is locked for 5 minutes."],
+  ["Naka-lock muna ang account na ito. Subukan ulit pagkatapos ng {} segundo.", "This account is locked for now. Try again after {} seconds."],
+  ["May bantay na may ganyang username.", "An attendant with that username already exists."],
+  ["Walang ganyang bantay.", "No such attendant."],
+  ["Maglagay ng dahilan (3-200 letra).", "Enter a reason (3-200 letters)."],
+  ["Minuto: hindi 0, at hanggang {}.", "Minutes: not 0, and up to {}."],
+  ["Kulang ang oras ng account ({} min) para ibawas ang ₱{} ({} min).", "The account does not have enough time ({} min) to deduct ₱{} ({} min)."],
+  ["I-type nang tama ang username para sigurado.", "Type the username correctly to be sure."],
+  ["Naglalaro pa ang account na ito. Burahin pagkatapos niyang mag-logout.", "This account is still playing. Delete it after they log out."],
+  ["May natitira pa ang account na ito. Ang owner lang ang makakapagbura nito.", "This account still has time. Only the owner can delete it."],
+  ["May natitira pang oras ang account na ito. Ang owner lang ang makakapagbura nito.", "This account still has time left. Only the owner can delete it."],
+  ["Naglalaro pa ang account na ito sa ibang PC. Burahin pagkatapos niyang mag-logout.", "This account is playing on another PC. Delete it after they log out."],
+  ["Kailangan ng internet para mabura ang account (nasa cloud ito). Subukan ulit mamaya.", "The internet is needed to delete the account (it is in the cloud). Try again later."],
+  ["Isulat ang mensahe.", "Write the message."],
+  ["Pumili ng kahit isang PC.", "Choose at least one PC."],
+  ["1 hanggang 20 rates, walang parehong halaga.", "1 to 20 rates, no two with the same amount."],
+  ["Halaga: ₱1-₱10,000. Minuto: 1-100,000.", "Amount: ₱1-₱10,000. Minutes: 1-100,000."],
+  ["Na-approve o na-reject na ito.", "This was already approved or rejected."],
+  ["Walang ganitong request.", "No such request."],
+  ["Hindi makita ang PC na iyan.", "That PC cannot be found."],
+  ["Hindi maabot ang PC na ito. Naka-on ba at nakakonekta?", "This PC cannot be reached. Is it on and connected?"],
+  ["Hindi pa naka-connect sa cloud (Settings).", "Not connected to the cloud yet (Settings)."],
+  ["I-connect muna ang cloud (Settings, Cloud).", "Connect the cloud first (Settings, Cloud)."],
+  ["I-connect muna ang cloud sa Settings, Cloud, bago maglagay ng license key.", "Connect the cloud in Settings, Cloud before entering a license key."],
+  ["Mali ang format ng key. Dapat ganito: MPP-XXXX-XXXX-XXXX-XXXX.", "Wrong key format. It must look like: MPP-XXXX-XXXX-XXXX-XXXX."],
+  ["Walang ganitong key. Suriin ang pagkaka-type.", "No such key. Check the typing."],
+  ["Naka-suspend ang key na ito. Makipag-ugnayan sa provider.", "This key is suspended. Contact the provider."],
+  ["Nagamit na ng ibang owner ang key na ito.", "This key was already used by another owner."],
+  ["Puno na ang lisensya ({} / {} unit). Bumili ng dagdag.", "The license is full ({} / {} units). Buy more."],
+  ["Mali ang emergency code para sa numerong {}. Suriin ang pagkaka-type.", "Wrong emergency code for the number {}. Check the typing."],
+  ["Ang unit na ito ay nakarehistro sa ibang computer. Makipag-ugnayan sa provider.", "This unit is registered to another computer. Contact the provider."],
+  ["May ibang nag-a-activate nang sabay. Subukan ulit.", "Someone else is activating at the same time. Try again."],
+  ["Ilagay ang buong lokasyon ng program, halimbawa D:\\Games\\Laro\\laro.exe (.exe, .lnk, .bat o .url).", "Enter the full location of the program, for example D:\\Games\\Game\\game.exe (.exe, .lnk, .bat or .url)."],
+  ["Mali ang pangalawang lokasyon. Halimbawa: C:\\Games\\Laro\\laro.exe (o iwanang blangko).", "Wrong second location. Example: C:\\Games\\Game\\game.exe (or leave it blank)."],
+  ["Ang pangalan ay 1 hanggang {} na titik.", "The name is 1 to {} letters."],
+  ["Ang pangalan ng tab ay 1 hanggang {} na titik.", "The tab name is 1 to {} letters."],
+  ["Hanggang {} na item lang sa Game Menu.", "Up to {} items only in the Game Menu."],
+  ["Hanggang {} na item lang sa menu.", "Up to {} items only in the menu."],
+  ["Hanggang {} na sariling tab lang. Gamitin ang isang tab na meron na.", "Up to {} own tabs only. Use a tab that already exists."],
+  ["Hanggang {} lang sa Pinakasikat ngayon.", "Up to {} only in Most popular now."],
+  ["Hanggang {} na titik lang ang dagdag na utos.", "Extra arguments are up to {} letters only."],
+  ["Masyadong malaki ang poster. Hanggang 120 KB lang.", "The poster is too big. Up to 120 KB only."],
+  ["Masyadong malaki ang larawan. Hanggang 90 KB lang.", "The picture is too big. Up to 90 KB only."],
+  ["Ang presyo ay ₱1 hanggang ₱{}.", "The price is ₱1 to ₱{}."],
+  ["Pumili ng uri mula sa listahan: {}", "Choose a category from the list: {}"],
+  ["JPG, PNG o WEBP lang ang puwede.", "Only JPG, PNG or WEBP."],
+  ["PNG o JPG lang ang puwede.", "Only PNG or JPG."],
+  ["Hanggang 2 MB lang ang image.", "The image is up to 2 MB only."],
+  ["Sira ang larawan.", "The picture is broken."],
+  ["Sira ang image file.", "The image file is broken."],
+  ["Hanggang 400 titik lang ang premyo.", "The prize text is up to 400 letters only."],
+  ["Ang piso bawat point ay 1 hanggang 100,000.", "Pesos per point is 1 to 100,000."],
+  ["Ang dagdag o bawas ay 1 hanggang 1,000 points (may - kapag bawas).", "Add or remove 1 to 1,000 points (with - to remove)."],
+  ["Ilagay ang dahilan (3 hanggang 80 titik).", "Enter the reason (3 to 80 letters)."],
+  ["Piliin: bawat buwan o tuloy-tuloy.", "Choose: monthly or all time."],
+  ["Kumpirmahin muna.", "Confirm first."],
+  ["Pindutin muna ang kumpirmasyon bago ibalik ang data.", "Press the confirmation first before restoring the data."],
+  ["Pumili ng shop at kumpirmahin.", "Choose a shop and confirm."],
+  ["Kailangan ang kumpirmasyon ng may-ari.", "The owner's confirmation is needed."],
+  ["Mali ang petsa.", "Wrong date."],
+  ["Wala pang GCash QR.", "No GCash QR yet."],
+  ["Wala pang bank QR.", "No bank QR yet."],
+  ["Walang wallpaper.", "No wallpaper."],
+  ["Walang logo.", "No logo."],
+  ["Walang larawan.", "No picture."],
+  ["Sinusubukan ang pagkawala ng koneksyon.", "Testing a lost connection."],
+  ["Hindi kilalang gawain.", "Unknown action."],
+  ["Nagbago na ang order na ito. I-refresh ang listahan.", "This order changed. Refresh the list."],
+  ["Hindi tinanggap ng cloud. Kailangang i-publish ang bagong Rules (v0.9.93).", "The cloud refused it. The new Rules must be published (v0.9.93)."],
+  ["Server ito: ang mga account ay nasa server lang at hindi ilalagay sa cloud. Hindi ito mabubuksan.", "This is a server: the accounts stay on the server and are not put in the cloud. It cannot be turned on."],
+  ["May pulang mensahe sa Cloud. Ayusin muna (i-publish ang bagong Rules).", "There is a red message in Cloud. Fix it first (publish the new Rules)."],
+  ["Hindi makita ang walk-in na iyan.", "That walk-in cannot be found."],
+  ["Wala nang ganitong PC.", "No such PC anymore."],
+  ["Benta at kinita sa huling 7 araw: {}", "Sales and earnings in the last 7 days: {}"],
+  ["Ang GCash ay nasa GCash na, hindi iaabot.", "GCash is already in GCash, not handed over."],
+  ["Mga account sa cloud", "Accounts in the cloud"],
+  ["walang kumpara", "no comparison"],
+  ["Benta / load (perang pumasok)", "Sales / loads (money in)"],
+  ["Wala pang update na ginawa gamit ang update folder.", "No update has been done with the update folder yet."],
+  ["Walang lisensya pa (subok).", "No license yet (trial)."],
+  ["Walang lisensya pa.", "No license yet."],
+  ["Subok na may {} araw pa.", "{} day(s) of trial left."],
+  ["Ilagay ang license key sa Settings, Lisensya.", "Enter the license key in Settings, License."],
+  ["Walang lisensya. Ilagay ang license key sa Settings, Lisensya, o makipag-ugnayan sa provider.", "No license. Enter the license key in Settings, License, or contact the provider."],
+  ["Naka-suspend ang lisensya. Makipag-ugnayan sa provider.", "The license is suspended. Contact the provider."],
+  ["Inalis ang unit na ito sa lisensya. Makipag-ugnayan sa provider.", "This unit was removed from the license. Contact the provider."],
+  ["Ang key na ito ay para sa ibang computer. Makipag-ugnayan sa provider.", "This key is for another computer. Contact the provider."],
+  ["Wala na ang key na ito sa cloud. Makipag-ugnayan sa provider.", "This key is no longer in the cloud. Contact the provider."],
+  ["Hindi nasuri ang lisensya sa loob ng 14 na araw. Ikonekta ang internet.", "The license was not checked for 14 days. Connect the internet."],
+  ["Hindi mabasa ang lisensya. Makipag-ugnayan sa provider.", "The license cannot be read. Contact the provider."],
+  ["Magsisimula ang lisensya sa {}.", "The license starts on {}."],
+  ["Aktibo ang lisensya hanggang {}.", "The license is active until {}."],
+  ["Expired na ang lisensya. May {} araw pa bago huminto. Bumili ng bago.", "The license expired. {} day(s) left before it stops. Buy a new one."],
+  ["Expired na ang lisensya. Bumili ng bago o makipag-ugnayan sa provider.", "The license expired. Buy a new one or contact the provider."],
+  ["Emergency: bukas ang system nang {} araw pa. Ilagay ang license key bago matapos ito.", "Emergency: the system is open for {} more day(s). Enter the license key before it ends."],
+  ["Puno na ang lisensya ({} / {} unit). Bumili ng dagdag para magamit ang PC na ito.", "The license is full ({} / {} units). Buy more to use this PC."],
+  ["Wala pang puwesto ang PC na ito sa lisensya. Hintayin ang internet o makipag-ugnayan sa provider.", "This PC has no seat on the license yet. Wait for the internet or contact the provider."],
+  ["Bersyon {}.", "Version {}."],
+  ["Huling update: {} hanggang {}, {} (gumana).", "Last update: {} to {}, {} (worked)."],
+  ["Naibalik ang database mula sa {}: {} account at {} linya ng ledger. Ang dating database ay nasa {}.", "Database restored from {}: {} accounts and {} ledger lines. The old database is in {}."],
+  ["Nakuha ang {} account mula sa cloud.", "Got {} accounts from the cloud."],
+  ["Nakuha ang buong kopya ({}).", "Got the full copy ({})."],
+  ["Nakuha ang pagbabago lang na kopya ({}).", "Got the changes-only copy ({})."],
+  ["Nakopya na ang mga backup sa karagdagang folder.", "The backups were copied to the extra folder."],
+  ["Binubuo ang database mula sa backup…", "Building the database from the backup…"],
+  ["Nagse-save ng kopya ng kasalukuyang database…", "Saving a copy of the current database…"],
+  ["Ibinabalik ang database…", "Restoring the database…"],
+  ["Hindi nakuha ang backup: {}", "Could not get the backup: {}"],
+  ["Hindi naibalik ang database: {}", "Could not restore the database: {}"],
+  ["Hindi nakuha mula sa cloud: {}", "Could not get it from the cloud: {}"],
+  ["Natigil ang pagbabalik: {}", "The restore stopped: {}"],
+  ["Naabot na ang limitasyon ng pagsulat ngayong araw. Ulitin ang pagbabalik bukas; laktawan nito ang tama na.", "Today's write limit was reached. Run the restore again tomorrow; it skips what is already correct."],
+  ["Tapos: {} account ang ginawa ulit sa cloud, {} ang naitama, {} ang tama na.", "Done: {} accounts recreated in the cloud, {} fixed, {} already correct."],
+  ["Tapos: {} account ang ginawa ulit sa cloud, {} ang tama na.", "Done: {} accounts recreated in the cloud, {} already correct."],
+  ["Kinuha mula sa cloud ang mga bantay ng shop: {} (hindi tinanggap mula sa dashboard: {})", "Took the shop's attendants from the cloud: {} (not accepted from the dashboard: {})"],
+  ["Kinuha mula sa cloud ang mga bantay ng shop: {}", "Took the shop's attendants from the cloud: {}"],
+  ["Kinuha mula sa cloud ang mga bantay ng shop (hindi tinanggap mula sa dashboard: {})", "Took the shop's attendants from the cloud (not accepted from the dashboard: {})"],
+  ["Kinuha mula sa cloud ang mga bantay ng shop", "Took the shop's attendants from the cloud"],
+  ["Sa pisonet na naka-cloud, iisa ang listahan ng bantay sa lahat ng PC ng shop: ang ginawa o binago sa isang PC ay susundin ng iba sa loob ng ilang minuto. Makikita rin ito sa cloud dashboard (Settings, Mga bantay).", "In a pisonet shop on the cloud, all PCs of the shop share one list of attendants: what is made or changed on one PC is followed by the others within a few minutes. It is also in the cloud dashboard (Settings, Attendants)."],
+];
+  if (window.I18N) window.I18N.add(PAIRS);
+})();
+
+</script>
+<script>/* cloud/dashboard/i18n-dash.js */
+// (v0.9.184) The words of the cloud dashboard (Tagalog -> English), on top of hub/web/i18n.js and i18n-admin.js.
+// "{}" stands for a part that changes (a name, a number); the English keeps the same order of "{}".
+// Copied into cloud/dashboard/index.html by tools/embed_dash_i18n.py.
+I18N.add([
+  // ----- login, top, menu
+  ["MarvsPC-Piso · Dashboard ng owner", "MarvsPC-Piso · Owner dashboard"], ["Dashboard ng owner", "Owner dashboard"],
+  ["Mag-login gamit ang email at password na ibinigay ng MarvsPC.", "Log in with the email and password from MarvsPC."],
+  ["Pumasok", "Log in"], ["Mga bahagi ng dashboard", "Parts of the dashboard"], ["Mga branch", "Branches"],
+  ["Mali ang email o password.", "Wrong email or password."],
+  ["Hindi pa naka-activate ang account na ito. Sabihin sa MarvsPC na idagdag ito.", "This account is not activated yet. Ask MarvsPC to add it."],
+  ["Hindi makuha ang data.", "Could not get the data."], ["Isara muna", "Close for now"],
+  ["Mga request", "Requests"], ["Mga account", "Accounts"], ["Mga PC", "PCs"], ["Benta", "Sales"], ["Top 10", "Top 10"], ["Log", "Log"],
+  ["Request", "Request"], ["Account", "Account"], ["Home", "Home"],
+  ["Kopyahin ang Shop ID", "Copy the Shop ID"], ["Piliin at Ctrl+C", "Select and press Ctrl+C"], ["Bersyon ng program: {}", "Program version: {}"],
+  ["Bersyon ng program:", "Program version:"], ["Lahat ng branch", "All branches"],
+  ["Wala pang shop na naka-connect. Sa admin page ng shop, Settings, i-connect ang Cloud.", "No shop is connected yet. On the shop's admin page, Settings, connect the Cloud."],
+  ["Pagtingin lang ang karamihan ng pahina. Ang pag-approve ng request at ang pag-edit ng Settings at rates ay gumagana lang kapag pinayagan mo sa admin page ng shop. Kusang nag-a-update habang tinitingnan mo ito (huling kuha: {}).",
+   "Most of this page is view only. Approving requests and editing the Settings and rates work only when you allow it on the shop's admin page. It updates by itself while you look at it (last fetched: {})."],
+  ["Pagtingin lang ang karamihan ng pahina. Ang pag-approve ng request at ang pag-edit ng Settings at rates ay gumagana lang kapag pinayagan mo sa admin page ng shop. Kusang nag-a-update habang tinitingnan mo ito.",
+   "Most of this page is view only. Approving requests and editing the Settings and rates work only when you allow it on the shop's admin page. It updates by itself while you look at it."],
+  ["{} oras {} min", "{} hr {} min"], ["{} oras", "{} hr"],
+  // ----- license bar
+  ["Walang aktibong lisensya: hindi magagamit ang system (walang login at walang walk-in). Ilagay ang license key sa admin page ng shop.",
+   "No active license: the system cannot be used (no login and no walk-in). Enter the license key on the shop's admin page."],
+  ["{} araw na lang ang subok.", "Only {} days of trial left."], ["Emergency: {} araw na lang bukas ang system.", "Emergency: the system stays open for {} more days."],
+  ["Expired na ang lisensya; {} araw na lang ang palugit.", "The license has expired; {} days of grace left."],
+  ["Mag-e-expire ang lisensya sa {} araw.", "The license expires in {} days."],
+  ["Humingi ng license key sa provider para hindi tumigil ang system.", "Ask your provider for a license key so the system does not stop."],
+  // ----- owner call
+  ["🎧 Kausap mo {} sa {}…", "🎧 Talking with {} on {}…"], ["🎧 Kumokonekta kay {} sa {}…", "🎧 Connecting to {} on {}…"],
+  ["Natanggap (walang boses)", "Got it (no voice)"], ["📞 {}: {} ay tumatawag. Kailangan ng tulong.", "📞 {}: {} is calling. Needs help."],
+  ["Pindutin kahit saan sa pahina para tumunog.", "Tap anywhere on the page to hear the sound."],
+  ["Hindi maipadala ang Natanggap. I-publish ang bagong database.rules.json sa Firebase.", "Could not send Got it. Publish the new database.rules.json in Firebase."],
+  ["Hindi magamit ang mikropono sa browser na ito.", "The microphone cannot be used in this browser."],
+  ["Wala na ang tawag. Baka ibinaba na ng customer.", "The call is gone. The customer may have hung up."],
+  ["Hindi makonekta ang boses. Parehong WiFi ba ang phone at ang shop?", "The voice could not connect. Are the phone and the shop on the same WiFi?"],
+  ["Hindi maipadala ang sagot. I-publish ang bagong database.rules.json sa Firebase.", "Could not send the answer. Publish the new database.rules.json in Firebase."],
+  ["Hindi pinayagan ang mikropono. Payagan ito sa browser, tapos ulitin.", "The microphone was not allowed. Allow it in the browser, then try again."],
+  ["Hindi maisagot.", "Could not answer."], ["Tapos na ang tawag (ibinaba ng customer).", "The call ended (the customer hung up)."],
+  ["Hindi makuha (kailangan ng HTTPS).", "Not available (needs HTTPS)."], ["Tawag ng customer", "Customer calls"],
+  ["Sagutin (boses)", "Answer (voice)"], ["Natanggap", "Got it"], ["Ibaba", "Hang up"],
+  ["Kapag pinindot ng customer ang Tawagan ang owner sa PC, tutunog ang phone mo at lalabas ang pulang alarm dito. Sa phone: i-install ang libreng ntfy app, pindutin ang +, at ilagay ang topic na ito (server: ntfy.sh). Itakda sa pinakamalakas ang tunog. Parang password ang topic: huwag ibigay sa iba.",
+   "When a customer presses Call the owner on a PC, your phone rings and a red alarm shows here. On the phone: install the free ntfy app, press +, and enter this topic (server: ntfy.sh). Set the sound to the loudest. The topic is like a password: do not give it to anyone."],
+  // ----- dashboard home
+  ["Hindi nakakonekta ang Hub ng {} · huling {} {}", "The Hub of {} is not connected · last {} {}"],
+  ["Buhay ang lahat ng Hub · huling {} {}", "All Hubs are alive · last {} {}"], ["Hindi nakakonekta ang Hub · huling {} {}", "The Hub is not connected · last {} {}"],
+  ["Buhay", "Alive"], ["huling {} {}", "last {} {}"], ["{} beses", "{} times"], ["hudyat", "signal"], ["kuha", "fetch"],
+  ["Wala pang PC.", "No PCs yet."], ["Naka-off o walang koneksyon", "Off or not connected"], ["Walang naglalaro", "Nobody is playing"],
+  ["Bakante", "Free"], ["Naglalaro", "Playing"], ["Naka-park", "Parked"], ["Naghihintay (bago)", "Waiting (new)"],
+  ["kasama ang pagkain {}", "food included {}"],
+  ["Lalabas ito pagkatapos ma-update ang mga PC sa bagong bersyon.", "This shows after the PCs are updated to the new version."],
+  ["Wala pang nag-top up.", "No top-ups yet."], ["Top 10: pinakamalakas mag top up", "Top 10: biggest top-ups"], ["I-upload", "Upload"],
+  // ----- PCs page
+  ["May naglalaro: si {}. Matatapos ang session niya at maiiwan sa account niya ang natitirang oras.", "{} is playing. The session ends and the time left stays in the account."],
+  ["I-shutdown ang {}? Mamamatay ang PC sa loob ng mga 1 minuto.", "Shut down {}? The PC turns off in about 1 minute."],
+  ["I-shutdown ang {}? {} Mamamatay ang PC sa loob ng mga 1 minuto.", "Shut down {}? {} The PC turns off in about 1 minute."],
+  ["Naipadala ang shutdown ng {}. Mamamatay ito sa loob ng mga 1 minuto.", "The shutdown of {} was sent. It turns off in about 1 minute."],
+  ["Hindi naipadala. Subukan ulit.", "Not sent. Try again."], ["Pumili ng kahit isang PC.", "Choose at least one PC."],
+  ["Naipadala sa {} PC. Lalabas ito sa loob ng mga 20 segundo.", "Sent to {} PCs. It shows within about 20 seconds."],
+  ["Naipadala sa {} sa {} PC. Kung wala, i-publish ang bagong Realtime Database Rules (database.rules.json).", "Sent to {} of {} PCs. If not, publish the new Realtime Database Rules (database.rules.json)."],
+  ["Naka-off ang shutdown mula sa dashboard. I-on sa admin page ng PC: Settings, Cloud, Shutdown mula sa dashboard.", "Shutdown from the dashboard is off. Turn it on on the PC's admin page: Settings, Cloud, Shutdown from the dashboard."],
+  ["I-shutdown", "Shut down"], ["Ini-shutdown…", "Shutting down…"], ["Magpadala ng mensahe", "Send a message"], ["Mensahe sa mga PC", "Message to the PCs"],
+  // ----- requests
+  ["Natanggap na ang cash?", "Was the cash received?"], ["Tiyaking pumasok ang bayad sa GCash app mo.", "Make sure the payment arrived in your GCash app."],
+  ["I-approve ang reset ng password ni {}?", "Approve the password reset of {}?"], ["I-reject ang reset ng password ni {}?", "Reject the password reset of {}?"],
+  ["I-approve ang ₱{} ni {}? {}", "Approve ₱{} of {}? {}"], ["I-reject ang ₱{} ni {}? {}", "Reject ₱{} of {}? {}"],
+  ["I-approve ang ₱{} ni {}?", "Approve ₱{} of {}?"], ["I-reject ang ₱{} ni {}?", "Reject ₱{} of {}?"],
+  ["Siya mismo ang magta-type ng bagong password sa PC.", "The customer types the new password on the PC."],
+  ["✓ Tinanggap ang bayad ng {}", "✓ Payment accepted for {}"], ["✓ Naihatid ang order ng {}", "✓ Order delivered for {}"], ["✓ Tinanggihan ang order ng {}", "✓ Order rejected for {}"],
+  ["Tanggihan ang order ng {} (₱{})?", "Reject the order of {} (₱{})?"], ["Kung nabayaran na, ibalik ang bayad sa customer.", "If it was paid, give the money back to the customer."],
+  ["Tiyaking pumasok ang ₱{} sa {} app mo at tugma ang reference. Tanggapin ang bayad ng {}?", "Make sure ₱{} arrived in your {} app and the reference matches. Accept the payment of {}?"],
+  ["Naihatid na ang order ng {} (₱{})?", "Was the order of {} (₱{}) delivered?"],
+  ["✓ Naaprubahan ang reset ng password ni {}.", "✓ The password reset of {} was approved."], ["✓ Na-reject ang reset ng password ni {}.", "✓ The password reset of {} was rejected."],
+  ["✓ Naaprubahan ang ₱{} ni {}.", "✓ ₱{} of {} was approved."], ["✓ Na-reject ang ₱{} ni {}.", "✓ ₱{} of {} was rejected."],
+  ["Hindi pa sumasagot ang Hub. Patay ba ito, o walang internet?", "The Hub has not answered yet. Is it off, or without internet?"],
+  ["Naipadala (Approve). Hinihintay ang Hub…", "Sent (Approve). Waiting for the Hub…"], ["Naipadala (Reject). Hinihintay ang Hub…", "Sent (Reject). Waiting for the Hub…"],
+  ["Naipadala. Hinihintay ang Hub…", "Sent. Waiting for the Hub…"], ["Subukan ulit", "Try again"], ["Nakalimot ng password", "Forgot the password"],
+  ["Tanungin muna ang customer kung siya talaga. Pagka-approve, siya mismo ang magta-type ng bagong password sa PC; hindi mo malalaman ang password.",
+   "First ask the customer if it is really them. Once approved, they type the new password on the PC themselves; you never learn the password."],
+  ["Naka-off ang pag-approve mula sa phone. I-on sa admin page ng shop (Settings, Cloud).", "Approving from the phone is off. Turn it on on the shop's admin page (Settings, Cloud)."],
+  ["Approve mula sa phone", "Approve from the phone"], ["{} · tinanggap na", "{} · accepted"], ["{} · bago", "{} · new"],
+  ["Order ng pagkain", "Food orders"],
+  ["Naihatid ngayon: {} order, ₱{} (hiwalay sa benta ng oras). Puwede mong tanggapin at i-mark na naihatid dito.", "Delivered today: {} orders, ₱{} (apart from the sales of time). You can accept and mark them delivered here."],
+  ["Naihatid ngayon: {} order, ₱{} (hiwalay sa benta ng oras). Naka-off ang pag-approve mula sa phone (admin page ng shop, Settings, Cloud); sa admin page ng PC lang ito matatanggap at maihahatid.",
+   "Delivered today: {} orders, ₱{} (apart from the sales of time). Approving from the phone is off (shop's admin page, Settings, Cloud); they can be accepted and delivered on the PC's admin page only."],
+  ["Mga request na naghihintay: {}", "Requests waiting: {}"], ["Mga request na naghihintay", "Requests waiting"],
+  ["I-approve o i-reject ang mga request dito. Tingnan muna sa GCash app kung pumasok ang bayad. Ang halaga ay laging galing sa PC.",
+   "Approve or reject requests here. First check in the GCash app that the payment arrived. The amount always comes from the PC."],
+  ["Walang naghihintay na request.", "No requests waiting."], ["Tanggapin ang bayad", "Accept the payment"], ["Naihatid na", "Delivered"], ["Tanggihan", "Reject"],
+  // ----- accounts
+  ["Wala pang account.", "No accounts yet."], ["Hanapin ang username", "Search the username"], ["Mga resulta ng paghahanap (hanggang 20).", "Search results (up to 20)."],
+  ["Hindi makuha ang resulta.", "Could not get the results."], ["Mga account: {}", "Accounts: {}"],
+  ["May {} na account na mahina pa ang password (lumang 4 digit). Pinapaalalahanan sila sa timer at sa lock screen na magpalit.",
+   "{} accounts still have a weak password (old 4 digits). They are reminded on the timer and the lock screen to change it."],
+  ["Ang huling 30 na ginawa. Ang paghahanap ay kumukuha ng hanggang 20 mula sa cloud.", "The last 30 made. The search gets up to 20 from the cloud."],
+  ["Mahinang password", "Weak password"], ["Naglalaro sa {}", "Playing on {}"],
+  // ----- log
+  ["Bantay: {}", "Attendant: {}"],
+  ["Hindi makuha ang log mula sa cloud. Tingnan kung napa-publish na ang bagong Firestore Rules, at pindutin ang I-refresh.", "Could not get the log from the cloud. Check that the new Firestore Rules are published, and press Refresh."],
+  ["Walang tugma.", "No match."], ["Wala pang tala sa cloud.", "No entries in the cloud yet."],
+  ["Ipinapakita ang {} sa huling {} na tala.", "Showing {} of the last {} entries."], ["Hanapin sa log (pangalan o salita)", "Search the log (name or word)"], ["Hanapin sa log", "Search the log"],
+  ["Huling selyo sa cloud: linya #{}, {}. Ang selyo ay hindi na mababago kaya mahuhuli kung binago ang log sa Hub.", "Last seal in the cloud: line #{}, {}. The seal cannot be changed, so a change to the log on the Hub would be caught."],
+  ["Wala pang selyo sa cloud.", "No seal in the cloud yet."], ["Ano ang nangyari", "What happened"],
+  ["Mahahalagang tala (Settings, rates, password, mga bantay, Owner mode, pag-approve mula sa phone, at iba pa) at ang mga load (Cash, GCash, voucher, refund), walang password. Ang buong log ay nasa admin page ng shop.",
+   "Important entries (Settings, rates, passwords, attendants, Owner mode, approving from the phone, and more) and the loads (Cash, GCash, voucher, refund), without passwords. The full log is on the shop's admin page."],
+  ["Owner (phone)", "Owner (phone)"], ["Owner (sa admin page ng PC)", "Owner (on the PC's admin page)"], ["bantay", "attendant"],
+  ["Owner: inaprubahan sa phone", "Owner: approved on the phone"], ["Owner: sa admin page ng PC", "Owner: on the PC's admin page"], ["Owner (dashboard)", "Owner (dashboard)"],
+  // ----- settings
+  ["Pagkatapos ng session", "After the session"], ["Burahin ang browser data", "Clear the browser data"], ["Palugit kapag nawala ang koneksyon (segundo)", "Grace when the connection is lost (seconds)"],
+  ["Ibang halaga ng customer", "Customer's own amount"], ["Kusang pagbura ng account (araw; 0 = naka-off)", "Delete accounts by themselves (days; 0 = off)"],
+  ["Kasama sa pagbura ang may natitirang oras", "Delete accounts with time left too"], ["Isara ang apps", "Close the apps"], ["I-restart ang PC", "Restart the PC"],
+  ["Tuloy ang shop", "Shop goes on"], ["Walk-in lang", "Walk-in only"],
+  ["{}: {} hanggang {} na letra.", "{}: {} to {} letters."],
+  ["Approve: pinakamalaking halaga bawat request: ₱1 hanggang ₱5,000.", "Approve: largest amount per request: ₱1 to ₱5,000."],
+  ["Approve: limit bawat araw: ₱1 hanggang ₱50,000.", "Approve: daily limit: ₱1 to ₱50,000."], ["Mga rate: 1 hanggang 20.", "Rates: 1 to 20."],
+  ["Bayad ng rate: ₱1 hanggang ₱10,000.", "Rate price: ₱1 to ₱10,000."], ["May dalawang rate na ₱{}.", "Two rates are ₱{}."],
+  ["Oras ng rate: 1 hanggang 100,000 minuto.", "Rate time: 1 to 100,000 minutes."], ["Approve: limit bawat araw", "Approve: daily limit"], ["Journal sa cloud", "Journal in the cloud"],
+  ["Mga rate:", "Rates:"],
+  ["Hindi makuha ang kasalukuyang settings mula sa cloud. Subukan ulit.", "Could not get the current settings from the cloud. Try again."],
+  ["May nagbago sa settings habang ine-edit mo. Ipinakita ko ang bago; ulitin ang pagbabago mo.", "The settings changed while you were editing. The new ones are shown; make your change again."],
+  ["Walang binago.", "Nothing was changed."],
+  ["Ibabago sa shop:", "Will change in the shop:"], ["Ipatutupad ito ng Hub sa loob ng mga 1 minuto. Ituloy?", "The Hub applies it within about 1 minute. Continue?"],
+  ["Hindi pinayagan ng cloud. Tingnan kung napa-publish na ang bagong Firestore Rules.", "The cloud did not allow it. Check that the new Firestore Rules are published."],
+  ["May nagbago sa settings habang sine-save. Pindutin ang I-refresh at ulitin.", "The settings changed while saving. Press Refresh and try again."],
+  ["Walang dilim", "No darkening"], ["May nagbago habang sine-save. Pindutin ang I-refresh at ulitin.", "Something changed while saving. Press Refresh and try again."],
+  ["Naipadala. Ipatutupad ito ng mga PC sa loob ng mga 1 hanggang 10 minuto.", "Sent. The PCs apply it within about 1 to 10 minutes."],
+  ["Naipadala, pero naka-off ang pag-edit mula sa dashboard sa mga PC, kaya hindi nila ito tatanggapin. I-on ito sa admin page ng PC (Settings, Cloud).",
+   "Sent, but editing from the dashboard is off on the PCs, so they will not take it. Turn it on on the PC's admin page (Settings, Cloud)."],
+  ["Handa na: {} × {}, {} KB. Pindutin ang I-upload.", "Ready: {} × {}, {} KB. Press Upload."], ["Handa na: {} KB. Pindutin ang I-upload.", "Ready: {} KB. Press Upload."],
+  ["Masyadong malaki ang larawan (hanggang 650 KB).", "The picture is too big (up to 650 KB)."],
+  ["Alisin ang {}? Mawawala ito sa lahat ng PC ng shop.", "Remove the {}? It goes away on every PC of the shop."], ["Dilim sa ibabaw ng larawan", "Darkening over the picture"],
+  ["Ipinatupad ng Hub ang karamihan, pero may mga halaga na tinanggihan nito. Tingnan ang bagong halaga sa ibaba.", "The Hub applied most of it, but refused some values. See the new values below."],
+  ["✓ Naipatupad na ng Hub ang mga pagbabago.", "✓ The Hub has applied the changes."],
+  ["Rates at settings", "Rates and settings"], ["Phone at cloud", "Phone and cloud"], ["Wallpaper at QR", "Wallpaper and QR"], ["Mga bantay", "Attendants"],
+  ["Hindi pa naipapadala ng mga PC ang mga switch. I-update ang mga PC (v0.9.88 pataas).", "The PCs have not sent the switches yet. Update the PCs (v0.9.88 or newer)."],
+  ["Limit bawat araw (₱)", "Daily limit (₱)"], ["Cloud ng shop", "Shop's cloud"],
+  ["Mga account at balance sa cloud, at ang kopya ng ledger (journal) para maibalik kung masira ang PC.", "Accounts and balances in the cloud, and the copy of the ledger (journal) to restore if a PC breaks."],
+  ["(sa PC lang ito binabago)", "(changed on the PC only)"], ["Naka-on (sa PC lang ito binabago)", "On (changed on the PC only)"],
+  ["Naka-off (sa PC lang ito binabago)", "Off (changed on the PC only)"], ["Pinakamalaki bawat request (₱)", "Largest per request (₱)"],
+  ["Bersyon {} · huling pagbabago: {}. Puwede mong palitan dito; ipatutupad ito ng Hub.", "Version {} · last change: {}. You can change it here; the Hub applies it."],
+  ["Bersyon {} · huling pagbabago: {}. Pagtingin lang ito.", "Version {} · last change: {}. This is view only."], ["Meron ({} KB)", "Yes ({} KB)"],
+  ["Pagtingin lang. Baguhin sa admin page ng kahit anong PC, o i-on ang pag-edit mula sa dashboard sa PC.", "View only. Change it on the admin page of any PC, or turn on editing from the dashboard on the PC."],
+  ["JPG, PNG o WebP. Pinapaliit dito sa 1920 × 1080 (hanggang 650 KB). Iisa para sa lahat ng PC ng shop.", "JPG, PNG or WebP. Made smaller here to 1920 × 1080 (up to 650 KB). One for every PC of the shop."],
+  ["PNG o JPG, hanggang 650 KB. Ipapakita ito sa lock screen ng mga PC.", "PNG or JPG, up to 650 KB. Shown on the lock screen of the PCs."],
+  ["Settings at rates: {}", "Settings and rates: {}"], ["Settings at rates", "Settings and rates"],
+  ["Wala pang settings sa cloud. Ipapadala ito ng Hub pagkatapos ng ilang minuto.", "No settings in the cloud yet. The Hub sends them in a few minutes."],
+  ["Hindi makuha ang settings mula sa cloud. Tingnan ang Firestore Rules.", "Could not get the settings from the cloud. Check the Firestore Rules."],
+  ["Bersyon {} · huling pagbabago: {}.", "Version {} · last change: {}."], ["Puwede mong palitan dito; ipatutupad ito ng Hub.", "You can change it here; the Hub applies it."],
+  ["Pagtingin lang ito.", "This is view only."],
+  ["Naka-off ang pag-edit mula sa dashboard. I-on sa admin page ng shop (Settings, Cloud, Pag-edit mula sa dashboard) sa bawat PC na may Hub.",
+   "Editing from the dashboard is off. Turn it on on the shop's admin page (Settings, Cloud, Editing from the dashboard) on every PC with a Hub."],
+  ["Hindi pa naipapatupad ng Hub. Patay ba ito, o walang internet? Ipapatupad ito kapag bumalik.", "The Hub has not applied it yet. Is it off, or without internet? It applies when it is back."],
+  ["Naipadala (bersyon {}). Hinihintay ang Hub…", "Sent (version {}). Waiting for the Hub…"], ["Walang rate.", "No rates."], ["Mga rate", "Rates"],
+  ["Oras na makukuha", "Time you get"], ["Settings ng shop", "Shop settings"], ["Bayad (piso)", "Price (pesos)"], ["I-save ang mga pagbabago", "Save the changes"],
+  ["Ibalik sa kasalukuyan", "Back to the current"], ["Dagdag na rate", "Add a rate"],
+  ["Bayad: ₱1 hanggang ₱10,000. Oras: 1 hanggang 100,000 minuto. Hanggang 20 rate, walang parehong bayad.", "Price: ₱1 to ₱10,000. Time: 1 to 100,000 minutes. Up to 20 rates, no two with the same price."],
+  ["Ang rates, settings at mga switch ay sine-save nang sabay. Ang wallpaper at QR ay may sariling I-upload.", "The rates, settings and switches are saved together. The wallpaper and QR have their own Upload."],
+  ["Anunsyo sa Game Menu", "Game Menu announcements"],
+  ["Wala pang Game Menu ng shop sa cloud. Gumawa muna ng Game Menu sa admin page ng PC.", "No Game Menu of the shop in the cloud yet. Make a Game Menu on the PC's admin page first."],
+  ["Hindi makuha ang Game Menu mula sa cloud.", "Could not get the Game Menu from the cloud."],
+  ["Lumalabas sa kanan ng Game Menu ng customer. Para mapalitan dito, i-on ang pag-edit mula sa dashboard sa admin page ng PC.", "Shows on the right of the customer's Game Menu. To change it here, turn on editing from the dashboard on the PC's admin page."],
+  ["Hanggang 3 maikling mensahe ({} na titik bawat isa). Lumalabas sa kahon sa kanan ng Game Menu ng customer; walang laman = walang kahon. Iisa para sa lahat ng PC ng shop.",
+   "Up to 3 short messages ({} letters each). They show in a box on the right of the customer's Game Menu; empty = no box. One for every PC of the shop."],
+  ["Hindi makuha ang Game Menu o ang settings mula sa cloud. Subukan ulit.", "Could not get the Game Menu or the settings from the cloud. Try again."],
+  ["Wala pang itsura ng Game Menu sa cloud. I-save muna ang Itsura ng Game Menu sa admin page ng PC.", "No Game Menu look in the cloud yet. Save the Game Menu look on the PC's admin page first."],
+  ["Naipadala. Lalabas ito sa Game Menu ng mga PC sa loob ng mga 1 hanggang 10 minuto.", "Sent. It shows on the Game Menu of the PCs within about 1 to 10 minutes."],
+  ["I-save ang anunsyo", "Save the announcements"], ["Mensahe {}", "Message {}"], ["Contact (numero o Facebook)", "Contact (number or Facebook)"],
+  // ----- attendants (v0.9.183)
+  ["PC at session", "PC and session"], ["Tanggapin ang bagong PC", "Accept a new PC"], ["Load at request", "Load and requests"], ["Load sa account", "Load an account"],
+  ["Bawas sa account", "Deduct from an account"], ["Aprubahan ang request", "Approve requests"], ["Reject ng request", "Reject requests"], ["Tingnan ang listahan", "See the list"],
+  ["Tingnan ang history", "See the history"], ["Aprubahan ang reset ng password", "Approve password resets"], ["Burahin ang account", "Delete accounts"],
+  ["Kapag ₱0 at 0 minuto lang", "Only with ₱0 and 0 minutes"], ["Panatilihin ang account na mabubura", "Keep an account about to be deleted"], ["Tanggihan ang order", "Reject orders"],
+  ["Baguhin ang menu at presyo", "Change the menu and prices"], ["May kontrol (mouse at keyboard)", "With control (mouse and keyboard)"], ["Sales Report ng buong shop", "Sales Report of the whole shop"],
+  ["I-print o CSV", "Print or CSV"], ["Sariling benta ngayong araw", "Own sales today"], ["Tingnan ang screen", "See the screen"], ["Walk-in (Cash)", "Walk-in (Cash)"], ["Walk-in (GCash)", "Walk-in (GCash)"],
+  ["Dagdag oras", "Add time"], ["Maintenance on/off", "Maintenance on/off"], ["Palitan ang pangalan ng PC", "Rename a PC"], ["Dagdag o bawas na points", "Add or remove points"],
+  ["Tanggapin ang bayad", "Accept the payment"], ["Ulat", "Reports"], ["Pagkain", "Food"], ["Remote", "Remote"], ["Customer accounts", "Customer accounts"],
+  ["Wala pang bantay sa cloud. Gumawa ng bantay sa admin page ng kahit anong PC (Settings, Mga bantay); lalabas ito rito at sa lahat ng PC ng shop. Kailangan ang v0.9.183 sa mga PC at ang bagong Firestore Rules.",
+   "No attendants in the cloud yet. Make an attendant on the admin page of any PC (Settings, Attendants); it shows here and on every PC of the shop. The PCs need v0.9.183 and the new Firestore Rules."],
+  ["Hindi makuha ang mga bantay mula sa cloud. Tingnan kung napa-publish na ang bagong Firestore Rules.", "Could not get the attendants from the cloud. Check that the new Firestore Rules are published."],
+  ["Ni-off si {}.", "{} was switched off."], ["Ni-on si {}.", "{} was switched on."],
+  ["Alisin si {} ({}) sa lahat ng PC ng shop? Hindi na siya makakapag-login.", "Remove {} ({}) from every PC of the shop? They can no longer log in."],
+  ["Inalis si {}.", "{} was removed."], ["{} · Naka-on · {} pahintulot", "{} · On · {} permissions"], ["{} · Naka-off · {} pahintulot", "{} · Off · {} permissions"],
+  ["{} · Naka-on · {} pahintulot · hanggang {} bawat load", "{} · On · {} permissions · up to {} per load"], ["{} · Naka-off · {} pahintulot · hanggang {} bawat load", "{} · Off · {} permissions · up to {} per load"],
+  ["{} bantay", "{} attendants"],
+  ["Iisang listahan para sa lahat ng PC ng shop. Ang bagong bantay at ang password ay ginagawa sa admin page ng PC (Settings, Mga bantay).",
+   "One list for every PC of the shop. A new attendant and the password are made on the PC's admin page (Settings, Attendants)."],
+  ["Para mapalitan dito ang pahintulot, i-on ang pag-edit mula sa dashboard sa admin page ng PC.", "To change permissions here, turn on editing from the dashboard on the PC's admin page."],
+  ["Wala pang bantay.", "No attendants yet."], ["Nai-save ang pahintulot ni {}.", "The permissions of {} were saved."],
+  ["Pinakamalaking load bawat isa (₱, 0 = walang limit)", "Largest load each time (₱, 0 = no limit)"],
+  ["Hindi makuha ang mga bantay o ang settings mula sa cloud. Subukan ulit.", "Could not get the attendants or the settings from the cloud. Try again."],
+  ["Susundin ito ng mga PC sa loob ng mga 1 minuto.", "The PCs follow it within about 1 minute."], ["Pahintulot", "Permissions"], ["I-save ang pahintulot", "Save the permissions"],
+  ["I-off", "Switch off"], ["I-on", "Switch on"], ["Isara", "Close"], ["Alisin", "Remove"],
+  // ----- sales
+  ["Ngayon", "Today"], ["Ngayong buwan", "This month"], ["Nakaraang buwan", "Last month"], ["Ngayong taon", "This year"], ["Kahapon", "Yesterday"],
+  ["Mali ang petsa: dapat mas huli ang Hanggang kaysa Mula.", "Wrong date: To must be later than From."],
+  ["Hanggang {} araw lang ang detalye bawat araw. Para sa mas mahaba, piliin ang Ngayong taon.", "The daily detail goes up to {} days only. For longer, choose This year."],
+  ["Hindi makuha ang benta mula sa cloud. Subukan ulit (I-refresh).", "Could not get the sales from the cloud. Try again (Refresh)."],
+  ["▲ {}% sa nakaraang panahon", "▲ {}% from the period before"], ["▼ {}% sa nakaraang panahon", "▼ {}% from the period before"],
+  ["Walang listahan ng order sa saklaw na ito (buwan-buwan lang ang nasa cloud). Nasa itaas ang kabuuan bawat item at bawat account.",
+   "No list of orders for this range (only monthly totals are in the cloud). The totals per item and per account are above."],
+  ["Sino ang bumili (bawat account)", "Who bought (per account)"], ["Isang araw lang", "One day only"],
+  ["{} araw · hatiin bawat araw", "{} days · split by day"], ["{} araw · hatiin bawat linggo", "{} days · split by week"], ["{} araw · hatiin bawat buwan", "{} days · split by month"],
+  ["Benta bawat buwan", "Sales per month"], ["Benta bawat linggo", "Sales per week"], ["Benta bawat araw", "Sales per day"],
+  ["Iba pa ({} account)", "Others ({} accounts)"], ["Walk-in ({} beses, walang account)", "Walk-in ({} times, no account)"],
+  ["Benta ng pagkain (walang account sa talaan)", "Food sales (no account on record)"], ["Wala pang datos ng account sa panahong ito.", "No account data for this period yet."],
+  ["Ulat ng Benta", "Sales Report"], ["Bawat account (nag-top up o naglaro)", "Per account (topped up or played)"], ["Beses nag-top up", "Top-up times"],
+  ["May {} na walang account sa listahan (mga araw na wala pang detalye ng account).", "{} has no account in the list (days without account detail yet)."],
+  ["Binuo: {} · Para lang sa owner", "Made: {} · For the owner only"],
+  ["Petsa,Benta,Cash,GCash,Walk-in,Load,Minuto,Kinita,Pagkain (kasama sa Benta)", "Date,Sales,Cash,GCash,Walk-in,Loads,Minutes,Earned,Food (in Sales)"],
+  ["Benta at ulat", "Sales and reports"], ["Pangkatin ayon sa", "Group by"], ["Ihambing sa nakaraang panahon", "Compare with the period before"],
+  ["Kinita (nagamit na oras)", "Earned (time used)"], ["Mga load", "Loads"], ["Pinakamagandang buwan", "Best month"], ["Pinakamagandang araw", "Best day"],
+  ["Benta bawat oras", "Sales per hour"], ["{} hanggang {}", "{} to {}"], [": {} ({}% ng kabuuan).", ": {} ({}% of the total)."],
+  ["Pinakamaraming benta tuwing", "Most sales from"], ["Wala pang datos ng oras.", "No hourly data yet."],
+  ["Wala pang datos. Lalabas ito pagkatapos ma-upload ng Hub ang bagong ulat (Settings, Cloud).", "No data yet. It shows after the Hub uploads the new report (Settings, Cloud)."],
+  ["Kumpara sa nakaraang panahon", "Compared with the period before"],
+  ["Wala pang datos ng account. Lalabas ito pagkatapos ma-upload ng Hub ang bagong ulat (Settings, Cloud).", "No account data yet. It shows after the Hub uploads the new report (Settings, Cloud)."],
+  ["Hanggang {} araw lang ang detalye bawat araw. Ang mas luma ay wala sa talaan; piliin ang Ngayong taon para sa buwan-buwan.", "The daily detail goes up to {} days only. Older days are not on record; choose This year for months."],
+  ["Cash laban sa GCash", "Cash against GCash"], ["Oras ng pagdagsa", "Busy hours"], ["Itago ang bawat araw", "Hide each day"], ["Talaan bawat buwan", "Record per month"],
+  ["Talaan bawat araw", "Record per day"],
+  ["Ang mga araw na tapos na ay galing sa cloud; ang ngayon ay galing sa buod. May detalyeng bawat araw hanggang 90 araw; ang mas luma ay buwan-buwan. Ang Bawat bantay ay para sa pagsusuri ng cash. Sa Bawat account, username lang ang nasa cloud (walang buong pangalan o phone); ang Walk-in ay walang pangalan.",
+   "Finished days come from the cloud; today comes from the summary. There is detail per day up to 90 days; older is per month. Per attendant is for checking the cash. Per account, only the username is in the cloud (no full name or phone); Walk-in has no name."],
+  ["I-download (PDF)", "Download (PDF)"], ["I-print / PDF", "Print / PDF"], ["Pasadya", "Custom"], ["Custom", "Custom"], ["Mula", "From"], ["Hanggang", "To"], ["Ipakita", "Show"],
+  ["Araw", "Day"], ["Linggo", "Week"], ["Buwan", "Month"], ["7 araw", "7 days"], ["30 araw", "30 days"],
+]);
+
+</script>
+<!-- I18N:END -->
 <script>
 // Public project key (not a secret). The data is protected by the Firestore rules, not by this key.
 const API_KEY = "AIzaSyBVsogVXAX6BX8wwfNoosjL0BHci4h2Mgk", PROJECT = "cashlesspisonet";
@@ -278,6 +1922,17 @@ let AUTH = "https://identitytoolkit.googleapis.com/v1", TOKEN = "https://securet
     const ms = parseInt(new URLSearchParams(location.search).get("test_alive_ms"), 10); if (ms) ALIVE_MS = ms; }
 }
 const $ = (s) => document.querySelector(s);
+// (v0.9.184) Tagalog or English: the button at the top, kept in this browser; until it is pressed, the shop's own setting
+// (Settings, Wika / Language) decides. The words are swapped on the page by I18N (the same engine as the PCs).
+const LANG_KEY = "marvspc_lang";
+const LOC = () => (window.I18N && I18N.lang === "en" ? "en-PH" : "fil-PH");
+function savedLang() { try { return localStorage.getItem(LANG_KEY) || ""; } catch (e) { return ""; } }
+function setLang(l, save) {
+  l = l === "en" ? "en" : "tl";
+  if (save) { try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* private window: for this visit only */ } }
+  for (const b of document.querySelectorAll(".langBtn")) b.textContent = l === "en" ? "Tagalog" : "English";
+  if (window.I18N && I18N.lang !== l) { I18N.set(l); if (idToken) draw(); }
+}
 const RT = "marvspc_rt";
 let idToken = null, uid = null, shops = [], current = "all", timer = null, tick = null, fetchedAt = null, lastActive = Date.now();
 // Updates by itself: every 15 seconds while someone is looking at the page, every 2 minutes when nobody
@@ -393,6 +2048,19 @@ async function load() {
   settleDecisions();
   settleConfig();
   draw();
+  if (!savedLang() && shops.length) followShopLang(shops[0]);
+}
+async function followShopLang(s) {               // no choice in this browser yet: the shop's own setting (1 read, once)
+  if (followShopLang.done) return;
+  followShopLang.done = true;
+  let c = cfgCache[s.shopId] && cfgCache[s.shopId].cfg;
+  if (!c) {
+    const [r, d] = await get(`${STORE}/${docUrl(s.shopId)}/config/main`).catch(() => [{ ok: false }]);
+    if (!r.ok) return;
+    c = fromFs({ mapValue: { fields: d.fields } });
+    cfgCache[s.shopId] = { cfg: c, ut: d.updateTime };
+  }
+  if (!savedLang()) setLang(((c.settings || {}).language) || "tl", false);
 }
 
 // ---- drawing ----
@@ -632,7 +2300,7 @@ function liveInfo(s) {
 function liveness(s) {
   const hubs = s.members || [s], st = hubs.map(hubState), bad = hubs.filter((_, i) => !st[i].ok);
   const last = Math.max(...st.map((x) => x.at));
-  const t = new Date(last).toLocaleTimeString("fil-PH", { hour: "numeric", minute: "2-digit", second: st.every((x) => x.signal) ? "2-digit" : undefined });
+  const t = new Date(last).toLocaleTimeString(LOC(), { hour: "numeric", minute: "2-digit", second: st.every((x) => x.signal) ? "2-digit" : undefined });
   const what = st.every((x) => x.signal) ? "hudyat" : "update";
   if (hubs.length > 1) {
     return bad.length ? el("span", { class: "live stale" }, el("i"), `Hindi nakakonekta ang Hub ng ${bad.map(hubNames).join(" at ")} · huling ${what} ${t}`)
@@ -684,7 +2352,7 @@ function chart(week) {
     bars.append(el("div", { class: "col" },
       Object.assign(el("i"), { style: `height:${Math.round(d.benta / max * 100)}%;background:#1b3157` }),
       Object.assign(el("i"), { style: `height:${Math.round(d.kinita / max * 100)}%;background:#f5b82e` })));
-    lbl.append(el("div", {}, el("b", {}, new Date(d.date + "T00:00:00").toLocaleDateString("fil-PH", { weekday: "short" })), peso(d.benta)));
+    lbl.append(el("div", {}, el("b", {}, new Date(d.date + "T00:00:00").toLocaleDateString(LOC(), { weekday: "short" })), peso(d.benta)));
   }
   return el("section", { class: "block" }, el("h2", {}, "Kita: huling 7 araw"),
     el("div", { class: "legend" }, el("span", {}, el("i", { style: "background:#1b3157" }), "Benta / load"), el("span", {}, el("i", { style: "background:#f5b82e" }), "Kinita (nagamit)")), bars, lbl);
@@ -798,7 +2466,7 @@ function topBlock(s, label) {                              // the ten who loaded
   return el("section", { class: "block topBlock", id: label ? null : "topBlock", style: "overflow-x:auto" }, el("h2", {}, "Top 10: pinakamalakas mag top up" + (label ? ` · ${label}` : "")),
     el("table", {}, el("thead", {}, el("tr", {}, el("th", { class: "num" }, "#"), el("th", {}, "Account"), el("th", { class: "num" }, "Kabuuang top up"), el("th", { class: "num" }, "Total top up count"))), body));
 }
-function timeText(iso) { return iso ? new Date(iso).toLocaleTimeString("fil-PH", { hour: "numeric", minute: "2-digit" }) : "—"; }
+function timeText(iso) { return iso ? new Date(iso).toLocaleTimeString(LOC(), { hour: "numeric", minute: "2-digit" }) : "—"; }
 // The requests waiting for approval. Approve and Reject send ONE tiny note to the Hub (Realtime Database); the Hub
 // applies it with its own record of the request, so nothing about the amount can be changed from here.
 async function decideRequest(shopId, req, d, button, row) {
@@ -916,7 +2584,7 @@ function requestsBlock(s, branch) {
       : "Naka-off ang pag-approve mula sa phone. I-on sa admin page ng shop (Settings, Cloud)."),
     el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Oras"), el("th", {}, "Username"), el("th", {}, "Halaga"), el("th", {}, "Bayad"), el("th", {}, ""))), body), ...resets, ...foods);
 }
-function dayText(iso) { return iso ? new Date(iso).toLocaleDateString("fil-PH", { month: "short", day: "numeric" }) : "—"; }
+function dayText(iso) { return iso ? new Date(iso).toLocaleDateString(LOC(), { month: "short", day: "numeric" }) : "—"; }
 // The true balance of an account is the one in the cloud (every Hub adds to it); a Hub's own copy can be older. Read once for the
 // accounts on the page (one read each, kept for 5 minutes; I-refresh reads again). An account that is playing now shows the
 // exact clock of its PC.
@@ -1076,7 +2744,7 @@ function draw() {
   $("#view").replaceChildren(page);
   drawLicBar();
   $("#foot").textContent = "Pagtingin lang ang karamihan ng pahina. Ang pag-approve ng request at ang pag-edit ng Settings at rates ay gumagana lang kapag pinayagan mo sa admin page ng shop. Kusang nag-a-update habang tinitingnan mo ito"
-    + (fetchedAt ? ` (huling kuha: ${fetchedAt.toLocaleTimeString("fil-PH", { hour: "numeric", minute: "2-digit", second: "2-digit" })}).` : ".");
+    + (fetchedAt ? ` (huling kuha: ${fetchedAt.toLocaleTimeString(LOC(), { hour: "numeric", minute: "2-digit", second: "2-digit" })}).` : ".");
 }
 // (v0.9.148) A Hub with few days of license left (or none) asks the owner for a key, here too. One line per shop.
 document.getElementById("licBarClose").addEventListener("click", () => { try { localStorage.setItem("licHide", new Date().toISOString().slice(0, 10)); } catch (e) {} $("#licBar").classList.add("hidden"); });
@@ -1158,21 +2826,21 @@ function logBlock(s, branch) {
   const body = el("tbody"), count = el("p", { class: "empty", style: "margin:8px 0 0" });
   const fill = (text) => {
     const t = text.trim().toLowerCase(), rows = st.events.filter((e) => !t || `${e.who} ${e.text}`.toLowerCase().includes(t));
-    body.replaceChildren(...rows.map((e) => el("tr", {}, el("td", {}, new Date(e.at).toLocaleString("fil-PH", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })), el("td", {}, e.who), el("td", { style: "white-space:normal;min-width:260px" }, e.text))));
+    body.replaceChildren(...rows.map((e) => el("tr", {}, el("td", {}, new Date(e.at).toLocaleString(LOC(), { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })), el("td", {}, e.who), el("td", { style: "white-space:normal;min-width:260px" }, e.text))));
     if (!rows.length) body.append(el("tr", {}, el("td", { colspan: 3, class: "empty" }, st.events.length ? "Walang tugma." : "Wala pang tala sa cloud.")));
     count.textContent = `Ipinapakita ang ${rows.length} sa huling ${st.events.length} na tala.`;
   };
   const q = el("input", { type: "search", placeholder: "Hanapin sa log (pangalan o salita)", "aria-label": "Hanapin sa log", style: "max-width:300px" });
   q.oninput = () => fill(q.value); fill("");
-  const seal = st.seal ? `Huling selyo sa cloud: linya #${st.seal.lastId}, ${new Date(st.seal.at).toLocaleString("fil-PH", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}. Ang selyo ay hindi na mababago kaya mahuhuli kung binago ang log sa Hub.` : "Wala pang selyo sa cloud.";
+  const seal = st.seal ? `Huling selyo sa cloud: linya #${st.seal.lastId}, ${new Date(st.seal.at).toLocaleString(LOC(), { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}. Ang selyo ay hindi na mababago kaya mahuhuli kung binago ang log sa Hub.` : "Wala pang selyo sa cloud.";
   return el("section", { class: "block", style: "overflow-x:auto" }, title, el("p", { class: "empty", style: "margin:0 0 10px" }, seal), el("div", { class: "toolbar" }, q),
     el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Oras"), el("th", {}, "Sino"), el("th", {}, "Ano ang nangyari"))), body), count,
     el("p", { class: "empty", style: "margin:8px 0 0" }, "Mahahalagang tala (Settings, rates, password, mga bantay, Owner mode, pag-approve mula sa phone, at iba pa) at ang mga load (Cash, GCash, voucher, refund), walang password. Ang buong log ay nasa admin page ng shop."));
 }
 // ----- Settings: the shop's settings and rates as the cloud has them (read only) -----
 const SETTING_LABELS = { shop_name: "Pangalan ng shop", idle_logout_minutes: "Auto-logout kapag idle (minuto)", after_session: "Pagkatapos ng session", clear_browsers: "Burahin ang browser data",
-  auto_shutdown_minutes: "Auto-shutdown (minuto)", connection_grace_seconds: "Palugit kapag nawala ang koneksyon (segundo)", internet_policy: "Kapag walang internet", custom_amount_enabled: "Ibang halaga ng customer", retention_days: "Kusang pagbura ng account (araw; 0 = naka-off)", retention_with_time: "Kasama sa pagbura ang may natitirang oras" };
-const VALUE_LABELS = { after_session: { close_apps: "Isara ang apps", restart: "I-restart ang PC" }, internet_policy: { continue: "Tuloy ang shop", walkin_only: "Walk-in lang" } };
+  auto_shutdown_minutes: "Auto-shutdown (minuto)", connection_grace_seconds: "Palugit kapag nawala ang koneksyon (segundo)", internet_policy: "Kapag walang internet", custom_amount_enabled: "Ibang halaga ng customer", retention_days: "Kusang pagbura ng account (araw; 0 = naka-off)", retention_with_time: "Kasama sa pagbura ang may natitirang oras", language: "Wika / Language" };
+const VALUE_LABELS = { language: { tl: "Tagalog", en: "English" }, after_session: { close_apps: "Isara ang apps", restart: "I-restart ang PC" }, internet_policy: { continue: "Tuloy ang shop", walkin_only: "Walk-in lang" } };
 function toFs(v) {
   if (v === null || v === undefined) return { nullValue: null };
   if (typeof v === "string") return { stringValue: v };
@@ -1191,6 +2859,7 @@ const SETTING_FIELDS = [
   ["connection_grace_seconds", "Palugit kapag nawala ang koneksyon (segundo)", "number", 30, 900],
   ["internet_policy", "Kapag walang internet", "select"],
   ["custom_amount_enabled", "Ibang halaga ng customer", "bool"],
+  ["language", "Wika / Language", "select"],
 ];
 let cfgDraft = {}, cfgPending = {}, cfgMsg = {};
 const SWITCH_EDIT = ["approve", "maxPhp", "dailyPhp", "accounts", "journal"];           // the switches the dashboard may change (not the right to edit itself)
@@ -1369,6 +3038,7 @@ const ICONS = {
   cloud: '<path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',
   call: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
   image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/>',
+  staff: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
   qr: '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>',
 };
 function card(icon, title, pill, ...kids) {
@@ -1381,7 +3051,7 @@ function card(icon, title, pill, ...kids) {
 const desc = (t) => el("p", { class: "sdesc" }, t);
 const onPill = (v) => (v ? ["Naka-on", "ok"] : ["Naka-off", "off"]);
 let cfgTab = "rates";
-const CFG_TABS = [["rates", "Rates at settings"], ["cloud", "Phone at cloud"], ["pics", "Wallpaper at QR"]];
+const CFG_TABS = [["rates", "Rates at settings"], ["cloud", "Phone at cloud"], ["pics", "Wallpaper at QR"], ["staff", "Mga bantay"]];
 function tabbed(panels) {                              // panels: {rates: [...cards], cloud: [...], pics: [...]}
   const bar = el("div", { class: "stabs", role: "group", "aria-label": "Mga bahagi ng Settings" });
   const boxes = {};
@@ -1436,7 +3106,7 @@ function settingsBlock(s, branch) {
   if (st.busy) return el("section", { class: "block" }, title, el("p", { class: "empty" }, "Sandali…"));
   if (st.error) return el("section", { class: "block" }, title, el("p", { class: "empty" }, st.error === "none" ? "Wala pang settings sa cloud. Ipapadala ito ng Hub pagkatapos ng ilang minuto." : "Hindi makuha ang settings mula sa cloud. Tingnan ang Firestore Rules."));
   const c = st.cfg, editable = s.cfgEdit === true;
-  const at = c.updatedAt ? new Date(c.updatedAt).toLocaleString("fil-PH", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "—";
+  const at = c.updatedAt ? new Date(c.updatedAt).toLocaleString(LOC(), { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "—";
   const pend = cfgPending[s.shopId], late = pend && Date.now() - pend.at > 90000;
   const head = el("section", { class: "block" }, title,
     el("p", { class: "empty", style: "margin:0" }, `Bersyon ${c.version} · huling pagbabago: ${at}. ` + (editable ? "Puwede mong palitan dito; ipatutupad ito ng Hub." : "Pagtingin lang ito.")),
@@ -1454,7 +3124,7 @@ function settingsBlock(s, branch) {
     return el("div", { class: "page" }, head, ...tabbed({
       rates: [card("rates", "Mga rate", [`${(c.rates || []).length} rate`, "ok"], el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Bayad"), el("th", { class: "num" }, "Oras na makukuha"))), rates)),
               card("shop", "Settings ng shop", null, el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Setting"), el("th", {}, "Halaga"))), sets))],
-      cloud: [...sc.cloud, callCard], pics: [...sc.pics, annCard(s, false)] }));
+      cloud: [...sc.cloud, callCard], pics: [...sc.pics, annCard(s, false)], staff: [staffCard(s, false)] }));
   }
   const d = draftOf(s.shopId, c), field = (k, label, kind) => {
     const id = "cfg_" + k;
@@ -1481,7 +3151,7 @@ function settingsBlock(s, branch) {
     rates: [card("rates", "Mga rate", [`${d.rates.length} rate`, "ok"], rateRows, el("div", {}, add),
               desc("Bayad: ₱1 hanggang ₱10,000. Oras: 1 hanggang 100,000 minuto. Hanggang 20 rate, walang parehong bayad.")),
             card("shop", "Settings ng shop", null, el("div", { class: "cfggrid" }, SETTING_FIELDS.map(([k, label, kind]) => field(k, label, kind))))],
-    cloud: [...sc.cloud, callCard], pics: [...sc.pics, annCard(s, true)] }),
+    cloud: [...sc.cloud, callCard], pics: [...sc.pics, annCard(s, true)], staff: [staffCard(s, true)] }),
     el("div", { class: "savebar" }, el("span", { class: "empty" }, "Ang rates, settings at mga switch ay sine-save nang sabay. Ang wallpaper at QR ay may sariling I-upload."), undo, save));
 }
 
@@ -1539,6 +3209,92 @@ async function saveAnn(s) {
   }
   annMsg[s.shopId] = { ok: "Naipadala. Lalabas ito sa Game Menu ng mga PC sa loob ng mga 1 hanggang 10 minuto." };
   annCache[s.shopId] = { doc: gdoc }; delete annDraft[s.shopId]; cfgCache[s.shopId] = { cfg: mdoc, ut: "" };
+  fastUntil = Date.now() + 90000; draw(); clearTimeout(timer); timer = setTimeout(poll, 2500);
+}
+
+// ----- (v0.9.183) Mga bantay: one list of attendants for all the PCs of a pisonet shop (config/staff). From here the owner may change
+// what each one may do, switch one off or on, or remove one; a new attendant and a password are made at a PC (only a PC can hash a
+// password). The PCs take a change from here only while editing from the dashboard is allowed at the PC, like the settings.
+const STAFF_PERMS = [
+  ["PC at session", [["walkin_cash", "Walk-in (Cash)"], ["walkin_gcash", "Walk-in (GCash)"], ["add_time", "Dagdag oras"], ["force_logout", "Force logout"], ["maintenance", "Maintenance on/off"], ["rename_pc", "Palitan ang pangalan ng PC"], ["approve_pc", "Tanggapin ang bagong PC"], ["send_message", "Magpadala ng mensahe"]]],
+  ["Load at request", [["cash_load", "Load sa account"], ["deduct_load", "Bawas sa account"], ["approve_request", "Aprubahan ang request"], ["reject_request", "Reject ng request"]]],
+  ["Customer accounts", [["players_view", "Tingnan ang listahan"], ["players_history", "Tingnan ang history"], ["approve_reset", "Aprubahan ang reset ng password"], ["points_adjust", "Dagdag o bawas na points"], ["delete_player", "Burahin ang account"], ["delete_zero_only", "Kapag ₱0 at 0 minuto lang"], ["keep_player", "Panatilihin ang account na mabubura"]]],
+  ["Pagkain", [["food_accept", "Tanggapin ang bayad"], ["food_deliver", "Naihatid na"], ["food_reject", "Tanggihan ang order"], ["food_menu", "Baguhin ang menu at presyo"]]],
+  ["Remote", [["remote_view", "Tingnan ang screen"], ["remote_control", "May kontrol (mouse at keyboard)"]]],
+  ["Ulat", [["own_sales", "Sariling benta ngayong araw"], ["sales_report", "Sales Report ng buong shop"], ["report_export", "I-print o CSV"], ["view_log", "Log"]]],
+];
+const staffCache = {}, staffMsg = {}, staffOpen = {}, staffDraft = {};
+function staffLoad(s) {
+  staffCache[s.shopId] = { busy: true };
+  get(`${STORE}/${docUrl(s.shopId)}/config/staff`)
+    .then(([r, d]) => { staffCache[s.shopId] = r.ok ? { doc: fromFs({ mapValue: { fields: d.fields } }) } : { error: r.status === 404 ? "none" : "denied" }; })
+    .catch(() => { staffCache[s.shopId] = { error: "denied" }; })
+    .finally(() => { if (section === "settings") draw(); });
+}
+function staffCard(s, editable) {
+  const st = staffCache[s.shopId];
+  if (!st) staffLoad(s);
+  const msg = staffMsg[s.shopId];
+  const extra = msg ? [el("p", { class: "notice" + (msg.bad ? " warn" : ""), style: "margin:10px 0 0", id: "staffNote" }, msg.bad || msg.ok)] : [];
+  if (!st || st.busy) return card("staff", "Mga bantay", null, el("p", { class: "empty" }, "Sandali…"));
+  if (st.error) return card("staff", "Mga bantay", null, desc(st.error === "none"
+    ? "Wala pang bantay sa cloud. Gumawa ng bantay sa admin page ng kahit anong PC (Settings, Mga bantay); lalabas ito rito at sa lahat ng PC ng shop. Kailangan ang v0.9.183 sa mga PC at ang bagong Firestore Rules."
+    : "Hindi makuha ang mga bantay mula sa cloud. Tingnan kung napa-publish na ang bagong Firestore Rules."), ...extra);
+  const list = (st.doc.list || []).filter((e) => !e.x);
+  const rows = list.map((e) => {
+    const n = ((e.p || {}).k || []).length, cap = (e.p || {}).m ? ` · hanggang ${peso(e.p.m)} bawat load` : "";
+    const acts = [];
+    if (editable) {
+      const perm = el("button", { type: "button", "data-u": e.u, class: "stPerm" }, staffOpen[s.shopId] === e.u ? "Isara" : "Pahintulot");
+      perm.onclick = () => { staffOpen[s.shopId] = staffOpen[s.shopId] === e.u ? null : e.u; delete staffDraft[s.shopId]; draw(); };
+      const onoff = el("button", { type: "button", class: "stOnOff" }, e.a ? "I-off" : "I-on");
+      onoff.onclick = () => saveStaff(s, e.u, { a: e.a ? 0 : 1 }, `${e.a ? "Ni-off" : "Ni-on"} si ${e.n}.`);
+      const del = el("button", { type: "button", class: "btn-no stDel" }, "Alisin");
+      del.onclick = () => { if (confirm(`Alisin si ${e.n} (${e.u}) sa lahat ng PC ng shop? Hindi na siya makakapag-login.`)) saveStaff(s, e.u, { x: 1, a: 0 }, `Inalis si ${e.n}.`); };
+      acts.push(perm, onoff, del);
+    }
+    const row = el("div", { class: "staffrow", "data-u": e.u },
+      el("div", { class: "who" }, el("b", {}, e.n), el("span", {}, `${e.u} · ${e.a ? "Naka-on" : "Naka-off"} · ${n} pahintulot${cap}`)),
+      el("div", { class: "acts" }, ...acts));
+    if (editable && staffOpen[s.shopId] === e.u) return [row, permEditor(s, e)];
+    return [row];
+  }).flat();
+  const k = card("staff", "Mga bantay", [`${list.length} bantay`, list.length ? "ok" : "off"],
+    desc("Iisang listahan para sa lahat ng PC ng shop. Ang bagong bantay at ang password ay ginagawa sa admin page ng PC (Settings, Mga bantay)." + (editable ? "" : " Para mapalitan dito ang pahintulot, i-on ang pag-edit mula sa dashboard sa admin page ng PC.")),
+    list.length ? el("div", { class: "stafflist", id: "staffList" }, ...rows) : el("p", { class: "empty" }, "Wala pang bantay."), ...extra);
+  k.classList.add("wide");
+  return k;
+}
+function permEditor(s, e) {
+  const d = staffDraft[s.shopId] = staffDraft[s.shopId] || { k: new Set((e.p || {}).k || []), m: (e.p || {}).m || 0 };
+  const groups = STAFF_PERMS.map(([title, items]) => el("div", {}, el("h4", {}, title), el("div", { class: "permgrp" }, ...items.map(([k, label]) => {
+    const b = el("input", { type: "checkbox", "data-k": k }); b.checked = d.k.has(k); b.onchange = () => { if (b.checked) d.k.add(k); else d.k.delete(k); };
+    return el("label", { class: "cfgrow check" }, b, el("span", {}, label));
+  }))));
+  const cap = el("input", { type: "number", min: 0, max: 100000, value: d.m, id: "stCap" }); cap.oninput = () => { d.m = cap.value; };
+  const save = el("button", { type: "button", class: "primary", id: "stSave" }, "I-save ang pahintulot");
+  save.onclick = () => saveStaff(s, e.u, { p: { k: [...d.k].sort(), m: Math.max(0, Math.min(100000, parseInt(d.m, 10) || 0)) } }, `Nai-save ang pahintulot ni ${e.n}.`);
+  return el("div", { class: "permedit", id: "permEdit" }, ...groups,
+    el("label", { class: "cfgrow" }, el("span", {}, "Pinakamalaking load bawat isa (₱, 0 = walang limit)"), cap), el("div", {}, save));
+}
+async function saveStaff(s, username, change, okText) {
+  const base = `${STORE}/${docUrl(s.shopId)}/config/`;
+  const [[r1, sd], [r2, cur]] = await Promise.all([get(base + "staff"), get(base + "main")]);
+  if (!r1.ok || !r2.ok) { staffMsg[s.shopId] = { bad: "Hindi makuha ang mga bantay o ang settings mula sa cloud. Subukan ulit." }; draw(); return; }
+  const doc = fromFs({ mapValue: { fields: sd.fields } }), now = fromFs({ mapValue: { fields: cur.fields } }), at = new Date().toISOString();
+  const list = (doc.list || []).map((e) => (e.u === username ? { ...e, ...change, t: Math.max(Date.now(), (e.t || 0) + 1), b: "dashboard" } : e));
+  const sdoc = { ...doc, version: (doc.version || 0) + 1, updatedAt: at, by: "dashboard", list };
+  const mdoc = { ...now, version: now.version + 1, updatedAt: at, updatedBy: "dashboard", staff: { version: sdoc.version, by: "dashboard" } };
+  const name = `projects/${PROJECT}/databases/(default)/documents/shops/${s.shopId}/config/`;
+  const writes = [{ update: { name: name + "staff", fields: toFs(sdoc).mapValue.fields }, currentDocument: { updateTime: sd.updateTime } },
+                  { update: { name: name + "main", fields: toFs(mdoc).mapValue.fields }, currentDocument: { updateTime: cur.updateTime } }];
+  const [r] = await post(`${STORE}/projects/${PROJECT}/databases/(default)/documents:commit`, JSON.stringify({ writes }), { "Content-Type": "application/json", Authorization: "Bearer " + idToken });
+  if (!r.ok) { staffMsg[s.shopId] = { bad: r.status === 403 ? "Hindi pinayagan ng cloud. Tingnan kung napa-publish na ang bagong Firestore Rules." : "May nagbago habang sine-save. Pindutin ang I-refresh at ulitin." }; delete staffCache[s.shopId]; draw(); return; }
+  for (const m of s.members || [s]) {
+    fetch(`${RTDB}/cfgwake/${uid}/${m.shopId}.json?auth=${encodeURIComponent(idToken)}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ at: { ".sv": "timestamp" } }) }).catch(() => {});
+  }
+  staffMsg[s.shopId] = { ok: okText + " Susundin ito ng mga PC sa loob ng mga 1 minuto." };
+  staffCache[s.shopId] = { doc: sdoc }; staffOpen[s.shopId] = null; delete staffDraft[s.shopId]; cfgCache[s.shopId] = { cfg: mdoc, ut: "" };
   fastUntil = Date.now() + 90000; draw(); clearTimeout(timer); timer = setTimeout(poll, 2500);
 }
 
@@ -1693,11 +3449,11 @@ function groupRows(rows, by, group) {
   for (const r of rows) { const k = group === "week" ? weekStart(r.date) : monthStart(r.date); addInto(m.get(k) || m.set(k, blank(k)).get(k), r); }
   return [...m.values()];
 }
-const monthName = (key, long) => new Date(key + "-01T00:00:00").toLocaleDateString("fil-PH", { month: long ? "long" : "short" });
+const monthName = (key, long) => new Date(key + "-01T00:00:00").toLocaleDateString(LOC(), { month: long ? "long" : "short" });
 function rowLabel(date, by, group) {
   if (by === "month" || (group === "month")) return monthName(date.slice(0, 7), true);
-  if (group === "week") { const e = addDays(date, 6), a = new Date(date + "T00:00:00"), b = new Date(e + "T00:00:00"); return `${a.toLocaleDateString("fil-PH", { month: "short", day: "numeric" })} – ${b.toLocaleDateString("fil-PH", { month: a.getMonth() === b.getMonth() ? undefined : "short", day: "numeric" })}`; }
-  return new Date(date + "T00:00:00").toLocaleDateString("fil-PH", { month: "short", day: "numeric", weekday: "short" });
+  if (group === "week") { const e = addDays(date, 6), a = new Date(date + "T00:00:00"), b = new Date(e + "T00:00:00"); return `${a.toLocaleDateString(LOC(), { month: "short", day: "numeric" })} – ${b.toLocaleDateString(LOC(), { month: a.getMonth() === b.getMonth() ? undefined : "short", day: "numeric" })}`; }
+  return new Date(date + "T00:00:00").toLocaleDateString(LOC(), { month: "short", day: "numeric", weekday: "short" });
 }
 const pct = (cur, prev) => (prev ? Math.round((cur - prev) * 100 / prev) : null);
 function deltaNote(cur, prev) {
@@ -1710,7 +3466,7 @@ function salesTile(icon, label, value, extra) {
   return t;
 }
 function periodText(r) {
-  const f = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("fil-PH", { month: "short", day: "numeric", year: "numeric" });
+  const f = (iso) => new Date(iso + "T00:00:00").toLocaleDateString(LOC(), { month: "short", day: "numeric", year: "numeric" });
   return r.by === "month" ? `Enero hanggang ${monthName(r.to.slice(0, 7), true)} ${r.to.slice(0, 4)}` : r.from === r.to ? f(r.from) : `${f(r.from)} hanggang ${f(r.to)}`;
 }
 // The printed report: the period, the money (cash, GCash, walk-in), each day and each account.
@@ -1762,7 +3518,7 @@ function printReport(shopName, r, by, group, rows, total) {
     for (const w of total.foodWho) wb.append(el("tr", {}, el("td", {}, w.n), td(w.k), td(peso(w.t))));
     part.push(el("h2", {}, "Pagkain na nabenta"), T(["Item", "Dami", "Halaga"], ib), el("h2", {}, "Sino ang bumili"), T(["Account", "Order", "Halaga"], wb));
   }
-  const made = new Date().toLocaleString("fil-PH", { timeZone: "Asia/Manila", dateStyle: "medium", timeStyle: "short" });
+  const made = new Date().toLocaleString(LOC(), { timeZone: "Asia/Manila", dateStyle: "medium", timeStyle: "short" });
   return el("div", { class: "printreport", id: "printReport" },
     el("div", { class: "ph" }, el("div", {}, el("div", { class: "shop" }, shopName || "MarvsPC-Piso"), el("div", { class: "sub" }, "Ulat ng Benta")), el("div", { class: "rng" }, el("b", {}, periodText(r)), el("br"), rangeLine)),
     kp, ...part, el("h2", {}, "Bawat account (nag-top up o naglaro)"), T(["Account", "Beses nag-top up", "Cash", "GCash", "Pagkain (kasama)", "Kabuuang benta", "Oras na nagamit"], ab),
@@ -1898,7 +3654,7 @@ function salesView() {
   const today = phToday(), upto = r.to < today ? r.to : today, span = by === "month" ? daysBetween(r.from, upto) : daysBetween(r.from, upto), avg = span > 0 ? total.income / span : 0;
   const prevSpan = st.prev ? (st.prev.range.by === "month" ? daysBetween(st.prev.range.from, st.prev.range.to) : daysBetween(st.prev.range.from, st.prev.range.to)) : 0, prevAvg = prev && prevSpan ? prev.income / prevSpan : null;
   const best = d.rows.reduce((b, x) => (x.income > (b ? b.income : -1) ? x : b), null);
-  const bestLabel = best && best.income > 0 ? (by === "month" ? monthName(best.date, true) : new Date(best.date + "T00:00:00").toLocaleDateString("fil-PH", { month: "short", day: "numeric", weekday: "short" })) : "—";
+  const bestLabel = best && best.income > 0 ? (by === "month" ? monthName(best.date, true) : new Date(best.date + "T00:00:00").toLocaleDateString(LOC(), { month: "short", day: "numeric", weekday: "short" })) : "—";
   const dl = (cur, key) => (prev ? deltaNote(cur, prev[key]) : null);
   const tiles = kpis([], false);
   tiles.className = "kpis";
@@ -1913,7 +3669,7 @@ function salesView() {
   const bars = el("div", { class: "chart", role: "img", "aria-label": "Benta" }), lbl = el("div", { class: "lbl" });
   for (const x of rows) {
     bars.append(el("div", { class: "col" }, Object.assign(el("i"), { style: `height:${Math.round(x.income / max * 100)}%;background:#1b3157;width:${bw}px` }), Object.assign(el("i"), { style: `height:${Math.round(x.consumed / max * 100)}%;background:#f5b82e;width:${bw}px` })));
-    if (!wide) lbl.append(el("div", {}, el("b", {}, group === "day" ? (by === "month" ? monthName(x.date, false) : new Date(x.date + "T00:00:00").toLocaleDateString("fil-PH", { day: "numeric" })) : rowLabel(x.date, by, group)), peso(x.income)));
+    if (!wide) lbl.append(el("div", {}, el("b", {}, group === "day" ? (by === "month" ? monthName(x.date, false) : new Date(x.date + "T00:00:00").toLocaleDateString(LOC(), { day: "numeric" })) : rowLabel(x.date, by, group)), peso(x.income)));
   }
   // cash against GCash, and the busiest hours
   const cp = total.income ? Math.round(total.cash / total.income * 100) : 0;
@@ -2008,6 +3764,8 @@ $("#loginForm").addEventListener("submit", async (ev) => {
   catch (e) { $("#loginMsg").textContent = e.message; }
 });
 $("#logout").addEventListener("click", leave);
+for (const b of document.querySelectorAll(".langBtn")) b.addEventListener("click", () => setLang(I18N.lang === "en" ? "tl" : "en", true));
+if (savedLang()) setLang(savedLang(), false);
 $("#refresh").addEventListener("click", () => { lastStamp = ""; accCloud = {}; logCache = {}; cfgCache = {}; for (const k in annCache) delete annCache[k]; for (const k in annMsg) delete annMsg[k]; cfgDraft = {}; cfgMsg = {}; salesCache = {}; salesState = { key: "", data: null, prev: null, busy: false, error: "", note: "" }; load().catch(() => {}); });
 (async () => { if (await resume()) { $("#who").textContent = "naka-login"; open(); } else $("#loginBox").classList.remove("hidden"); })();
 </script>
