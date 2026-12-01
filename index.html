@@ -28,6 +28,15 @@
   /* v0.9.176: a message to chosen PCs */
   #msgDlg { max-width:520px; width:calc(100% - 28px); border:1px solid var(--line); border-radius:14px; padding:18px; }
   #msgDlg h3 { margin:0 0 6px; }
+  #moneyDlg { max-width:520px; width:calc(100% - 28px); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  #moneyDlg h3 { margin:0 0 4px; } #moneyDlg .seg { display:flex; gap:6px; margin:10px 0; } #moneyDlg .seg button { flex:1; min-height:40px; }
+  #moneyDlg .seg button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  #moneyDlg .presets { display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; } #moneyDlg .presets button { min-height:40px; padding:0; }
+  #moneyDlg .presets button[aria-pressed="true"] { background:#fff4d6; border-color:var(--gold, #f5b82e); font-weight:700; }
+  #moneyDlg .row { display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:center; margin-top:10px; font-size:14px; }
+  #moneyDlg input[type=number], #moneyDlg input[type=text] { min-height:40px; border:1px solid #c9d4e4; border-radius:10px; padding:0 10px; width:100%; }
+  #moneyDlg .quote { margin:10px 0 0; font-weight:600; } #moneyDlg .acts { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
+  @media (max-width:420px) { #moneyDlg .presets { grid-template-columns:repeat(3, 1fr); } }
   .msgpcs { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:6px; max-height:230px; overflow-y:auto; margin:8px 0; }
   .msgpcs label { border:1px solid var(--line); border-radius:8px; padding:6px 8px; display:flex; gap:6px; align-items:center; font-size:13.5px; }
   .msgpcs label.off { color:var(--muted); }
@@ -1678,6 +1687,12 @@
   ["Kinuha mula sa cloud ang mga bantay ng shop (hindi tinanggap mula sa dashboard: {})", "Took the shop's attendants from the cloud (not accepted from the dashboard: {})"],
   ["Kinuha mula sa cloud ang mga bantay ng shop", "Took the shop's attendants from the cloud"],
   ["Sa pisonet na naka-cloud, iisa ang listahan ng bantay sa lahat ng PC ng shop: ang ginawa o binago sa isang PC ay susundin ng iba sa loob ng ilang minuto. Makikita rin ito sa cloud dashboard (Settings, Mga bantay).", "In a pisonet shop on the cloud, all PCs of the shop share one list of attendants: what is made or changed on one PC is followed by the others within a few minutes. It is also in the cloud dashboard (Settings, Attendants)."],
+  ["Hindi naisagawa ang Load na ₱{} kay {} mula sa dashboard: {}", "The Load of ₱{} to {} from the dashboard was not done: {}"],
+  ["Hindi naisagawa ang Bawas na ₱{} kay {} mula sa dashboard: {}", "The Deduct of ₱{} from {} from the dashboard was not done: {}"],
+  ["hindi naka-on ang Approve mula sa phone", "Approve from the phone is not on"], ["luma na ang utos", "the order is too old"], ["lampas sa limit bawat isa", "over the limit each time"],
+  ["lampas sa limit ngayong araw", "over today's limit"], ["mali ang utos", "wrong order"], ["walang ganitong username", "no such username"],
+  ["kulang ang oras ng account", "the account does not have enough time"], ["mali ang GCash reference", "wrong GCash reference"],
+  ["nagamit na ang GCash reference", "the GCash reference was used already"], ["walang dahilan", "no reason"],
 ];
   if (window.I18N) window.I18N.add(PAIRS);
 })();
@@ -1907,6 +1922,26 @@ I18N.add([
    "Finished days come from the cloud; today comes from the summary. There is detail per day up to 90 days; older is per month. Per attendant is for checking the cash. Per account, only the username is in the cloud (no full name or phone); Walk-in has no name."],
   ["I-download (PDF)", "Download (PDF)"], ["I-print / PDF", "Print / PDF"], ["Pasadya", "Custom"], ["Custom", "Custom"], ["Mula", "From"], ["Hanggang", "To"], ["Ipakita", "Show"],
   ["Araw", "Day"], ["Linggo", "Week"], ["Buwan", "Month"], ["7 araw", "7 days"], ["30 araw", "30 days"],
+  // ----- Load / Bawas from the dashboard (v0.9.186)
+  ["Load / Bawas", "Load / Deduct"], ["Load / Bawas: {}", "Load / Deduct: {}"], ["Bawas", "Deduct"], ["Naglalaro ngayon.", "Playing now."], ["Natitira: {}", "Left: {}"],
+  ["Ibang halaga (₱)", "Other amount (₱)"], ["Bayad", "Payment"], ["GCash reference", "GCash reference"], ["10 hanggang 20 numero", "10 to 20 digits"],
+  ["Dahilan", "Reason"], ["Halimbawa: mali ang na-load", "Example: wrong load"], ["I-load", "Load"], ["Ibawas", "Deduct"], ["Pumili ng halaga.", "Choose an amount."],
+  ["Hindi mabubuo ang ₱{} mula sa mga rate ng shop.", "₱{} cannot be made from the shop's rates."],
+  ["₱{} = +{} (Cash, pasok sa Benta)", "₱{} = +{} (Cash, goes to Sales)"], ["₱{} = +{} (GCash, pasok sa Benta)", "₱{} = +{} (GCash, goes to Sales)"],
+  ["₱{} = −{} (ibabawas sa Benta)", "₱{} = −{} (taken off Sales)"],
+  ["Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", "Approve from the phone is off. Turn it on on the PC's admin page (Settings, Cloud) or in Settings → Phone and cloud here."],
+  ["Pumili ng halaga (₱1 hanggang ₱10,000).", "Choose an amount (₱1 to ₱10,000)."], ["Hanggang ₱{} lang bawat isa (limit ng Approve mula sa phone).", "Up to ₱{} each only (the limit of Approve from the phone)."],
+  ["Ilagay ang GCash reference (10 hanggang 20 numero).", "Enter the GCash reference (10 to 20 digits)."], ["Ilagay ang dahilan ng Bawas.", "Enter the reason for the deduction."],
+  ["Walang naka-on na PC ng shop ngayon. Subukan kapag may naka-on na.", "No PC of the shop is on now. Try when one is on."],
+  ["I-load ang ₱{} kay {} (Cash)?", "Load ₱{} to {} (Cash)?"], ["I-load ang ₱{} kay {} (GCash)?", "Load ₱{} to {} (GCash)?"], ["Ibawas ang ₱{} kay {}?", "Deduct ₱{} from {}?"],
+  ["Hindi pinayagan ng cloud. I-publish ang bagong database.rules.json sa Firebase.", "The cloud did not allow it. Publish the new database.rules.json in Firebase."],
+  ["Naipadala. Hinihintay ang PC…", "Sent. Waiting for the PC…"], ["Naka-off ang Approve mula sa phone.", "Approve from the phone is off."], ["Luma na ang utos. Ulitin.", "The order is too old. Try again."],
+  ["Lampas sa limit bawat isa.", "Over the limit each time."], ["Lampas sa limit ngayong araw.", "Over today's limit."], ["Walang ganitong username sa shop.", "No such username in the shop."],
+  ["Kulang ang oras ng account para sa Bawas na ito.", "The account does not have enough time for this deduction."], ["Mali ang GCash reference.", "Wrong GCash reference."],
+  ["Nagamit na ang GCash reference na ito.", "This GCash reference was used already."], ["Hindi mabubuo ang halaga mula sa mga rate ng shop.", "The amount cannot be made from the shop's rates."],
+  ["Mali ang utos.", "Wrong order."], ["✓ Na-load si {}: +{}.", "✓ Loaded {}: +{}."], ["✓ Nabawasan si {}: −{}.", "✓ Deducted from {}: −{}."], ["Hindi naisagawa: {}", "Not done: {}"],
+  ["Hindi pa sumasagot ang PC. Patay ba ito, o walang internet? Tingnan ang Log bago ulitin.", "The PC has not answered yet. Is it off, or without internet? Check the Log before trying again."],
+  ["mula sa dashboard", "from the dashboard"],
 ]);
 
 </script>
@@ -2614,9 +2649,10 @@ function accountsBlock(s, branch) {
       const c = cached[a.u.toLowerCase()], m = c && c.m !== undefined ? c.m : a.m;
       body.append(el("tr", {}, el("td", {}, el("b", {}, a.u)), el("td", {}, a.n || "—"), el("td", {}, dayText(a.c)),
       pc ? el("td", { "data-ends": pc.endsAt, title: "Naglalaro ngayon" }, clock(pc.endsAt - Date.now() / 1000)) : el("td", {}, m === undefined ? "—" : mins(m)),
-      el("td", {}, a.w || a.weak ? el("span", { class: "pill p-maintenance" }, el("i"), "Mahina (4 digit)") : el("span", { class: "empty" }, "Maayos"))));
+      el("td", {}, a.w || a.weak ? el("span", { class: "pill p-maintenance" }, el("i"), "Mahina (4 digit)") : el("span", { class: "empty" }, "Maayos")),
+      el("td", {}, (() => { const b = el("button", { type: "button", class: "moneyBtn", "data-u": a.u }, "Load / Bawas"); b.onclick = () => openMoney(s, a.u, pc ? null : m); return b; })())));
     }
-    if (!rows.length) body.append(el("tr", {}, el("td", { colspan: 5, class: "empty" }, searching ? "Walang nakita." : "Wala pang account.")));
+    if (!rows.length) body.append(el("tr", {}, el("td", { colspan: 6, class: "empty" }, searching ? "Walang nakita." : "Wala pang account.")));
   };
   fill(s.recent || [], false);
   accountMinutes(s.shopId, (s.recent || []).map((a) => a.u)).then((changed) => { if (changed && body.isConnected && !searchedNow) fill(s.recent || [], false); }).catch(() => {});
@@ -2636,8 +2672,125 @@ function accountsBlock(s, branch) {
   return el("section", { class: "block", style: "overflow-x:auto" }, el("h2", {}, branch ? `Mga account: ${branch}` : "Mga account"),
     ...(s.weakCount ? [el("p", { class: "notice warn" }, `May ${s.weakCount} na account na mahina pa ang password (lumang 4 digit). Pinapaalalahanan sila sa timer at sa lock screen na magpalit.`)] : []),
     el("div", { class: "toolbar" }, q, go),
-    el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Username"), el("th", {}, "Pangalan"), el("th", {}, "Ginawa"), el("th", {}, "Natitirang oras"), el("th", {}, "Password"))), body), msg,
+    el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Username"), el("th", {}, "Pangalan"), el("th", {}, "Ginawa"), el("th", {}, "Natitirang oras"), el("th", {}, "Password"), el("th", {}, ""))), body), msg,
     el("p", { class: "empty", style: "margin:8px 0 0" }, "Ang huling 30 na ginawa. Ang paghahanap ay kumukuha ng hanggang 20 mula sa cloud."));
+}
+// ----- (v0.9.186) Load / Bawas of an account from here (pisonet: the accounts are in the cloud). The note goes to ONE live Hub of
+// the shop (decisions/<uid>/<hub>/<id>~money); that Hub does what its own admin page does, with its own rates: a Load goes to the
+// sales (Cash or GCash), a Bawas takes the same off the sales. Only while "Approve mula sa phone" is on, within its limits. The Hub
+// answers in its "I am alive" signal (op), so nothing more is read from Firestore.
+const MONEY_PRESETS = [1, 5, 10, 20, 50, 100];
+let money = null;                                 // {s, u, kind, amount, m (balance shown), op, hub, sentAt, rates}
+function bestMinutes(rates, amount) {             // the Hub's own way (hub/loads.py _best_combination), for the preview only
+  const own = rates.find((r) => r.amount === amount);
+  if (own) return own.minutes;
+  const ok = new Array(amount + 1).fill(false); ok[0] = true;
+  for (let a = 1; a <= amount; a++) ok[a] = rates.some((r) => r.amount <= a && ok[a - r.amount]);
+  if (!ok[amount]) return null;
+  let left = amount, mins = 0;
+  for (const r of [...rates].sort((x, y) => y.amount - x.amount)) while (left >= r.amount && ok[left - r.amount]) { left -= r.amount; mins += r.minutes; }
+  return mins;
+}
+function moneyDialog() {
+  let d = document.getElementById("moneyDlg");
+  if (d) return d;
+  d = el("dialog", { id: "moneyDlg", "aria-labelledby": "moneyTitle" },
+    el("h3", { id: "moneyTitle" }), el("p", { class: "empty", id: "moneyLeft", style: "margin:0" }),
+    el("div", { class: "seg" }, el("button", { type: "button", "data-k": "load", "aria-pressed": "true" }, "Load"), el("button", { type: "button", "data-k": "deduct", "aria-pressed": "false" }, "Bawas")),
+    el("div", { class: "presets", id: "moneyPresets" }, ...MONEY_PRESETS.map((a) => el("button", { type: "button", "data-a": String(a), "aria-pressed": "false" }, `₱${a}`))),
+    el("label", { class: "row" }, el("span", {}, "Ibang halaga (₱)"), el("input", { type: "number", id: "moneyAmount", min: "1", max: "10000", inputmode: "numeric" })),
+    el("div", { class: "row", id: "moneyMethodRow" }, el("span", {}, "Bayad"), el("div", { class: "seg", style: "margin:0" },
+      el("button", { type: "button", "data-m": "cash", "aria-pressed": "true" }, "Cash"), el("button", { type: "button", "data-m": "gcash", "aria-pressed": "false" }, "GCash"))),
+    el("label", { class: "row", id: "moneyRefRow", style: "display:none" }, el("span", {}, "GCash reference"), el("input", { type: "text", id: "moneyRef", maxlength: "20", inputmode: "numeric", placeholder: "10 hanggang 20 numero" })),
+    el("label", { class: "row", id: "moneyWhyRow", style: "display:none" }, el("span", {}, "Dahilan"), el("input", { type: "text", id: "moneyWhy", maxlength: "200", placeholder: "Halimbawa: mali ang na-load" })),
+    el("p", { class: "quote", id: "moneyQuote" }), el("p", { class: "notice", id: "moneyNote", style: "display:none" }),
+    el("div", { class: "acts" }, el("button", { type: "button", id: "moneyClose" }, "Isara"), el("button", { type: "button", class: "btn-ok", id: "moneyGo" }, "I-load")));
+  document.body.append(d);
+  d.querySelector("#moneyClose").onclick = () => { money = null; d.close(); };
+  d.querySelectorAll(".seg [data-k]").forEach((b) => { b.onclick = () => { money.kind = b.dataset.k; moneyDraw(); }; });
+  d.querySelectorAll(".seg [data-m]").forEach((b) => { b.onclick = () => { money.method = b.dataset.m; moneyDraw(); }; });
+  d.querySelectorAll("#moneyPresets button").forEach((b) => { b.onclick = () => { money.amount = +b.dataset.a; d.querySelector("#moneyAmount").value = ""; moneyDraw(); }; });
+  d.querySelector("#moneyAmount").oninput = (e) => { money.amount = parseInt(e.target.value, 10) || 0; moneyDraw(); };
+  d.querySelector("#moneyGo").onclick = sendMoney;
+  return d;
+}
+function moneySay(t, bad) { const n = moneyDialog().querySelector("#moneyNote"); n.textContent = t; n.className = "notice" + (bad ? " warn" : ""); n.style.display = t ? "" : "none"; }
+function moneyDraw() {
+  const d = moneyDialog(), k = money.kind, load = k === "load";
+  d.querySelector("#moneyTitle").textContent = `Load / Bawas: ${money.u}`;
+  d.querySelector("#moneyLeft").textContent = money.m == null ? "Naglalaro ngayon." : `Natitira: ${mins(money.m)}`;
+  d.querySelectorAll(".seg [data-k]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+  d.querySelectorAll(".seg [data-m]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === money.method)));
+  d.querySelectorAll("#moneyPresets button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.a === money.amount && !d.querySelector("#moneyAmount").value)));
+  d.querySelector("#moneyRefRow").style.display = load && money.method === "gcash" ? "" : "none";
+  d.querySelector("#moneyWhyRow").style.display = load ? "none" : "";
+  d.querySelector("#moneyGo").textContent = load ? "I-load" : "Ibawas";
+  d.querySelector("#moneyGo").className = load ? "btn-ok" : "btn-no";
+  const mm = money.rates && money.amount ? bestMinutes(money.rates, money.amount) : null;
+  d.querySelector("#moneyQuote").textContent = !money.amount ? "Pumili ng halaga."
+    : mm == null ? (money.rates ? `Hindi mabubuo ang ₱${money.amount} mula sa mga rate ng shop.` : `₱${money.amount}`)
+    : load ? `₱${money.amount} = +${mins(mm)} (${money.method === "gcash" ? "GCash" : "Cash"}, pasok sa Benta)` : `₱${money.amount} = −${mins(mm)} (ibabawas sa Benta)`;
+}
+function openMoney(s, user, m) {
+  const sw = (cfgCache[s.shopId] && cfgCache[s.shopId].cfg && cfgCache[s.shopId].cfg.switches) || {};
+  money = { s, u: user, m, kind: "load", method: "cash", amount: 0, rates: null, maxPhp: sw.maxPhp };
+  const d = moneyDialog();
+  d.querySelector("#moneyAmount").value = ""; d.querySelector("#moneyRef").value = ""; d.querySelector("#moneyWhy").value = "";
+  moneySay("");
+  if (!s.remote) moneySay("Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", true);
+  moneyDraw();
+  d.showModal();
+  const c = cfgCache[s.shopId] && cfgCache[s.shopId].cfg;          // the shop's rates for the preview (1 read, then kept)
+  const take = (cfg) => { if (money && money.s === s) { money.rates = (cfg.rates || []).map((r) => ({ amount: +r.amount, minutes: +r.minutes })); money.maxPhp = (cfg.switches || {}).maxPhp; moneyDraw(); } };
+  if (c) take(c);
+  else get(`${STORE}/${docUrl(s.shopId)}/config/main`).then(([r, x]) => { if (r.ok) { const cfg = fromFs({ mapValue: { fields: x.fields } }); cfgCache[s.shopId] = { cfg, ut: x.updateTime }; take(cfg); } }).catch(() => {});
+}
+async function sendMoney() {
+  const d = moneyDialog(), load = money.kind === "load", a = money.amount;
+  const ref = d.querySelector("#moneyRef").value.replace(/\s/g, ""), why = d.querySelector("#moneyWhy").value.trim();
+  if (!money.s.remote) return moneySay("Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", true);
+  if (!(a >= 1 && a <= 10000)) return moneySay("Pumili ng halaga (₱1 hanggang ₱10,000).", true);
+  if (money.maxPhp && a > money.maxPhp) return moneySay(`Hanggang ₱${money.maxPhp} lang bawat isa (limit ng Approve mula sa phone).`, true);
+  if (money.rates && bestMinutes(money.rates, a) == null) return moneySay(`Hindi mabubuo ang ₱${a} mula sa mga rate ng shop.`, true);
+  if (load && money.method === "gcash" && !/^\d{10,20}$/.test(ref)) return moneySay("Ilagay ang GCash reference (10 hanggang 20 numero).", true);
+  if (!load && why.length < 3) return moneySay("Ilagay ang dahilan ng Bawas.", true);
+  const hub = (money.s.members || [money.s]).find((x) => hubState(x).ok);   // one live PC of the shop does it
+  if (!hub) return moneySay("Walang naka-on na PC ng shop ngayon. Subukan kapag may naka-on na.", true);
+  if (!confirm(load ? `I-load ang ₱${a} kay ${money.u} (${money.method === "gcash" ? "GCash" : "Cash"})?` : `Ibawas ang ₱${a} kay ${money.u}?`)) return;
+  const op = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const body = { d: "approve", at: { ".sv": "timestamp" }, k: money.kind, u: money.u, a, m: money.method, ...(load && money.method === "gcash" ? { ref } : {}), ...(!load ? { r: why } : {}) };
+  d.querySelector("#moneyGo").disabled = true;
+  try {
+    const r = await fetch(`${RTDB}/decisions/${uid}/${hub.shopId}/${op}~money.json?auth=${encodeURIComponent(idToken)}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "rules" : "net");
+  } catch (e) {
+    d.querySelector("#moneyGo").disabled = false;
+    return moneySay(e.message === "rules" ? "Hindi pinayagan ng cloud. I-publish ang bagong database.rules.json sa Firebase." : "Hindi naipadala. Subukan ulit.", true);
+  }
+  Object.assign(money, { op, hub: hub.shopId, sentAt: Date.now() });
+  moneySay("Naipadala. Hinihintay ang PC…");
+  moneyWait();
+}
+const MONEY_WHY = { off: "Naka-off ang Approve mula sa phone.", stale: "Luma na ang utos. Ulitin.", too_big: "Lampas sa limit bawat isa.", daily_limit: "Lampas sa limit ngayong araw.",
+  player_not_found: "Walang ganitong username sa shop.", not_enough_time: "Kulang ang oras ng account para sa Bawas na ito.", invalid_ref: "Mali ang GCash reference.",
+  duplicate_ref: "Nagamit na ang GCash reference na ito.", reason_required: "Ilagay ang dahilan ng Bawas.", no_rate: "Hindi mabubuo ang halaga mula sa mga rate ng shop.", bad: "Mali ang utos." };
+async function moneyWait() {
+  if (!money || !money.op) return;
+  const d = moneyDialog(), m = money;
+  await loadAlive().catch(() => {});
+  const op = (alive[m.hub] || {}).op;
+  if (op && op.id === m.op) {
+    d.querySelector("#moneyGo").disabled = false;
+    if (op.ok) {
+      const done = op.m >= 0 ? `✓ Na-load si ${m.u}: +${mins(op.m)}.` : `✓ Nabawasan si ${m.u}: −${mins(-op.m)}.`;
+      moneySay(done + (op.b != null ? ` Natitira: ${mins(op.b)}.` : ""));
+      if (op.b != null) { m.m = op.b; const c = accCloud[m.s.shopId]; if (c) c[m.u.toLowerCase()] = { m: op.b, at: Date.now() }; }
+      m.op = null; m.amount = 0; d.querySelector("#moneyAmount").value = ""; moneyDraw(); lastStamp = ""; load().catch(() => {});
+    } else { moneySay("Hindi naisagawa: " + (MONEY_WHY[op.w] || op.w), true); m.op = null; }
+    return;
+  }
+  if (Date.now() - m.sentAt > 90000) { d.querySelector("#moneyGo").disabled = false; moneySay("Hindi pa sumasagot ang PC. Patay ba ito, o walang internet? Tingnan ang Log bago ulitin.", true); m.op = null; return; }
+  setTimeout(moneyWait, 3000);
 }
 // Find accounts by the start of the username (at most 20 reads, only when pressed).
 async function searchAccounts(shopId, prefix) {
@@ -3360,7 +3513,7 @@ function mergeList(a, b, keys) {
 const foodLeft = (t) => { let c = t.foodC || 0, g = t.foodG || 0; for (const x of [...(t.acc || []), t.walk || {}, t.more || {}]) { c -= x.fc || 0; g -= x.fg || 0; } return { c: Math.max(0, c), g: Math.max(0, g) }; };
 const foodOf = (x) => (x.fc || 0) + (x.fg || 0);
 // Who handled the cash: the name, and a short line saying where it was done (the two "Owner" rows look alike otherwise).
-const STAFF_WHERE = { "Owner (phone)": ["Owner", "inaprubahan sa phone"], "Owner": ["Owner", "sa admin page ng PC"], "Customer (GCash)": ["Customer (GCash)", "ang customer mismo ang nag-GCash"] };
+const STAFF_WHERE = { "Owner (phone)": ["Owner", "inaprubahan sa phone"], "Owner (dashboard)": ["Owner", "mula sa dashboard"], "Owner": ["Owner", "sa admin page ng PC"], "Customer (GCash)": ["Customer (GCash)", "ang customer mismo ang nag-GCash"] };
 const staffWho = (n) => STAFF_WHERE[n] || [n, "bantay"];
 function addInto(a, b) {
   for (const k of NUMS) a[k] = (a[k] || 0) + (b[k] || 0);
