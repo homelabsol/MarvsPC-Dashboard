@@ -2933,6 +2933,10 @@ async function saveConfig(s) {
   }
   cfgPending[s.shopId] = { v: doc.version, at: Date.now() }; delete cfgDraft[s.shopId]; delete cfgMsg[s.shopId];
   cfgCache[s.shopId] = { cfg: doc, ut: "" };
+  if (settings.language && settings.language !== ((now.settings || {}).language || "tl")) {   // (v0.9.185) the shop's language was changed here:
+    try { localStorage.removeItem(LANG_KEY); } catch (e) { /* nothing kept */ }             // this dashboard follows it too (the button at
+    setLang(settings.language, false);                                                       // the top still picks for this browser only)
+  }
   fastUntil = Date.now() + 90000; draw(); clearTimeout(timer); timer = setTimeout(poll, 2500);
 }
 // ----- The shop's pictures from the dashboard (v0.9.91): the wallpaper of the lock screen and the GCash QR -----
@@ -3098,7 +3102,9 @@ function settingsBlock(s, branch) {
   if (!st) {
     cfgCache[s.shopId] = { busy: true };
     get(`${STORE}/${docUrl(s.shopId)}/config/main`)
-      .then(([r, d]) => { cfgCache[s.shopId] = r.ok ? { cfg: fromFs({ mapValue: { fields: d.fields } }), ut: d.updateTime } : { error: r.status === 404 ? "none" : "denied" }; })
+      .then(([r, d]) => { cfgCache[s.shopId] = r.ok ? { cfg: fromFs({ mapValue: { fields: d.fields } }), ut: d.updateTime } : { error: r.status === 404 ? "none" : "denied" };
+        const c = cfgCache[s.shopId].cfg;
+        if (c && !savedLang()) setLang(((c.settings || {}).language) || "tl", false); })        // no choice in this browser: the shop's setting
       .catch(() => { cfgCache[s.shopId] = { error: "denied" }; })
       .finally(() => { if (section === "settings") draw(); });
     return el("section", { class: "block" }, title, el("p", { class: "empty" }, "Sandali…"));
