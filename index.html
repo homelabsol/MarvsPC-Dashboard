@@ -291,6 +291,22 @@
   .bform input:first-child, .bform input:nth-child(2) { grid-column: span 1; }
   #bNewAcc .btn-ok { width: 100%; min-height: 44px; margin-bottom: 6px; }
   @media (max-width: 420px) { .bform { grid-template-columns: 1fr; } }
+  /* (v0.9.189) cashier mode from the owner's dashboard */
+  #naDlg { width: min(520px, calc(100vw - 24px)); }
+  #naDlg .nafield { display: flex; flex-direction: column; gap: 5px; margin: 10px 0 0; font-size: 13px; font-weight: 600; }
+  #naDlg .nafield input { width: 100%; min-height: 40px; box-sizing: border-box; font-weight: 400; }
+  #naDlg .natwo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  #naDlg .napcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; max-height: 190px; overflow: auto; }
+  #naDlg .napcs button { min-height: 38px; font-weight: 600; }
+  #naDlg .napcs button[aria-pressed="true"] { background: var(--ink, #0f1a2e); color: #fff; border-color: var(--ink, #0f1a2e); }
+  #naDlg .napcs button:disabled { opacity: .4; cursor: not-allowed; }
+  #naDlg .presets { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; } #naDlg .presets button { min-height: 40px; padding: 0; }
+  #naDlg .presets button[aria-pressed="true"] { background: #fff4d6; border-color: var(--gold, #f5b82e); font-weight: 700; }
+  #naDlg .quote { margin: 6px 0 0; font-weight: 600; min-height: 20px; }
+  #naDlg .notice { margin: 10px 0 0; }
+  #naDlg .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  @media (max-width: 480px) { #naDlg .presets { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 480px) { #naDlg .natwo { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -2050,6 +2066,18 @@ I18N.add([
   ["Username: 3 hanggang 20 letra o numero.", "Username: 3 to 20 letters or numbers."], ["Ilagay ang buong pangalan.", "Enter the full name."],
   ["Pumili ng PC na uupuan.", "Choose the PC to use."],
   ["✓ Naipadala sa {}. Ilalagay ni {} ang password doon (10 minuto).", "✓ Sent to {}. {} will set the password there (10 minutes)."],
+  // (v0.9.189) cashier mode from the owner's dashboard
+  ["3 hanggang 20 letra o numero", "3 to 20 letters or numbers"], ["Unang load (cash)", "First load (cash)"], ["Wala", "None"],
+  ["₱{} = {} (Cash, pasok sa Benta)", "₱{} = {} (Cash, counted in Sales)"], ["Walang PC na makikita.", "No PCs to show."],
+  ["Naka-off", "Off"], ["May naglalaro", "In use"], ["Hindi bakante", "Not free"],
+  ["Phone: 11 numero, nagsisimula sa 09.", "Phone: 11 digits, starting with 09."],
+  ["✓ Nagawa si {} (+{}). Hinihintay ang password niya sa {} (10 minuto).", "✓ {} was created (+{}). Waiting for their password on {} (10 minutes)."],
+  ["✓ Nagawa si {}. Hinihintay ang password niya sa {} (10 minuto).", "✓ {} was created. Waiting for their password on {} (10 minutes)."],
+  ["May gumagamit na ng username na ito.", "This username is already taken."], ["May naglalaro na sa PC na iyon. Pumili ng bakante.", "Someone is playing on that PC. Choose a free one."],
+  ["Wala na ang PC na iyon.", "That PC is no longer there."], ["May account na ang phone na ito.", "This phone already has an account."],
+  ["May account na ang pangalang ito.", "This name already has an account."],
+  ["Puwedeng gumawa ng sariling account ang customer sa lock screen", "Customers may make their own account on the lock screen"],
+  ["Sariling account sa lock screen", "Own account on the lock screen"],
 ]);
 
 </script>
@@ -2788,7 +2816,8 @@ function accountsBlock(s, branch) {
   go.onclick = run; q.onkeydown = (ev) => { if (ev.key === "Enter") run(); };
   return el("section", { class: "block", style: "overflow-x:auto" }, el("h2", {}, branch ? `Mga account: ${branch}` : "Mga account"),
     ...(s.weakCount ? [el("p", { class: "notice warn" }, `May ${s.weakCount} na account na mahina pa ang password (lumang 4 digit). Pinapaalalahanan sila sa timer at sa lock screen na magpalit.`)] : []),
-    el("div", { class: "toolbar" }, q, go),
+    el("div", { class: "toolbar" }, q, go, el("span", { style: "flex:1" }),
+      (() => { const b = el("button", { type: "button", class: "btn-ok", id: "naOpen" }, "Gumawa ng account"); b.onclick = () => openNewAcc(s); return b; })()),
     el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Username"), el("th", {}, "Pangalan"), el("th", {}, "Ginawa"), el("th", {}, "Natitirang oras"), el("th", {}, "Password"), el("th", {}, ""))), body), msg,
     el("p", { class: "empty", style: "margin:8px 0 0" }, "Ang huling 30 na ginawa. Ang paghahanap ay kumukuha ng hanggang 20 mula sa cloud."));
 }
@@ -2909,6 +2938,101 @@ async function moneyWait() {
   }
   if (Date.now() - m.sentAt > 90000) { d.querySelector("#moneyGo").disabled = false; moneySay("Hindi pa sumasagot ang PC. Patay ba ito, o walang internet? Tingnan ang Log bago ulitin.", true); m.op = null; return; }
   setTimeout(moneyWait, 3000);
+}
+// ----- (v0.9.189) Cashier mode from the owner's dashboard: the account is made by the Hub of the chosen PC (decisions/<uid>/<hub>/
+// <op>~money, k "newacc"), and the customer types the password on that PC. Same gate as Load / Bawas. The answer comes in the alive op.
+let na = null;
+function naDialog() {
+  let d = document.getElementById("naDlg");
+  if (d) return d;
+  const inp = (id, ph, max, mode) => el("input", { id, placeholder: ph, maxlength: max, autocomplete: "off", spellcheck: "false", ...(mode ? { inputmode: mode } : {}) });
+  d = el("dialog", { id: "naDlg", "aria-labelledby": "naTitle" },
+    el("h3", { id: "naTitle" }, "Gumawa ng account"),
+    el("p", { class: "empty", style: "margin:0" }, "Ang customer ang maglalagay ng password sa PC na pipiliin mo."),
+    el("label", { class: "nafield" }, el("span", {}, "Username"), inp("naU", "3 hanggang 20 letra o numero", "20")),
+    el("div", { class: "natwo" }, el("label", { class: "nafield" }, el("span", {}, "Buong pangalan"), inp("naN", "", "60")),
+      el("label", { class: "nafield" }, el("span", {}, "Phone (opsyonal)"), inp("naPh", "09XXXXXXXXX", "11", "numeric"))),
+    el("div", { class: "nafield" }, el("span", {}, "Unang load (cash)"),
+      el("div", { class: "presets", id: "naAmt" }, ...[0, ...MONEY_PRESETS].map((a) => el("button", { type: "button", "data-a": String(a), "aria-pressed": String(a === 0) }, a ? `₱${a}` : "Wala")))),
+    el("p", { class: "quote", id: "naQuote", style: "margin:0" }),
+    el("div", { class: "nafield" }, el("span", {}, "PC na uupuan"), el("div", { class: "napcs", id: "naPcs" })),
+    el("p", { class: "notice", id: "naNote", style: "display:none" }),
+    el("div", { class: "acts" }, el("button", { type: "button", id: "naClose" }, "Isara"), el("button", { type: "button", class: "btn-ok", id: "naGo" }, "Gumawa at ipadala sa PC")));
+  document.body.append(d);
+  d.querySelector("#naClose").onclick = () => { na = null; d.close(); };
+  d.querySelectorAll("#naAmt button").forEach((b) => { b.onclick = () => { na.amount = +b.dataset.a; naDraw(); }; });
+  d.querySelector("#naGo").onclick = sendNewAcc;
+  d.querySelectorAll("#naU, #naN, #naPh").forEach((i) => { i.oninput = () => { if (!na || !na.op) naSay(""); }; });
+  return d;
+}
+function naSay(t, bad) { const n = naDialog().querySelector("#naNote"); n.textContent = t; n.className = "notice" + (bad ? " warn" : ""); n.style.display = t ? "" : "none"; }
+function naDraw() {
+  const d = naDialog();
+  d.querySelectorAll("#naAmt button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.a === na.amount)));
+  const mm = na.rates && na.amount ? bestMinutes(na.rates, na.amount) : null;
+  d.querySelector("#naQuote").textContent = !na.amount ? "" : mm == null ? `₱${na.amount}` : `₱${na.amount} = ${mins(mm)} (Cash, pasok sa Benta)`;
+  const box = d.querySelector("#naPcs"); box.replaceChildren();
+  const pcs = (na.s.pcs || []).filter((p) => p.id).sort((a, b) => String(a.name).localeCompare(String(b.name), undefined, { numeric: true }));
+  if (!pcs.length) box.append(el("span", { class: "empty" }, "Walang PC na makikita."));
+  for (const pc of pcs) {
+    const free = pc.status === "vacant", on = na.pc && na.pc.id === pc.id && na.pc._shop === pc._shop;
+    const b = el("button", { type: "button", "aria-pressed": String(!!on), title: free ? "" : pc.status === "offline" ? "Naka-off" : pc.status === "in_use" ? "May naglalaro" : "Hindi bakante" }, pc.name);
+    b.disabled = !free; b.onclick = () => { na.pc = pc; if (!na.op) naSay(""); naDraw(); };
+    box.append(b);
+  }
+}
+function openNewAcc(s) {
+  na = { s, amount: 0, pc: null, op: null, rates: null };
+  const d = naDialog();
+  for (const id of ["#naU", "#naN", "#naPh"]) d.querySelector(id).value = "";
+  naSay(s.remote ? "" : "Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", !s.remote);
+  d.querySelector("#naGo").disabled = false;
+  naDraw(); d.showModal();
+  const take = (cfg) => { if (na && na.s === s) { na.rates = (cfg.rates || []).map((r) => ({ amount: +r.amount, minutes: +r.minutes })); naDraw(); } };
+  const c = cfgCache[s.shopId] && cfgCache[s.shopId].cfg;
+  if (c) take(c);
+  else get(`${STORE}/${docUrl(s.shopId)}/config/main`).then(([r, x]) => { if (r.ok) { const cfg = fromFs({ mapValue: { fields: x.fields } }); cfgCache[s.shopId] = { cfg, ut: x.updateTime }; take(cfg); } }).catch(() => {});
+}
+async function sendNewAcc() {
+  const d = naDialog(), u = d.querySelector("#naU").value.trim(), n = d.querySelector("#naN").value.trim(), ph = d.querySelector("#naPh").value.trim();
+  if (!na.s.remote) return naSay("Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", true);
+  if (!/^[A-Za-z0-9_.]{3,20}$/.test(u)) return naSay("Username: 3 hanggang 20 letra o numero.", true);
+  if (n.length < 2) return naSay("Ilagay ang buong pangalan.", true);
+  if (ph && !/^09\d{9}$/.test(ph)) return naSay("Phone: 11 numero, nagsisimula sa 09.", true);
+  if (!na.pc) return naSay("Pumili ng PC na uupuan.", true);
+  const hub = na.pc._shop || na.s.shopId;
+  const op = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const body = { d: "approve", at: { ".sv": "timestamp" }, k: "newacc", u, n, pc: na.pc.id, ...(ph ? { ph } : {}), ...(na.amount ? { a: na.amount } : {}) };
+  d.querySelector("#naGo").disabled = true;
+  try {
+    const r = await fetch(`${RTDB}/decisions/${uid}/${hub}/${op}~money.json?auth=${encodeURIComponent(idToken)}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "rules" : "net");
+  } catch (e) {
+    d.querySelector("#naGo").disabled = false;
+    return naSay(e.message === "rules" ? "Hindi pinayagan ng cloud. I-publish ang bagong database.rules.json sa Firebase." : "Hindi naipadala. Subukan ulit.", true);
+  }
+  Object.assign(na, { op, hub, sentAt: Date.now(), u, pcName: na.pc.name });
+  naSay("Naipadala. Hinihintay ang PC…");
+  naWait();
+}
+const NA_WHY = { username_taken: "May gumagamit na ng username na ito.", station_in_use: "May naglalaro na sa PC na iyon. Pumili ng bakante.", station_not_found: "Wala na ang PC na iyon.",
+  duplicate_phone: "May account na ang phone na ito.", duplicate_name: "May account na ang pangalang ito." };
+async function naWait() {
+  if (!na || !na.op) return;
+  const d = naDialog(), m = na;
+  await loadAlive().catch(() => {});
+  const op = (alive[m.hub] || {}).op;
+  if (op && op.id === m.op) {
+    d.querySelector("#naGo").disabled = false; m.op = null;
+    if (op.ok) {
+      naSay(`✓ Nagawa si ${m.u}${op.m ? ` (+${mins(op.m)})` : ""}. Hinihintay ang password niya sa ${m.pcName} (10 minuto).`);
+      for (const id of ["#naU", "#naN", "#naPh"]) d.querySelector(id).value = "";
+      m.amount = 0; m.pc = null; naDraw(); lastStamp = ""; load().catch(() => {});
+    } else naSay("Hindi naisagawa: " + (NA_WHY[op.w] || MONEY_WHY[op.w] || op.w), true);
+    return;
+  }
+  if (Date.now() - m.sentAt > 90000) { d.querySelector("#naGo").disabled = false; naSay("Hindi pa sumasagot ang PC. Patay ba ito, o walang internet? Tingnan ang Log bago ulitin.", true); m.op = null; return; }
+  setTimeout(naWait, 3000);
 }
 // ===== (v0.9.187) The attendant's own login, from a phone (pisonet: every PC is its own Hub; this page shows them all). =====
 // No Firebase account: the phone talks to the Realtime Database only, and the PCs check everything (hub/staffcloud.py):
@@ -3351,7 +3475,7 @@ function logBlock(s, branch) {
 }
 // ----- Settings: the shop's settings and rates as the cloud has them (read only) -----
 const SETTING_LABELS = { shop_name: "Pangalan ng shop", idle_logout_minutes: "Auto-logout kapag idle (minuto)", after_session: "Pagkatapos ng session", clear_browsers: "Burahin ang browser data",
-  auto_shutdown_minutes: "Auto-shutdown (minuto)", connection_grace_seconds: "Palugit kapag nawala ang koneksyon (segundo)", internet_policy: "Kapag walang internet", custom_amount_enabled: "Ibang halaga ng customer", retention_days: "Kusang pagbura ng account (araw; 0 = naka-off)", retention_with_time: "Kasama sa pagbura ang may natitirang oras", language: "Wika / Language" };
+  auto_shutdown_minutes: "Auto-shutdown (minuto)", connection_grace_seconds: "Palugit kapag nawala ang koneksyon (segundo)", internet_policy: "Kapag walang internet", custom_amount_enabled: "Ibang halaga ng customer", retention_days: "Kusang pagbura ng account (araw; 0 = naka-off)", retention_with_time: "Kasama sa pagbura ang may natitirang oras", language: "Wika / Language", self_register: "Sariling account sa lock screen" };
 const VALUE_LABELS = { language: { tl: "Tagalog", en: "English" }, after_session: { close_apps: "Isara ang apps", restart: "I-restart ang PC" }, internet_policy: { continue: "Tuloy ang shop", walkin_only: "Walk-in lang" } };
 function toFs(v) {
   if (v === null || v === undefined) return { nullValue: null };
@@ -3371,6 +3495,7 @@ const SETTING_FIELDS = [
   ["connection_grace_seconds", "Palugit kapag nawala ang koneksyon (segundo)", "number", 30, 900],
   ["internet_policy", "Kapag walang internet", "select"],
   ["custom_amount_enabled", "Ibang halaga ng customer", "bool"],
+  ["self_register", "Puwedeng gumawa ng sariling account ang customer sa lock screen", "bool"],
   ["language", "Wika / Language", "select"],
 ];
 let cfgDraft = {}, cfgPending = {}, cfgMsg = {};
@@ -3646,7 +3771,7 @@ function settingsBlock(s, branch) {
   }
   const d = draftOf(s.shopId, c), field = (k, label, kind) => {
     const id = "cfg_" + k;
-    if (kind === "bool") { const box = el("input", { type: "checkbox", id }); box.checked = !!d.settings[k]; box.onchange = () => { d.settings[k] = box.checked; }; return el("label", { class: "cfgrow check" }, box, el("span", {}, label)); }
+    if (kind === "bool") { const box = el("input", { type: "checkbox", id }); box.checked = k === "self_register" ? d.settings[k] !== false : !!d.settings[k]; box.onchange = () => { d.settings[k] = box.checked; }; return el("label", { class: "cfgrow check" }, box, el("span", {}, label)); }
     if (kind === "select") { const sel = el("select", { id }, ...Object.entries(VALUE_LABELS[k]).map(([v, t]) => el("option", { value: v }, t))); sel.value = d.settings[k]; sel.onchange = () => { d.settings[k] = sel.value; }; return el("label", { class: "cfgrow" }, el("span", {}, label), sel); }
     const inp = el("input", { id, type: kind === "number" ? "number" : "text", value: d.settings[k] ?? "" }); inp.oninput = () => { d.settings[k] = inp.value; };
     return el("label", { class: "cfgrow" }, el("span", {}, label), inp);
