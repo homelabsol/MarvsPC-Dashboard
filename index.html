@@ -285,6 +285,12 @@
   @media (max-width:640px) { .staffrow { grid-template-columns:1fr; } .staffrow .acts { justify-content:flex-start; } }
   .raterow { display:grid; grid-template-columns:auto minmax(70px, 1fr) auto minmax(80px, 1fr) auto auto; gap:8px; align-items:center; }
   .raterow button { min-height:38px; padding:0 12px; }
+  /* (v0.9.188) cashier mode on the attendant's phone */
+  .bform { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .bform input, .bform select { width: 100%; min-height: 42px; box-sizing: border-box; }
+  .bform input:first-child, .bform input:nth-child(2) { grid-column: span 1; }
+  #bNewAcc .btn-ok { width: 100%; min-height: 44px; margin-bottom: 6px; }
+  @media (max-width: 420px) { .bform { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -363,7 +369,13 @@
     ["Username (3-20 letra o numero)", "Username (3-20 letters or numbers)"], ["Password (6 pataas)", "Password (6 or more)"],
     ["Ulitin ang password", "Repeat the password"], ["Phone number (hindi required)", "Phone number (optional)"],
     ["Pumapayag akong i-save ng shop ang phone number ko para sa account na ito.", "I agree that the shop saves my phone number for this account."],
-    ["Gumawa ng account", "Create account"], ["Walang GCash QR. Piliin ang Cash at magbayad sa bantay.", "No GCash QR. Choose Cash and pay the attendant."],
+    ["Gumawa ng account", "Create account"], ["Gumawa ng password", "Create your password"],
+    ["Bagong password (6 pataas)", "New password (6 or more)"], ["Ulitin ang password", "Repeat the password"], ["I-save at maglaro", "Save and play"],
+    ["Para kay {} ({}) · {} na naka-load", "For {} ({}) · {} loaded"], ["Para kay {} ({})", "For {} ({})"], ["Para kay {} · {} na naka-load", "For {} · {} loaded"], ["Para kay {}", "For {}"],
+    ["Mag-e-expire sa {}. Hindi ito makikita ng bantay.", "Expires in {}. The attendant cannot see it."],
+    ["Hindi magkapareho ang dalawang password.", "The two passwords do not match."], ["Naka-save ang password. Mag-load muna para makapaglaro.", "Password saved. Load first to play."],
+    ["Sa bantay ang paggawa ng account. Tawagin ang bantay.", "The attendant makes accounts. Please call the attendant."],
+    ["Wala nang hinihintay na password dito. Tawagin ang bantay para ipadala ulit.", "No password is waiting here any more. Ask the attendant to send it again."], ["Walang GCash QR. Piliin ang Cash at magbayad sa bantay.", "No GCash QR. Choose Cash and pay the attendant."],
     ["Ilagay ang username mo. Ipapadala ang request sa bantay, at siya ang mag-a-approve. Pagkatapos, ikaw mismo ang pipili ng bagong password dito sa PC na ito.",
      "Enter your username. The request goes to the attendant, who approves it. Then you choose your new password here on this PC."],
     ["Humingi ng reset", "Ask for a reset"], ["Naipadala na ang request", "The request was sent"],
@@ -1736,6 +1748,26 @@
   ["Na-logout ang bantay sa cloud dashboard", "The attendant was logged out of the cloud dashboard"],
   ["Login sa cloud", "Cloud login"], ["Puwedeng mag-login sa cloud dashboard (phone)", "May log in on the cloud dashboard (phone)"],
   ["Auto-logout kapag walang galaw", "Auto-logout when idle"], ["{} minuto", "{} minutes"],
+  // (v0.9.188) cashier mode
+  ["Paggawa ng account", "Making accounts"], ["Gumawa ng account (cashier mode)", "Create accounts (cashier mode)"],
+  ["Cashier mode: ang bantay ang gagawa ng username sa admin page, at ang customer ang maglalagay ng sariling password sa PC na uupuan niya. Hindi makikita ng bantay ang password.",
+   "Cashier mode: the attendant makes the username on the admin page, and the customer types their own password on the PC they will use. The attendant never sees the password."],
+  ["Puwedeng gumawa ng sariling account ang customer sa lock screen", "Customers may make their own account on the lock screen"],
+  ["Kapag naka-off, mawawala ang \"Bagong account\" sa lock screen. Sa bantay na lang gagawa.", "When off, \"New account\" disappears from the lock screen. Only the attendant makes accounts."],
+  ["Mga bantay na puwedeng gumawa ng account", "Attendants who may create accounts"],
+  ["Laging puwede ang owner. Ito rin ang \"Gumawa ng account\" sa Pahintulot ng bawat bantay.", "The owner always may. This is also \"Create account\" in each attendant's Permissions."],
+  ["Wala pang bantay.", "No attendants yet."], ["Gumawa ng account", "Create account"],
+  ["Ang customer ang maglalagay ng password sa PC na pipiliin mo.", "The customer types the password on the PC you choose."],
+  ["Buong pangalan", "Full name"], ["Phone (opsyonal)", "Phone (optional)"], ["Unang load (cash)", "First load (cash)"], ["Wala", "None"],
+  ["PC na uupuan", "PC to use"], ["Gumawa at ipadala sa PC", "Create and send to the PC"], ["may gamit", "in use"], ["maint.", "maint."],
+  ["May gumagamit na nito.", "Already taken."], ["Puwede ito.", "Available."], ["Pumili ng PC na uupuan.", "Choose the PC to use."],
+  ["Naipadala sa {}. Ilalagay ni {} ang password doon (10 minuto).", "Sent to {}. {} will set the password there (10 minutes)."],
+  ["Gumawa ng account na {} (cashier mode); hinihintay ang password sa {}", "Created the account {} (cashier mode); waiting for the password on {}"],
+  ["Ipinadala ulit sa {} ang paggawa ng password ni {}", "Sent the password setup of {} to {} again"],
+  ["Inilagay ni {} ang sariling password sa {}", "{} set their own password on {}"],
+  ["Sa bantay ang paggawa ng account. Tawagin ang bantay.", "The attendant makes accounts. Please call the attendant."],
+  ["May naglalaro sa {}. Pumili ng bakanteng PC.", "Someone is playing on {}. Choose a free PC."],
+  ["May password na ang account na ito. Gamitin ang reset ng password kung nakalimutan.", "This account already has a password. Use the password reset if it was forgotten."],
 ];
   if (window.I18N) window.I18N.add(PAIRS);
 })();
@@ -2010,6 +2042,14 @@ I18N.add([
   ["🔒 Hindi kailanman maibibigay sa bantay: Settings, Rates, Lisensya, Backup, Mga bantay at admin password. Ipinapatupad ito ng Rules ng Firebase at sinusuri ulit ng PC.",
    "🔒 Never given to an attendant: Settings, Rates, License, Backup, Attendants and the admin password. The Firebase Rules enforce it and the PC checks again."],
   ["Mga bahagi", "Parts"], ["Mga account", "Accounts"],
+  // (v0.9.188) cashier mode on the attendant's phone
+  ["Gumawa ng account (cashier mode)", "Create accounts (cashier mode)"], ["Gumawa ng account", "Create account"],
+  ["Ang customer ang maglalagay ng password sa PC na pipiliin mo.", "The customer types the password on the PC you choose."],
+  ["Username", "Username"], ["Buong pangalan", "Full name"], ["Phone (opsyonal)", "Phone (optional)"], ["Walang load", "No load"], ["₱{} cash", "₱{} cash"],
+  ["PC na uupuan", "PC to use"], ["Walang bakanteng PC", "No free PC"], ["Gumawa at ipadala sa PC", "Create and send to the PC"],
+  ["Username: 3 hanggang 20 letra o numero.", "Username: 3 to 20 letters or numbers."], ["Ilagay ang buong pangalan.", "Enter the full name."],
+  ["Pumili ng PC na uupuan.", "Choose the PC to use."],
+  ["✓ Naipadala sa {}. Ilalagay ni {} ang password doon (10 minuto).", "✓ Sent to {}. {} will set the password there (10 minutes)."],
 ]);
 
 </script>
@@ -2937,7 +2977,7 @@ async function bLoad() {
 const bParts = () => Object.entries((B.data && B.data.h) || {}).map(([hub, v]) => ({ hub, ...v }));
 const bCan = (...k) => { const p = (B.data && B.data.me && B.data.me.p) || []; return k.some((x) => p.includes(x)); };
 function bNav() {
-  const items = [["req", "Request"], ...(bCan("players_view", "cash_load", "deduct_load") ? [["acc", "Account"]] : []), ["pcs", "Mga PC"]];
+  const items = [["req", "Request"], ...(bCan("players_view", "cash_load", "deduct_load", "create_player") ? [["acc", "Account"]] : []), ["pcs", "Mga PC"]];
   $("#bNav").replaceChildren(...items.map(([k, t]) => { const a = el("a", { href: "#", ...(B.view === k ? { "aria-current": "page" } : {}) }, t); a.onclick = (e) => { e.preventDefault(); B.view = k; bDraw(); }; return a; }));
 }
 async function bDo(key, body, okText) {
@@ -3014,6 +3054,7 @@ function bAccounts(parts) {
     const go = el("button", { type: "button", class: "btn-ok", id: "bMoneyGo" }, "Load / Bawas"); go.onclick = () => { if (u.value.trim()) openMoneyB(u.value.trim(), undefined); };
     out.push(el("section", { class: "bcard" }, el("h2", {}, "Load / Bawas"), el("div", { class: "toolbar", style: "display:grid;grid-template-columns:1fr auto;gap:8px" }, u, go)));
   }
+  if (bCan("create_player")) out.push(bNewAcc(parts));                  // v0.9.188: cashier mode from the phone
   if (bCan("players_view")) {
     const acc = (parts.find((p) => p.acc) || {}).acc || [];
     out.push(el("section", { class: "bcard" }, el("h2", {}, "Mga account"), acc.length ? el("div", {}, ...acc.map((a) => {
@@ -3023,6 +3064,44 @@ function bAccounts(parts) {
     })) : el("p", { class: "empty", style: "margin:0" }, "Wala pang account.")));
   }
   return out;
+}
+function bNewAcc(parts) {
+  const pcs = parts.flatMap((p) => (p.pc || []).filter((x) => x.i && x.s === "vacant").map((x) => ({ ...x, hub: p.hub })))
+    .sort((a, b) => String(a.n).localeCompare(String(b.n), undefined, { numeric: true }));
+  const f = (id, ph, max, mode) => el("input", { id, placeholder: ph, maxlength: max, autocomplete: "off", ...(mode ? { inputmode: mode } : {}) });
+  const u = f("bNaUser", "Username", "20"), n = f("bNaName", "Buong pangalan", "60"), ph = f("bNaPhone", "Phone (opsyonal)", "11", "numeric");
+  const amt = el("select", { id: "bNaAmt", "aria-label": "Unang load" }, el("option", { value: "0" }, "Walang load"),
+    ...(bCan("cash_load") ? MONEY_PRESETS.filter((a) => a >= 5).map((a) => el("option", { value: String(a) }, `₱${a} cash`)) : []));
+  const pc = el("select", { id: "bNaPc", "aria-label": "PC na uupuan" }, el("option", { value: "" }, pcs.length ? "PC na uupuan" : "Walang bakanteng PC"),
+    ...pcs.map((x) => el("option", { value: x.i, "data-hub": x.hub }, x.n)));
+  const msg = el("p", { class: "m", id: "bNaMsg", style: "margin:0;font-size:13px;min-height:18px" });
+  const go = el("button", { type: "button", class: "btn-ok", id: "bNaGo" }, "Gumawa at ipadala sa PC");
+  const say = (t, bad) => { msg.textContent = t; msg.style.color = bad ? "#b91c1c" : "var(--muted)"; };
+  go.onclick = async () => {
+    const user = u.value.trim(), opt = pc.selectedOptions[0];
+    if (!/^[A-Za-z0-9_.]{3,20}$/.test(user)) return say("Username: 3 hanggang 20 letra o numero.", true);
+    if (n.value.trim().length < 2) return say("Ilagay ang buong pangalan.", true);
+    if (!pc.value) return say("Pumili ng PC na uupuan.", true);
+    go.disabled = true; say("Naipadala. Hinihintay ang PC…");
+    try {
+      const id = await bSend({ k: "newacc", u: user, n: n.value.trim(), ...(ph.value.trim() ? { ph: ph.value.trim() } : {}),
+                               ...(+amt.value ? { a: +amt.value } : {}), pc: pc.value, hub: opt.dataset.hub });
+      for (let i = 0; i < 40; i++) {
+        await sleep(1500);
+        const res = await fetch(`${RTDB}/bq/${B.sess}/res/${id}.json`).then((y) => (y.ok ? y.json() : null)).catch(() => null);
+        if (!res) continue;
+        go.disabled = false;
+        if (res.ok) { say(`✓ Naipadala sa ${res.pc}. Ilalagay ni ${user} ang password doon (10 minuto).`); u.value = ""; n.value = ""; ph.value = ""; amt.value = "0"; }
+        else say("Hindi naisagawa: " + (res.x || MONEY_WHY[res.w] || res.w), true);
+        return;
+      }
+      say("Hindi pa sumasagot ang PC. Patay ba ito, o walang internet?", true);
+    } catch (e) { say("Hindi naipadala. Subukan ulit.", true); }
+    go.disabled = false;
+  };
+  return el("section", { class: "bcard", id: "bNewAcc" }, el("h2", {}, "Gumawa ng account"),
+    el("p", { class: "m", style: "margin:0 0 8px;color:var(--muted);font-size:13px" }, "Ang customer ang maglalagay ng password sa PC na pipiliin mo."),
+    el("div", { class: "bform" }, u, n, ph, amt, pc), go, msg);
 }
 function openMoneyB(user, m) {
   const me = B.data.me, kinds = [...(bCan("cash_load") ? ["load"] : []), ...(bCan("deduct_load") ? ["deduct"] : [])];
@@ -3657,7 +3736,7 @@ async function saveAnn(s) {
 const STAFF_PERMS = [
   ["PC at session", [["walkin_cash", "Walk-in (Cash)"], ["walkin_gcash", "Walk-in (GCash)"], ["add_time", "Dagdag oras"], ["force_logout", "Force logout"], ["maintenance", "Maintenance on/off"], ["rename_pc", "Palitan ang pangalan ng PC"], ["approve_pc", "Tanggapin ang bagong PC"], ["send_message", "Magpadala ng mensahe"]]],
   ["Load at request", [["cash_load", "Load sa account"], ["deduct_load", "Bawas sa account"], ["approve_request", "Aprubahan ang request"], ["reject_request", "Reject ng request"]]],
-  ["Customer accounts", [["players_view", "Tingnan ang listahan"], ["players_history", "Tingnan ang history"], ["approve_reset", "Aprubahan ang reset ng password"], ["points_adjust", "Dagdag o bawas na points"], ["delete_player", "Burahin ang account"], ["delete_zero_only", "Kapag ₱0 at 0 minuto lang"], ["keep_player", "Panatilihin ang account na mabubura"]]],
+  ["Customer accounts", [["players_view", "Tingnan ang listahan"], ["players_history", "Tingnan ang history"], ["approve_reset", "Aprubahan ang reset ng password"], ["points_adjust", "Dagdag o bawas na points"], ["delete_player", "Burahin ang account"], ["delete_zero_only", "Kapag ₱0 at 0 minuto lang"], ["keep_player", "Panatilihin ang account na mabubura"], ["create_player", "Gumawa ng account (cashier mode)"]]],
   ["Pagkain", [["food_accept", "Tanggapin ang bayad"], ["food_deliver", "Naihatid na"], ["food_reject", "Tanggihan ang order"], ["food_menu", "Baguhin ang menu at presyo"]]],
   ["Remote", [["remote_view", "Tingnan ang screen"], ["remote_control", "May kontrol (mouse at keyboard)"]]],
   ["Ulat", [["own_sales", "Sariling benta ngayong araw"], ["sales_report", "Sales Report ng buong shop"], ["report_export", "I-print o CSV"], ["view_log", "Log"]]],
