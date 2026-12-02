@@ -288,7 +288,7 @@
   /* (v0.9.188) cashier mode on the attendant's phone */
   .bform { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
   .bform input, .bform select { width: 100%; min-height: 42px; box-sizing: border-box; }
-  .bform input:first-child, .bform input:nth-child(2) { grid-column: span 1; }
+  .bform input:first-child { grid-column: 1 / -1; }
   #bNewAcc .btn-ok { width: 100%; min-height: 44px; margin-bottom: 6px; }
   @media (max-width: 420px) { .bform { grid-template-columns: 1fr; } }
   /* (v0.9.189) cashier mode from the owner's dashboard */
@@ -296,10 +296,8 @@
   #naDlg .nafield { display: flex; flex-direction: column; gap: 5px; margin: 10px 0 0; font-size: 13px; font-weight: 600; }
   #naDlg .nafield input { width: 100%; min-height: 40px; box-sizing: border-box; font-weight: 400; }
   #naDlg .natwo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
-  #naDlg .napcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; max-height: 190px; overflow: auto; }
-  #naDlg .napcs button { min-height: 38px; font-weight: 600; }
-  #naDlg .napcs button[aria-pressed="true"] { background: var(--ink, #0f1a2e); color: #fff; border-color: var(--ink, #0f1a2e); }
-  #naDlg .napcs button:disabled { opacity: .4; cursor: not-allowed; }
+  #naDlg .naother { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; margin: 8px 0 0; font-size: 13px; font-weight: 600; }
+  #naDlg .naother input { min-height: 40px; width: 100%; box-sizing: border-box; font-weight: 400; }
   #naDlg .presets { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; } #naDlg .presets button { min-height: 40px; padding: 0; }
   #naDlg .presets button[aria-pressed="true"] { background: #fff4d6; border-color: var(--gold, #f5b82e); font-weight: 700; }
   #naDlg .quote { margin: 6px 0 0; font-weight: 600; min-height: 20px; }
@@ -1783,6 +1781,18 @@
   ["Inilagay ni {} ang sariling password sa {}", "{} set their own password on {}"],
   ["Sa bantay ang paggawa ng account. Tawagin ang bantay.", "The attendant makes accounts. Please call the attendant."],
   ["May naglalaro sa {}. Pumili ng bakanteng PC.", "Someone is playing on {}. Choose a free PC."],
+  ["Gumawa ng account na {} mula sa cloud dashboard", "Created the account {} from the cloud dashboard"],
+  // (v0.9.191) the password at the counter
+  ["Cashier mode: sa counter gagawin ng bantay ang account (username, password at load) sa Customer accounts → Gumawa ng account. Magla-login ang customer sa kahit anong bakanteng PC, at doon pa lang magsisimula ang oras.",
+   "Cashier mode: the attendant makes the account at the counter (username, password and load) in Customer accounts → Create account. The customer logs in on any free PC, and the time starts only there."],
+  ["Makakapag-login ang customer sa kahit anong bakanteng PC. Doon pa lang magsisimula ang oras.", "The customer can log in on any free PC. The time starts only there."],
+  ["Password", "Password"], ["6 pataas", "6 or more"], ["Ulitin ang password", "Repeat the password"], ["Ibang halaga (₱)", "Other amount (₱)"], ["Halimbawa: 15", "Example: 15"],
+  ["3 hanggang 20 letra o numero, walang space.", "3 to 20 letters or numbers, no spaces."], ["Username: 3 hanggang 20 letra o numero, walang space.", "Username: 3 to 20 letters or numbers, no spaces."],
+  ["Ilagay ang buong pangalan.", "Enter the full name."], ["Password: 6 pataas.", "Password: 6 or more."], ["Hindi magkapareho ang dalawang password.", "The two passwords do not match."],
+  ["₱{} = {} (Cash, pasok sa Benta)", "₱{} = {} (Cash, counted in Sales)"],
+  ["Nagawa si {} (+{}). Puwede na siyang mag-login sa kahit anong bakanteng PC.", "{} was created (+{}). They can log in on any free PC now."],
+  ["Nagawa si {}. Puwede na siyang mag-login sa kahit anong bakanteng PC.", "{} was created. They can log in on any free PC now."],
+  ["Gumawa ng account na {} sa counter", "Created the account {} at the counter"], ["Ilagay ang password.", "Enter the password."],
   ["May password na ang account na ito. Gamitin ang reset ng password kung nakalimutan.", "This account already has a password. Use the password reset if it was forgotten."],
 ];
   if (window.I18N) window.I18N.add(PAIRS);
@@ -2078,6 +2088,16 @@ I18N.add([
   ["May account na ang pangalang ito.", "This name already has an account."],
   ["Puwedeng gumawa ng sariling account ang customer sa lock screen", "Customers may make their own account on the lock screen"],
   ["Sariling account sa lock screen", "Own account on the lock screen"],
+  // (v0.9.190) the password is typed on the dashboard
+  ["Makakapag-login agad ang customer sa kahit anong PC ng shop.", "The customer can log in at once on any PC of the shop."],
+  ["Password", "Password"], ["6 pataas", "6 or more"], ["Password (6 pataas)", "Password (6 or more)"], ["Ulitin ang password", "Repeat the password"],
+  ["Ibang halaga (₱)", "Other amount (₱)"], ["Halimbawa: 15", "Example: 15"], ["Walang load. Puwedeng mag-load mamaya.", "No load. You can load later."],
+  ["Username: 3 hanggang 20 letra o numero, walang space.", "Username: 3 to 20 letters or numbers, no spaces."], ["Password: 6 pataas.", "Password: 6 or more."],
+  ["Hindi magkapareho ang dalawang password.", "The two passwords do not match."], ["Halaga: ₱1 hanggang ₱10,000.", "Amount: ₱1 to ₱10,000."],
+  ["✓ Nagawa si {} (+{}). Puwede na siyang mag-login sa kahit anong PC.", "✓ {} was created (+{}). They can log in on any PC now."],
+  ["✓ Nagawa si {}. Puwede na siyang mag-login sa kahit anong PC.", "✓ {} was created. They can log in on any PC now."],
+  ["Mali ang username.", "Invalid username."], ["Nakalaan sa walk-in ang username na iyan.", "That username is reserved for walk-ins."],
+  ["Walang naka-on na PC ng shop ngayon.", "No PC of the shop is on now."], ["Gumawa ng account na {} mula sa cloud dashboard", "Created the account {} from the cloud dashboard"],
 ]);
 
 </script>
@@ -2939,84 +2959,86 @@ async function moneyWait() {
   if (Date.now() - m.sentAt > 90000) { d.querySelector("#moneyGo").disabled = false; moneySay("Hindi pa sumasagot ang PC. Patay ba ito, o walang internet? Tingnan ang Log bago ulitin.", true); m.op = null; return; }
   setTimeout(moneyWait, 3000);
 }
-// ----- (v0.9.189) Cashier mode from the owner's dashboard: the account is made by the Hub of the chosen PC (decisions/<uid>/<hub>/
-// <op>~money, k "newacc"), and the customer types the password on that PC. Same gate as Load / Bawas. The answer comes in the alive op.
+// ----- (v0.9.190) A new account from the owner's dashboard (pisonet): the owner types the password too, so the customer logs in on
+// any PC at once (user, Dec 2, 2026). The note goes to ONE live Hub of the shop (decisions/<uid>/<hub>/<op>~money, k "newacc", p);
+// that Hub makes it and deletes the note. Same gate as Load / Bawas ("Approve mula sa phone" + limits). The answer: the alive op.
 let na = null;
 function naDialog() {
   let d = document.getElementById("naDlg");
   if (d) return d;
-  const inp = (id, ph, max, mode) => el("input", { id, placeholder: ph, maxlength: max, autocomplete: "off", spellcheck: "false", ...(mode ? { inputmode: mode } : {}) });
+  const inp = (id, ph, max, extra) => el("input", { id, placeholder: ph, maxlength: max, autocomplete: "off", spellcheck: "false", ...(extra || {}) });
+  const field = (label, input) => el("label", { class: "nafield" }, el("span", {}, label), input);
   d = el("dialog", { id: "naDlg", "aria-labelledby": "naTitle" },
     el("h3", { id: "naTitle" }, "Gumawa ng account"),
-    el("p", { class: "empty", style: "margin:0" }, "Ang customer ang maglalagay ng password sa PC na pipiliin mo."),
-    el("label", { class: "nafield" }, el("span", {}, "Username"), inp("naU", "3 hanggang 20 letra o numero", "20")),
-    el("div", { class: "natwo" }, el("label", { class: "nafield" }, el("span", {}, "Buong pangalan"), inp("naN", "", "60")),
-      el("label", { class: "nafield" }, el("span", {}, "Phone (opsyonal)"), inp("naPh", "09XXXXXXXXX", "11", "numeric"))),
+    el("p", { class: "empty", style: "margin:0" }, "Makakapag-login agad ang customer sa kahit anong PC ng shop."),
+    field("Username", inp("naU", "3 hanggang 20 letra o numero", "20")),
+    el("div", { class: "natwo" }, field("Buong pangalan", inp("naN", "", "60")), field("Phone (opsyonal)", inp("naPh", "09XXXXXXXXX", "11", { inputmode: "numeric" }))),
+    el("div", { class: "natwo" }, field("Password", inp("naP", "6 pataas", "64", { type: "password", autocomplete: "new-password" })),
+      field("Ulitin ang password", inp("naP2", "", "64", { type: "password", autocomplete: "new-password" }))),
     el("div", { class: "nafield" }, el("span", {}, "Unang load (cash)"),
       el("div", { class: "presets", id: "naAmt" }, ...[0, ...MONEY_PRESETS].map((a) => el("button", { type: "button", "data-a": String(a), "aria-pressed": String(a === 0) }, a ? `₱${a}` : "Wala")))),
-    el("p", { class: "quote", id: "naQuote", style: "margin:0" }),
-    el("div", { class: "nafield" }, el("span", {}, "PC na uupuan"), el("div", { class: "napcs", id: "naPcs" })),
+    el("label", { class: "naother" }, el("span", {}, "Ibang halaga (₱)"), el("input", { type: "number", id: "naOther", min: "1", max: "10000", inputmode: "numeric", placeholder: "Halimbawa: 15" })),
+    el("p", { class: "quote", id: "naQuote" }),
     el("p", { class: "notice", id: "naNote", style: "display:none" }),
-    el("div", { class: "acts" }, el("button", { type: "button", id: "naClose" }, "Isara"), el("button", { type: "button", class: "btn-ok", id: "naGo" }, "Gumawa at ipadala sa PC")));
+    el("div", { class: "acts" }, el("button", { type: "button", id: "naClose" }, "Isara"), el("button", { type: "button", class: "btn-ok", id: "naGo" }, "Gumawa ng account")));
   document.body.append(d);
   d.querySelector("#naClose").onclick = () => { na = null; d.close(); };
-  d.querySelectorAll("#naAmt button").forEach((b) => { b.onclick = () => { na.amount = +b.dataset.a; naDraw(); }; });
+  d.querySelectorAll("#naAmt button").forEach((b) => { b.onclick = () => { na.amount = +b.dataset.a; d.querySelector("#naOther").value = ""; naDraw(); }; });
+  d.querySelector("#naOther").oninput = (e) => { na.amount = parseInt(e.target.value, 10) || 0; naDraw(); };
+  d.querySelectorAll("#naU, #naN, #naPh, #naP, #naP2").forEach((i) => { i.addEventListener("input", () => { if (!na || !na.op) naSay(""); }); });
   d.querySelector("#naGo").onclick = sendNewAcc;
-  d.querySelectorAll("#naU, #naN, #naPh").forEach((i) => { i.oninput = () => { if (!na || !na.op) naSay(""); }; });
   return d;
 }
 function naSay(t, bad) { const n = naDialog().querySelector("#naNote"); n.textContent = t; n.className = "notice" + (bad ? " warn" : ""); n.style.display = t ? "" : "none"; }
 function naDraw() {
-  const d = naDialog();
-  d.querySelectorAll("#naAmt button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.a === na.amount)));
+  const d = naDialog(), other = !!d.querySelector("#naOther").value;
+  d.querySelectorAll("#naAmt button").forEach((b) => b.setAttribute("aria-pressed", String(!other && +b.dataset.a === na.amount)));
   const mm = na.rates && na.amount ? bestMinutes(na.rates, na.amount) : null;
-  d.querySelector("#naQuote").textContent = !na.amount ? "" : mm == null ? `₱${na.amount}` : `₱${na.amount} = ${mins(mm)} (Cash, pasok sa Benta)`;
-  const box = d.querySelector("#naPcs"); box.replaceChildren();
-  const pcs = (na.s.pcs || []).filter((p) => p.id).sort((a, b) => String(a.name).localeCompare(String(b.name), undefined, { numeric: true }));
-  if (!pcs.length) box.append(el("span", { class: "empty" }, "Walang PC na makikita."));
-  for (const pc of pcs) {
-    const free = pc.status === "vacant", on = na.pc && na.pc.id === pc.id && na.pc._shop === pc._shop;
-    const b = el("button", { type: "button", "aria-pressed": String(!!on), title: free ? "" : pc.status === "offline" ? "Naka-off" : pc.status === "in_use" ? "May naglalaro" : "Hindi bakante" }, pc.name);
-    b.disabled = !free; b.onclick = () => { na.pc = pc; if (!na.op) naSay(""); naDraw(); };
-    box.append(b);
-  }
+  d.querySelector("#naQuote").textContent = !na.amount ? "Walang load. Puwedeng mag-load mamaya."
+    : mm == null ? (na.rates ? `Hindi mabubuo ang ₱${na.amount} mula sa mga rate ng shop.` : `₱${na.amount}`) : `₱${na.amount} = ${mins(mm)} (Cash, pasok sa Benta)`;
 }
 function openNewAcc(s) {
-  na = { s, amount: 0, pc: null, op: null, rates: null };
+  na = { s, amount: 0, op: null, rates: null };
   const d = naDialog();
-  for (const id of ["#naU", "#naN", "#naPh"]) d.querySelector(id).value = "";
+  for (const id of ["#naU", "#naN", "#naPh", "#naP", "#naP2", "#naOther"]) d.querySelector(id).value = "";
   naSay(s.remote ? "" : "Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", !s.remote);
   d.querySelector("#naGo").disabled = false;
-  naDraw(); d.showModal();
-  const take = (cfg) => { if (na && na.s === s) { na.rates = (cfg.rates || []).map((r) => ({ amount: +r.amount, minutes: +r.minutes })); naDraw(); } };
+  naDraw(); d.showModal(); d.querySelector("#naU").focus();
+  const take = (cfg) => { if (na && na.s === s) { na.rates = (cfg.rates || []).map((r) => ({ amount: +r.amount, minutes: +r.minutes })); na.maxPhp = (cfg.switches || {}).maxPhp; naDraw(); } };
   const c = cfgCache[s.shopId] && cfgCache[s.shopId].cfg;
   if (c) take(c);
   else get(`${STORE}/${docUrl(s.shopId)}/config/main`).then(([r, x]) => { if (r.ok) { const cfg = fromFs({ mapValue: { fields: x.fields } }); cfgCache[s.shopId] = { cfg, ut: x.updateTime }; take(cfg); } }).catch(() => {});
 }
 async function sendNewAcc() {
-  const d = naDialog(), u = d.querySelector("#naU").value.trim(), n = d.querySelector("#naN").value.trim(), ph = d.querySelector("#naPh").value.trim();
+  const d = naDialog(), v = (id) => d.querySelector(id).value;
+  const u = v("#naU").trim(), n = v("#naN").trim(), ph = v("#naPh").trim(), pw = v("#naP"), a = na.amount;
   if (!na.s.remote) return naSay("Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", true);
-  if (!/^[A-Za-z0-9_.]{3,20}$/.test(u)) return naSay("Username: 3 hanggang 20 letra o numero.", true);
+  if (!/^[A-Za-z0-9_.]{3,20}$/.test(u)) return naSay("Username: 3 hanggang 20 letra o numero, walang space.", true);
   if (n.length < 2) return naSay("Ilagay ang buong pangalan.", true);
   if (ph && !/^09\d{9}$/.test(ph)) return naSay("Phone: 11 numero, nagsisimula sa 09.", true);
-  if (!na.pc) return naSay("Pumili ng PC na uupuan.", true);
-  const hub = na.pc._shop || na.s.shopId;
+  if (pw.length < 6) return naSay("Password: 6 pataas.", true);
+  if (pw !== v("#naP2")) return naSay("Hindi magkapareho ang dalawang password.", true);
+  if (a && !(a >= 1 && a <= 10000)) return naSay("Halaga: ₱1 hanggang ₱10,000.", true);
+  if (a && na.maxPhp && a > na.maxPhp) return naSay(`Hanggang ₱${na.maxPhp} lang bawat isa (limit ng Approve mula sa phone).`, true);
+  if (a && na.rates && bestMinutes(na.rates, a) == null) return naSay(`Hindi mabubuo ang ₱${a} mula sa mga rate ng shop.`, true);
+  const hub = (na.s.members || [na.s]).find((x) => hubState(x).ok);   // one live PC of the shop does it
+  if (!hub) return naSay("Walang naka-on na PC ng shop ngayon. Subukan kapag may naka-on na.", true);
   const op = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-  const body = { d: "approve", at: { ".sv": "timestamp" }, k: "newacc", u, n, pc: na.pc.id, ...(ph ? { ph } : {}), ...(na.amount ? { a: na.amount } : {}) };
+  const body = { d: "approve", at: { ".sv": "timestamp" }, k: "newacc", u, n, p: pw, ...(ph ? { ph } : {}), ...(a ? { a } : {}) };
   d.querySelector("#naGo").disabled = true;
   try {
-    const r = await fetch(`${RTDB}/decisions/${uid}/${hub}/${op}~money.json?auth=${encodeURIComponent(idToken)}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const r = await fetch(`${RTDB}/decisions/${uid}/${hub.shopId}/${op}~money.json?auth=${encodeURIComponent(idToken)}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "rules" : "net");
   } catch (e) {
     d.querySelector("#naGo").disabled = false;
     return naSay(e.message === "rules" ? "Hindi pinayagan ng cloud. I-publish ang bagong database.rules.json sa Firebase." : "Hindi naipadala. Subukan ulit.", true);
   }
-  Object.assign(na, { op, hub, sentAt: Date.now(), u, pcName: na.pc.name });
+  Object.assign(na, { op, hub: hub.shopId, sentAt: Date.now(), u });
   naSay("Naipadala. Hinihintay ang PC…");
   naWait();
 }
-const NA_WHY = { username_taken: "May gumagamit na ng username na ito.", station_in_use: "May naglalaro na sa PC na iyon. Pumili ng bakante.", station_not_found: "Wala na ang PC na iyon.",
-  duplicate_phone: "May account na ang phone na ito.", duplicate_name: "May account na ang pangalang ito." };
+const NA_WHY = { username_taken: "May gumagamit na ng username na ito.", duplicate_phone: "May account na ang phone na ito.", duplicate_name: "May account na ang pangalang ito.",
+  invalid_password: "Password: 6 pataas.", invalid_username: "Mali ang username.", invalid_phone: "Phone: 11 numero, nagsisimula sa 09.", reserved_username: "Nakalaan sa walk-in ang username na iyan." };
 async function naWait() {
   if (!na || !na.op) return;
   const d = naDialog(), m = na;
@@ -3025,9 +3047,9 @@ async function naWait() {
   if (op && op.id === m.op) {
     d.querySelector("#naGo").disabled = false; m.op = null;
     if (op.ok) {
-      naSay(`✓ Nagawa si ${m.u}${op.m ? ` (+${mins(op.m)})` : ""}. Hinihintay ang password niya sa ${m.pcName} (10 minuto).`);
-      for (const id of ["#naU", "#naN", "#naPh"]) d.querySelector(id).value = "";
-      m.amount = 0; m.pc = null; naDraw(); lastStamp = ""; load().catch(() => {});
+      naSay(`✓ Nagawa si ${m.u}${op.m ? ` (+${mins(op.m)})` : ""}. Puwede na siyang mag-login sa kahit anong PC.`);
+      for (const id of ["#naU", "#naN", "#naPh", "#naP", "#naP2", "#naOther"]) d.querySelector(id).value = "";
+      m.amount = 0; naDraw(); lastStamp = ""; load().catch(() => {});
     } else naSay("Hindi naisagawa: " + (NA_WHY[op.w] || MONEY_WHY[op.w] || op.w), true);
     return;
   }
@@ -3189,34 +3211,39 @@ function bAccounts(parts) {
   }
   return out;
 }
-function bNewAcc(parts) {
-  const pcs = parts.flatMap((p) => (p.pc || []).filter((x) => x.i && x.s === "vacant").map((x) => ({ ...x, hub: p.hub })))
-    .sort((a, b) => String(a.n).localeCompare(String(b.n), undefined, { numeric: true }));
-  const f = (id, ph, max, mode) => el("input", { id, placeholder: ph, maxlength: max, autocomplete: "off", ...(mode ? { inputmode: mode } : {}) });
-  const u = f("bNaUser", "Username", "20"), n = f("bNaName", "Buong pangalan", "60"), ph = f("bNaPhone", "Phone (opsyonal)", "11", "numeric");
+function bNewAcc(parts) {                    // (v0.9.190) the password is typed here too: the customer logs in on any PC at once
+  const hubOf = (parts.find((p) => p.hub) || {}).hub;
+  const f = (id, ph, max, extra) => el("input", { id, placeholder: ph, maxlength: max, autocomplete: "off", spellcheck: "false", ...(extra || {}) });
+  const u = f("bNaUser", "Username", "20"), n = f("bNaName", "Buong pangalan", "60"), ph = f("bNaPhone", "Phone (opsyonal)", "11", { inputmode: "numeric" });
+  const pw = f("bNaPw", "Password (6 pataas)", "64", { type: "password", autocomplete: "new-password" }), pw2 = f("bNaPw2", "Ulitin ang password", "64", { type: "password", autocomplete: "new-password" });
   const amt = el("select", { id: "bNaAmt", "aria-label": "Unang load" }, el("option", { value: "0" }, "Walang load"),
-    ...(bCan("cash_load") ? MONEY_PRESETS.filter((a) => a >= 5).map((a) => el("option", { value: String(a) }, `₱${a} cash`)) : []));
-  const pc = el("select", { id: "bNaPc", "aria-label": "PC na uupuan" }, el("option", { value: "" }, pcs.length ? "PC na uupuan" : "Walang bakanteng PC"),
-    ...pcs.map((x) => el("option", { value: x.i, "data-hub": x.hub }, x.n)));
+    ...(bCan("cash_load") ? MONEY_PRESETS.map((a) => el("option", { value: String(a) }, `₱${a} cash`)) : []));
+  const other = el("input", { id: "bNaOther", type: "number", min: "1", max: "10000", inputmode: "numeric", placeholder: "Ibang halaga (₱)" });
+  if (!bCan("cash_load")) other.hidden = true;
+  other.oninput = () => { if (other.value) amt.value = "0"; };
+  amt.onchange = () => { if (+amt.value) other.value = ""; };
   const msg = el("p", { class: "m", id: "bNaMsg", style: "margin:0;font-size:13px;min-height:18px" });
-  const go = el("button", { type: "button", class: "btn-ok", id: "bNaGo" }, "Gumawa at ipadala sa PC");
+  const go = el("button", { type: "button", class: "btn-ok", id: "bNaGo" }, "Gumawa ng account");
   const say = (t, bad) => { msg.textContent = t; msg.style.color = bad ? "#b91c1c" : "var(--muted)"; };
   go.onclick = async () => {
-    const user = u.value.trim(), opt = pc.selectedOptions[0];
-    if (!/^[A-Za-z0-9_.]{3,20}$/.test(user)) return say("Username: 3 hanggang 20 letra o numero.", true);
+    const user = u.value.trim(), a = parseInt(other.value, 10) || +amt.value || 0;
+    if (!/^[A-Za-z0-9_.]{3,20}$/.test(user)) return say("Username: 3 hanggang 20 letra o numero, walang space.", true);
     if (n.value.trim().length < 2) return say("Ilagay ang buong pangalan.", true);
-    if (!pc.value) return say("Pumili ng PC na uupuan.", true);
+    if (ph.value.trim() && !/^09\d{9}$/.test(ph.value.trim())) return say("Phone: 11 numero, nagsisimula sa 09.", true);
+    if (pw.value.length < 6) return say("Password: 6 pataas.", true);
+    if (pw.value !== pw2.value) return say("Hindi magkapareho ang dalawang password.", true);
+    if (a && !(a >= 1 && a <= 10000)) return say("Halaga: ₱1 hanggang ₱10,000.", true);
+    if (!hubOf) return say("Walang naka-on na PC ng shop ngayon.", true);
     go.disabled = true; say("Naipadala. Hinihintay ang PC…");
     try {
-      const id = await bSend({ k: "newacc", u: user, n: n.value.trim(), ...(ph.value.trim() ? { ph: ph.value.trim() } : {}),
-                               ...(+amt.value ? { a: +amt.value } : {}), pc: pc.value, hub: opt.dataset.hub });
+      const id = await bSend({ k: "newacc", u: user, n: n.value.trim(), p: pw.value, ...(ph.value.trim() ? { ph: ph.value.trim() } : {}), ...(a ? { a } : {}), hub: hubOf });
       for (let i = 0; i < 40; i++) {
         await sleep(1500);
         const res = await fetch(`${RTDB}/bq/${B.sess}/res/${id}.json`).then((y) => (y.ok ? y.json() : null)).catch(() => null);
         if (!res) continue;
         go.disabled = false;
-        if (res.ok) { say(`✓ Naipadala sa ${res.pc}. Ilalagay ni ${user} ang password doon (10 minuto).`); u.value = ""; n.value = ""; ph.value = ""; amt.value = "0"; }
-        else say("Hindi naisagawa: " + (res.x || MONEY_WHY[res.w] || res.w), true);
+        if (res.ok) { say(`✓ Nagawa si ${user}${res.m ? ` (+${mins(res.m)})` : ""}. Puwede na siyang mag-login sa kahit anong PC.`); for (const x of [u, n, ph, pw, pw2, other]) x.value = ""; amt.value = "0"; }
+        else say("Hindi naisagawa: " + (res.x || NA_WHY[res.w] || MONEY_WHY[res.w] || res.w), true);
         return;
       }
       say("Hindi pa sumasagot ang PC. Patay ba ito, o walang internet?", true);
@@ -3224,8 +3251,8 @@ function bNewAcc(parts) {
     go.disabled = false;
   };
   return el("section", { class: "bcard", id: "bNewAcc" }, el("h2", {}, "Gumawa ng account"),
-    el("p", { class: "m", style: "margin:0 0 8px;color:var(--muted);font-size:13px" }, "Ang customer ang maglalagay ng password sa PC na pipiliin mo."),
-    el("div", { class: "bform" }, u, n, ph, amt, pc), go, msg);
+    el("p", { class: "m", style: "margin:0 0 8px;color:var(--muted);font-size:13px" }, "Makakapag-login agad ang customer sa kahit anong PC ng shop."),
+    el("div", { class: "bform" }, u, n, ph, pw, pw2, amt, other), go, msg);
 }
 function openMoneyB(user, m) {
   const me = B.data.me, kinds = [...(bCan("cash_load") ? ["load"] : []), ...(bCan("deduct_load") ? ["deduct"] : [])];
