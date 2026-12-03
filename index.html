@@ -296,6 +296,13 @@
   #naDlg .nafield { display: flex; flex-direction: column; gap: 5px; margin: 10px 0 0; font-size: 13px; font-weight: 600; }
   #naDlg .nafield input { width: 100%; min-height: 40px; box-sizing: border-box; font-weight: 400; }
   #naDlg .natwo { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .nasim { border: 1px solid #f5d98a; background: #fffbeb; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+  .nasim[hidden] { display: none; }
+  .nasim-h { font-size: 13px; font-weight: 700; color: #78350f; margin-bottom: 8px; } .nasim-f { font-size: 12px; color: #78350f; margin-top: 6px; }
+  .nasim-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
+  .nasim-row b { font-size: 14px; } .nasim-row .nm { color: #475569; font-weight: 500; }
+  .nasim-row small { display: block; font-size: 12px; color: #64748b; margin-top: 2px; }
+  .nasim-row button { min-height: 34px; white-space: nowrap; }
   #naDlg .naother { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; margin: 8px 0 0; font-size: 13px; font-weight: 600; }
   #naDlg .naother input { min-height: 40px; width: 100%; box-sizing: border-box; font-weight: 400; }
   #naDlg .presets { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; } #naDlg .presets button { min-height: 40px; padding: 0; }
@@ -1848,6 +1855,9 @@
   ["Nagbago ang voucher habang ginagamit. Subukan ulit.", "The voucher changed while it was being used. Try again."],
   ["Walang koneksyon sa cloud ngayon, kaya hindi ma-check ang voucher. Subukan ulit mamaya.", "No connection to the cloud right now, so the voucher cannot be checked. Try again later."],
   ["Buod ng voucher", "Voucher summary"],
+  // (v0.9.194) accounts that look like the one being made
+  ["May kahawig na account. Siya na ba ito?", "There is a similar account. Is it the same person?"], ["Hindi siya? Ituloy lang ang paggawa ng bagong account.", "Not them? Just go on making the new account."],
+  ["Siya ito → Mag-load", "That's them → Load"], ["walang phone", "no phone"], ["{} na natitira", "{} left"], ["huling laro {}", "last played {}"],
   // (v0.9.193) Voucher usable at once
   ["Hindi pa nagagamit", "Not used yet"], ["magagamit na ng may hawak", "usable by whoever holds it"], ["pasok na sa Benta", "counted in Sales"],
   ["hindi na magagamit", "can no longer be used"], ["{} voucher na nagamit", "{} vouchers used"], ["Halaga bawat voucher", "Amount per voucher"],
@@ -2179,6 +2189,8 @@ I18N.add([
   ["Walang naka-on na PC ng shop ngayon.", "No PC of the shop is on now."],
   // (v0.9.192) Voucher
   ["Voucher", "Voucher"], ["Voucher: {}", "Voucher: {}"], ["Magbenta ng voucher", "Sell vouchers"],
+  ["May kahawig na account. Siya na ba ito?", "There is a similar account. Is it the same person?"], ["Hindi siya? Ituloy lang ang paggawa ng bagong account.", "Not them? Just go on making the new account."],
+  ["Siya ito → Mag-load", "That's them → Load"], ["walang phone", "no phone"], ["{} na natitira", "{} left"], ["huling galaw {}", "last activity {}"],
   // (v0.9.193) Voucher usable at once
   ["Hindi pa nagagamit", "Not used yet"], ["magagamit na ng may hawak", "usable by whoever holds it"], ["pasok na sa Benta", "counted in Sales"],
   ["hindi na magagamit", "can no longer be used"], ["{} voucher na nagamit", "{} vouchers used"], ["Halaga bawat voucher", "Amount per voucher"],
@@ -3099,6 +3111,8 @@ function naDialog() {
     el("p", { class: "empty", style: "margin:0" }, "Makakapag-login agad ang customer sa kahit anong PC ng shop."),
     field("Username", inp("naU", "3 hanggang 20 letra o numero", "20")),
     el("div", { class: "natwo" }, field("Buong pangalan", inp("naN", "", "60")), field("Phone (opsyonal)", inp("naPh", "09XXXXXXXXX", "11", { inputmode: "numeric" }))),
+    el("div", { class: "nasim", id: "naSim", hidden: "" }, el("div", { class: "nasim-h" }, "May kahawig na account. Siya na ba ito?"), el("div", { id: "naSimList" }),
+      el("div", { class: "nasim-f" }, "Hindi siya? Ituloy lang ang paggawa ng bagong account.")),
     el("div", { class: "natwo" }, field("Password", inp("naP", "6 pataas", "64", { type: "password", autocomplete: "new-password" })),
       field("Ulitin ang password", inp("naP2", "", "64", { type: "password", autocomplete: "new-password" }))),
     el("div", { class: "nafield" }, el("span", {}, "Unang load (cash)"),
@@ -3112,8 +3126,47 @@ function naDialog() {
   d.querySelectorAll("#naAmt button").forEach((b) => { b.onclick = () => { na.amount = +b.dataset.a; d.querySelector("#naOther").value = ""; naDraw(); }; });
   d.querySelector("#naOther").oninput = (e) => { na.amount = parseInt(e.target.value, 10) || 0; naDraw(); };
   d.querySelectorAll("#naU, #naN, #naPh, #naP, #naP2").forEach((i) => { i.addEventListener("input", () => { if (!na || !na.op) naSay(""); }); });
+  d.querySelectorAll("#naU, #naN, #naPh").forEach((i) => i.addEventListener("input", naSimilar));
   d.querySelector("#naGo").onclick = sendNewAcc;
   return d;
+}
+// (v0.9.194) accounts in the cloud that look like this one (the same start of the username, the name, or the same phone):
+// the same person? Small queries, only after typing stops; one read per account found.
+let naSimT = null, naSimSeq = 0;
+const nameKeyOf = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+function naSimilar() {
+  clearTimeout(naSimT);
+  naSimT = setTimeout(async () => {
+    const d = naDialog(), seq = ++naSimSeq;
+    const u = d.querySelector("#naU").value.trim().toLowerCase(), n = nameKeyOf(d.querySelector("#naN").value), ph = d.querySelector("#naPh").value.replace(/\D/g, "");
+    const box = d.querySelector("#naSim");
+    if (!na || (u.length < 3 && n.length < 3 && ph.length !== 11)) { box.hidden = true; return; }
+    const parent = `projects/${PROJECT}/databases/(default)/documents/data/${uid}/shops/${na.s.shopId}`;
+    const range = (field, v) => ({ compositeFilter: { op: "AND", filters: [
+      { fieldFilter: { field: { fieldPath: field }, op: "GREATER_THAN_OR_EQUAL", value: field === "__name__" ? { referenceValue: `${parent}/players/${v}` } : { stringValue: v } } },
+      { fieldFilter: { field: { fieldPath: field }, op: "LESS_THAN", value: field === "__name__" ? { referenceValue: `${parent}/players/${v}\uf8ff` } : { stringValue: v + "\uf8ff" } } }] } });
+    const wheres = [...(u.length >= 3 ? [range("__name__", u)] : []), ...(n.length >= 3 ? [range("nameKey", n)] : []),
+      ...(ph.length === 11 ? [{ fieldFilter: { field: { fieldPath: "phoneKey" }, op: "EQUAL", value: { stringValue: ph } } }] : [])];
+    const found = new Map();
+    for (const where of wheres) {
+      try {
+        const [r, out] = await post(`${STORE}/${parent}:runQuery`, JSON.stringify({ structuredQuery: { from: [{ collectionId: "players" }], where, limit: 6 } }), { "Content-Type": "application/json", Authorization: "Bearer " + idToken });
+        if (!r.ok) continue;
+        for (const x of out.filter((y) => y.document)) { const f = fromFs({ mapValue: { fields: x.document.fields } }); if (!f.gone && f.username) found.set(f.username.toLowerCase(), f); }
+      } catch (e) { /* the search only helps */ }
+    }
+    if (seq !== naSimSeq || !na) return;
+    const list = d.querySelector("#naSimList"); list.replaceChildren();
+    const mask = (p) => { const x = String(p || "").replace(/\D/g, ""); return x.length >= 8 ? `${x.slice(0, 4)}•••${x.slice(-4)}` : ""; };
+    for (const f of [...found.values()].slice(0, 6)) {
+      const m = Number.isFinite(Number(f.minutes)) ? Number(f.minutes) : 0;
+      const go = el("button", { type: "button", class: "btn-ok" }, "Siya ito → Mag-load");
+      go.onclick = () => { const s = na.s; na = null; d.close(); openMoney(s, f.username, m); };
+      list.append(el("div", { class: "nasim-row" }, el("div", {}, el("b", {}, f.username, el("span", { class: "nm" }, f.fullName ? ` · ${f.fullName}` : "")),
+        el("small", {}, [mask(f.phone) || "walang phone", `${mins(m)} na natitira`, f.updatedAt ? `huling galaw ${new Date(f.updatedAt).toLocaleDateString(LOC(), { month: "short", day: "numeric" })}` : ""].filter(Boolean).join(" · "))), go));
+    }
+    box.hidden = !found.size;
+  }, 500);
 }
 function naSay(t, bad) { const n = naDialog().querySelector("#naNote"); n.textContent = t; n.className = "notice" + (bad ? " warn" : ""); n.style.display = t ? "" : "none"; }
 function naDraw() {
@@ -3127,6 +3180,7 @@ function openNewAcc(s) {
   na = { s, amount: 0, op: null, rates: null };
   const d = naDialog();
   for (const id of ["#naU", "#naN", "#naPh", "#naP", "#naP2", "#naOther"]) d.querySelector(id).value = "";
+  d.querySelector("#naSim").hidden = true;
   naSay(s.remote ? "" : "Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", !s.remote);
   d.querySelector("#naGo").disabled = false;
   naDraw(); d.showModal(); d.querySelector("#naU").focus();
@@ -3469,6 +3523,37 @@ function bNewAcc(parts) {                    // (v0.9.190) the password is typed
   other.oninput = () => { if (other.value) amt.value = "0"; };
   amt.onchange = () => { if (+amt.value) other.value = ""; };
   const msg = el("p", { class: "m", id: "bNaMsg", style: "margin:0;font-size:13px;min-height:18px" });
+  // (v0.9.194) accounts that look like this one: asked of the PC, only after typing stops
+  const simList = el("div"), sim = el("div", { class: "nasim", id: "bNaSim", hidden: "", style: "margin:0 0 10px" }, el("div", { class: "nasim-h" }, "May kahawig na account. Siya na ba ito?"), simList,
+    el("div", { class: "nasim-f" }, "Hindi siya? Ituloy lang ang paggawa ng bagong account."));
+  let simT = null, simSeq = 0;
+  const findSimilar = () => {
+    clearTimeout(simT);
+    simT = setTimeout(async () => {
+      const seq = ++simSeq, uu = u.value.trim(), nn = n.value.trim(), pp = ph.value.trim();
+      if ((uu.length < 3 && nn.length < 3 && pp.length !== 11) || !hubOf) { sim.hidden = true; return; }
+      try {
+        const id = await bSend({ k: "find", u: uu, n: nn, ...(pp ? { ph: pp } : {}), hub: hubOf });
+        for (let i = 0; i < 12; i++) {
+          await sleep(1200);
+          if (seq !== simSeq) return;
+          const res = await fetch(`${RTDB}/bq/${B.sess}/res/${id}.json`).then((y) => (y.ok ? y.json() : null)).catch(() => null);
+          if (!res) continue;
+          simList.replaceChildren();
+          for (const f of (res.ok && res.l) || []) {
+            const pick = el("button", { type: "button", class: "btn-ok" }, "Siya ito → Mag-load");
+            pick.onclick = () => openMoneyB(f.u, f.m);
+            if (!bCan("cash_load")) pick.hidden = true;
+            simList.append(el("div", { class: "nasim-row" }, el("div", {}, el("b", {}, f.u, el("span", { class: "nm" }, f.n ? ` · ${f.n}` : "")),
+              el("small", {}, [f.p || "walang phone", `${mins(f.m || 0)} na natitira`].join(" · "))), pick));
+          }
+          sim.hidden = !simList.children.length;
+          return;
+        }
+      } catch (e) { /* the search only helps */ }
+    }, 700);
+  };
+  for (const x of [u, n, ph]) x.addEventListener("input", findSimilar);
   const go = el("button", { type: "button", class: "btn-ok", id: "bNaGo" }, "Gumawa ng account");
   const say = (t, bad) => { msg.textContent = t; msg.style.color = bad ? "#b91c1c" : "var(--muted)"; };
   go.onclick = async () => {
@@ -3498,7 +3583,7 @@ function bNewAcc(parts) {                    // (v0.9.190) the password is typed
   };
   return el("section", { class: "bcard", id: "bNewAcc" }, el("h2", {}, "Gumawa ng account"),
     el("p", { class: "m", style: "margin:0 0 8px;color:var(--muted);font-size:13px" }, "Makakapag-login agad ang customer sa kahit anong PC ng shop."),
-    el("div", { class: "bform" }, u, n, ph, pw, pw2, amt, other), go, msg);
+    el("div", { class: "bform" }, u, n, ph, pw, pw2, amt, other), sim, go, msg);
 }
 function openMoneyB(user, m) {
   const me = B.data.me, kinds = [...(bCan("cash_load") ? ["load"] : []), ...(bCan("deduct_load") ? ["deduct"] : [])];
