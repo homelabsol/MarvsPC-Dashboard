@@ -305,23 +305,25 @@
   #naDlg .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
   @media (max-width: 480px) { #naDlg .presets { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 480px) { #naDlg .natwo { grid-template-columns: 1fr; } }
-  /* (v0.9.192) Voucher */
+  /* (v0.9.192, v0.9.193) Voucher */
   .vtiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-  .vtile { background: #f6f8fb; border: 1px solid var(--line, #e3e8ef); border-radius: 12px; padding: 10px 14px; }
-  .vtile span { display: block; font-size: 12.5px; color: var(--muted); } .vtile b { display: block; font-size: 22px; margin-top: 4px; }
-  .vtwo { align-items: stretch; }
-  .vsellrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-  .vsellrow input.vcode { font-family: ui-monospace, Consolas, monospace; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; min-height: 44px; }
-  .vsellrow button { min-height: 44px; padding: 0 20px; }
-  .vamt { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .vamt button { min-height: 40px; padding: 0; } .vamt button[aria-pressed="true"] { background: #fff4d6; border-color: var(--gold, #f5b82e); font-weight: 700; }
-  .vmakerow { display: grid; grid-template-columns: 1.2fr .6fr 1fr; gap: 8px; margin-top: 8px; }
-  .vmakerow input, .vmakerow select { min-height: 40px; height: 40px; width: 100%; box-sizing: border-box; margin: 0; }
-  .vmakego { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-  .vmakego button { min-height: 40px; padding: 0 22px; }
+  .vtile { background: #f6f8fb; border: 1px solid var(--line, #e3e8ef); border-radius: 12px; padding: 12px 14px; }
+  .vtile span { display: block; font-size: 12.5px; color: var(--muted); } .vtile b { display: block; font-size: 22px; margin: 4px 0 2px; }
+  .vtile small { display: block; font-size: 12px; color: var(--muted); }
+  .vmake { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+  .vf { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .vl { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .vf input, .vf select { min-height: 42px; height: 42px; width: 100%; box-sizing: border-box; margin: 0; }
+  .vf-go button { min-height: 42px; padding: 0 26px; }
+  .vamt { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .vamt button { min-height: 42px; padding: 0; font-weight: 600; } .vamt button[aria-pressed="true"] { background: #fff4d6; border-color: var(--gold, #f5b82e); font-weight: 700; }
+  .vsum { margin-top: 12px; padding: 10px 14px; border: 1px solid var(--line, #e3e8ef); border-radius: 10px; background: #f8fafc; font-size: 14px; }
   .vhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
   .vhead .range { margin: 0; }
-  @media (max-width: 640px) { .vtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vmakerow { grid-template-columns: 1fr 1fr; } .vmakerow select { grid-column: 1 / -1; } .vamt { grid-template-columns: repeat(3, 1fr); } }
+  #vTable td.vdet { color: var(--muted); } #vTable td:last-child { width: 1%; white-space: nowrap; }
+  .pill.p-vnew { background: #e0ecff; color: #1e3a8a; } .pill.p-vnew i { background: #2563eb; }
+  @media (max-width: 1000px) { .vmake { grid-template-columns: 1fr 1fr; } .vf-amt { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .vtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vamt { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </head>
 <body>
@@ -1845,7 +1847,31 @@
   ["Halaga: ₱1 hanggang ₱10,000.", "Amount: ₱1 to ₱10,000."], ["Ilan: 1 hanggang 200 bawat gawa.", "How many: 1 to 200 each time."], ["Mali ang expiry.", "Invalid expiry."],
   ["Nagbago ang voucher habang ginagamit. Subukan ulit.", "The voucher changed while it was being used. Try again."],
   ["Walang koneksyon sa cloud ngayon, kaya hindi ma-check ang voucher. Subukan ulit mamaya.", "No connection to the cloud right now, so the voucher cannot be checked. Try again later."],
-  ["Halimbawa: 30", "Example: 30"], ["Buod ng voucher", "Voucher summary"], ["Ilagay ang password.", "Enter the password."],
+  ["Buod ng voucher", "Voucher summary"],
+  // (v0.9.193) Voucher usable at once
+  ["Hindi pa nagagamit", "Not used yet"], ["magagamit na ng may hawak", "usable by whoever holds it"], ["pasok na sa Benta", "counted in Sales"],
+  ["hindi na magagamit", "can no longer be used"], ["{} voucher na nagamit", "{} vouchers used"], ["Halaga bawat voucher", "Amount per voucher"],
+  ["Dami (qty)", "Quantity"], ["Expiry", "Expiry"], ["Voucher code", "Voucher code"], ["Oras na makukuha", "Time it gives"],
+  ["Magagamit agad ang voucher pagkagawa. I-print, tapos ibigay sa customer pagkabayad niya. Papasok ito sa Benta (Cash) kapag ginamit na sa PC. Ingatan ang naka-print na voucher: parang pera ito.",
+   "A voucher works as soon as it is made. Print it, then give it to the customer once they pay. It goes into Sales (Cash) when it is used on a PC. Keep printed vouchers safe: they are like cash."],
+  ["I-print ang hindi pa nagagamit", "Print the unused ones"], ["Ginawa {}", "Made {}"], ["Ginawa {} · walang expiry", "Made {} · no expiry"], ["Ginawa {} · hanggang {}", "Made {} · until {}"],
+  ["Ginawa {} · nag-expire {}", "Made {} · expired {}"], ["Ginamit ni {} sa {} · {}", "Used by {} on {} · {}"],
+  ["{} voucher × ₱{} ({} bawat isa) = ₱{} kapag nagamit lahat · {}", "{} vouchers × ₱{} ({} each) = ₱{} when all are used · {}"],
+  ["✓ Nagawa ang {} voucher na ₱{}. Magagamit na: i-print at ibigay sa customer pagkabayad.", "✓ Made {} vouchers of ₱{}. Ready to use: print them and give one to each customer who pays."],
+  ["Walang voucher na ipi-print (lahat ay nagamit na o expired).", "No vouchers to print (all are used or expired)."],
+  ["Burahin ang voucher {}? Hindi na ito magagamit.", "Delete the voucher {}? It can no longer be used."],
+  ["Magagamit ang voucher sa kahit anong PC ng shop na ito, isang beses lang.", "A voucher works on any PC of this shop, once only."],
+  ["Magagamit ang voucher sa kahit anong PC ng shop, isang beses lang. Ang nagamit ay hindi na mabubura.", "A voucher works on any PC of the shop, once only. A used one cannot be deleted."],
+  ["Ang hindi pa nagagamit lang ang puwedeng burahin.", "Only an unused voucher can be deleted."], ["Tingnan at i-print ang voucher", "View and print vouchers"],
+  ["Voucher na nagamit (benta)", "Vouchers used (sales)"], ["Voucher na nagamit ({} · {})", "Vouchers used ({} · {})"], ["Ginamit ni", "Used by"], ["PC", "PC"],
+  ["Voucher na nagamit ({}, kasama sa Cash)", "Vouchers used ({}, in Cash)"], ["Voucher na nagamit (walk-in at account)", "Vouchers used (walk-in and account)"],
+  ["Voucher na nagamit ({} · {}, kasama sa Cash)", "Vouchers used ({} · {}, in Cash)"], ["Voucher na nagamit ({})", "Vouchers used ({})"], ["Voucher na nagamit (kasama sa Cash)", "Vouchers used (in Cash)"],
+  ["ginamit na voucher; nasa nagbigay ang cash", "used vouchers; the cash is with whoever handed them out"],
+  ["Binura ang voucher {} (₱{}, hindi pa nagamit)", "Deleted the voucher {} (₱{}, unused)"],
+  ["Ginamit ni {} ang voucher {} sa {} (₱{} Cash, +{} min)", "{} used the voucher {} on {} (₱{} Cash, +{} min)"],
+  ["₱{} ang halaga", "₱{} in value"], ["pasok na sa Benta (Cash)", "counted in Sales (Cash)"], ["Lahat ng voucher", "All vouchers"], ["sa listahang ito", "in this list"], ["kinukuha…", "loading…"],
+  ["Halimbawa: 30", "Example: 30"],
+ ["Ilagay ang password.", "Enter the password."],
   ["May password na ang account na ito. Gamitin ang reset ng password kung nakalimutan.", "This account already has a password. Use the password reset if it was forgotten."],
 ];
   if (window.I18N) window.I18N.add(PAIRS);
@@ -2152,7 +2178,32 @@ I18N.add([
   ["Mali ang username.", "Invalid username."], ["Nakalaan sa walk-in ang username na iyan.", "That username is reserved for walk-ins."],
   ["Walang naka-on na PC ng shop ngayon.", "No PC of the shop is on now."],
   // (v0.9.192) Voucher
-  ["Voucher", "Voucher"], ["Voucher: {}", "Voucher: {}"], ["Magbenta ng voucher", "Sell vouchers"], ["Bago (hindi pa nabebenta)", "New (not sold yet)"], ["Nabenta (hindi pa nagagamit)", "Sold (not used yet)"],
+  ["Voucher", "Voucher"], ["Voucher: {}", "Voucher: {}"], ["Magbenta ng voucher", "Sell vouchers"],
+  // (v0.9.193) Voucher usable at once
+  ["Hindi pa nagagamit", "Not used yet"], ["magagamit na ng may hawak", "usable by whoever holds it"], ["pasok na sa Benta", "counted in Sales"],
+  ["hindi na magagamit", "can no longer be used"], ["{} voucher na nagamit", "{} vouchers used"], ["Halaga bawat voucher", "Amount per voucher"],
+  ["Dami (qty)", "Quantity"], ["Expiry", "Expiry"], ["Voucher code", "Voucher code"], ["Oras na makukuha", "Time it gives"],
+  ["Magagamit agad ang voucher pagkagawa. I-print, tapos ibigay sa customer pagkabayad niya. Papasok ito sa Benta (Cash) kapag ginamit na sa PC. Ingatan ang naka-print na voucher: parang pera ito.",
+   "A voucher works as soon as it is made. Print it, then give it to the customer once they pay. It goes into Sales (Cash) when it is used on a PC. Keep printed vouchers safe: they are like cash."],
+  ["I-print ang hindi pa nagagamit", "Print the unused ones"], ["Ginawa {}", "Made {}"], ["Ginawa {} · walang expiry", "Made {} · no expiry"], ["Ginawa {} · hanggang {}", "Made {} · until {}"],
+  ["Ginawa {} · nag-expire {}", "Made {} · expired {}"], ["Ginamit ni {} sa {} · {}", "Used by {} on {} · {}"],
+  ["{} voucher × ₱{} ({} bawat isa) = ₱{} kapag nagamit lahat · {}", "{} vouchers × ₱{} ({} each) = ₱{} when all are used · {}"],
+  ["{} voucher × ₱{} = ₱{} kapag nagamit lahat · {}", "{} vouchers × ₱{} = ₱{} when all are used · {}"],
+  ["✓ Nagawa ang {} voucher na ₱{}. Magagamit na: i-print at ibigay sa customer pagkabayad.", "✓ Made {} vouchers of ₱{}. Ready to use: print them and give one to each customer who pays."],
+  ["Walang voucher na ipi-print (lahat ay nagamit na o expired).", "No vouchers to print (all are used or expired)."],
+  ["Burahin ang voucher {}? Hindi na ito magagamit.", "Delete the voucher {}? It can no longer be used."],
+  ["Magagamit ang voucher sa kahit anong PC ng shop na ito, isang beses lang.", "A voucher works on any PC of this shop, once only."],
+  ["Magagamit ang voucher sa kahit anong PC ng shop, isang beses lang. Ang nagamit ay hindi na mabubura.", "A voucher works on any PC of the shop, once only. A used one cannot be deleted."],
+  ["Ang hindi pa nagagamit lang ang puwedeng burahin.", "Only an unused voucher can be deleted."], ["Tingnan at i-print ang voucher", "View and print vouchers"],
+  ["Voucher na nagamit (benta)", "Vouchers used (sales)"], ["Voucher na nagamit ({} · {})", "Vouchers used ({} · {})"], ["Ginamit ni", "Used by"], ["PC", "PC"],
+  ["Voucher na nagamit ({}, kasama sa Cash)", "Vouchers used ({}, in Cash)"], ["Voucher na nagamit (walk-in at account)", "Vouchers used (walk-in and account)"],
+  ["Voucher na nagamit ({} · {}, kasama sa Cash)", "Vouchers used ({} · {}, in Cash)"], ["Voucher na nagamit ({})", "Vouchers used ({})"], ["Voucher na nagamit (kasama sa Cash)", "Vouchers used (in Cash)"],
+  ["ginamit na voucher; nasa nagbigay ang cash", "used vouchers; the cash is with whoever handed them out"],
+  ["Binura ang voucher {} (₱{}, hindi pa nagamit)", "Deleted the voucher {} (₱{}, unused)"],
+  ["Ginamit ni {} ang voucher {} sa {} (₱{} Cash, +{} min)", "{} used the voucher {} on {} (₱{} Cash, +{} min)"],
+  ["₱{} ang halaga", "₱{} in value"], ["pasok na sa Benta (Cash)", "counted in Sales (Cash)"], ["Lahat ng voucher", "All vouchers"], ["sa listahang ito", "in this list"], ["kinukuha…", "loading…"],
+  ["Halimbawa: 30", "Example: 30"],
+ ["Bago (hindi pa nabebenta)", "New (not sold yet)"], ["Nabenta (hindi pa nagagamit)", "Sold (not used yet)"],
   ["Nagamit na", "Used"], ["Expired", "Expired"], ["Ibenta ang voucher", "Sell a voucher"], ["Ibenta", "Sell"], ["Gumawa ng voucher", "Make vouchers"], ["Gumawa", "Make"],
   ["I-type ang code ng voucher na iaabot sa customer, tapos kunin ang cash. Doon pa lang ito magagamit, at papasok sa Benta.", "Type the code of the voucher you hand to the customer, then take the cash. Only then can it be used, and it goes into Sales."],
   ["Ibang halaga (₱)", "Other amount (₱)"], ["Ilan", "How many"], ["Mag-e-expire", "Expires"], ["Walang expiry", "No expiry"], ["7 araw", "7 days"], ["30 araw", "30 days"], ["60 araw", "60 days"], ["90 araw", "90 days"], ["180 araw", "180 days"], ["1 taon", "1 year"],
@@ -3132,8 +3183,8 @@ async function naWait() {
   setTimeout(naWait, 3000);
 }
 // ----- (v0.9.192) Vouchers (pisonet: the list is in the cloud, data/<uid>/shops/<shop>/vouchers/<code>; hub/voucher.py) -----
-// Made here directly (create-only, status "new"); SOLD through a live PC of the shop (decisions ~money, k "vsell"), so the pesos are
-// a Cash sale of that PC; used once by a customer on any PC. Reading the list costs one read per voucher, kept for a minute.
+// Made here directly (create-only, status "new") and usable at once (v0.9.193); used once by a customer on any PC, and THEN the pesos
+// are a Cash sale of that PC. Reading the list costs one read per voucher, kept for a minute.
 const VCH = {}, V_ALPH = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const vShow = (c) => c.slice(0, 4) + "-" + c.slice(4);
 const vBase = (s) => `projects/${PROJECT}/databases/(default)/documents/data/${uid}/shops/${s.shopId}/vouchers`;
@@ -3152,7 +3203,7 @@ async function vLoad(s, fresh) {
   st.loading = false;
   if (section === "voucher") vRedraw();
 }
-function voucherBlock(s, branch) {
+function voucherBlock(s, branch) {               // (v0.9.193) usable as soon as made; a Cash sale of the PC where it is used
   const st = VCH[s.shopId] = VCH[s.shopId] || { rows: null, at: 0, f: "all", amount: 20 };
   vLoad(s).catch(() => {});
   const sw = (cfgCache[s.shopId] && cfgCache[s.shopId].cfg && cfgCache[s.shopId].cfg.switches) || {};
@@ -3160,24 +3211,30 @@ function voucherBlock(s, branch) {
   if (cfgCache[s.shopId] && !sw.accounts) return el("section", { class: "block" }, head,
     el("p", { class: "empty", style: "margin:0" }, "Para lang ito sa shop na naka-on ang Mga account sa cloud (pisonet). Sa diskless, nasa admin page ng server ang Voucher."));
   const now = new Date().toISOString(), rows = st.rows || [];
-  const state = (v) => (v.ex && v.ex < now && v.s !== "used" ? "exp" : v.s);
+  const state = (v) => (v.ex && v.ex < now && v.s !== "used" ? "exp" : v.s === "used" ? "used" : "new");
   const count = (k) => rows.filter((v) => state(v) === k).length;
-  const tiles = el("div", { class: "vtiles" }, ...[["Bago (hindi pa nabebenta)", count("new")], ["Nabenta (hindi pa nagagamit)", count("sold")], ["Nagamit na", count("used")], ["Expired", count("exp")]]
-    .map(([k, v]) => el("div", { class: "vtile" }, el("span", {}, k), el("b", {}, String(v)))));
+  const worth = rows.filter((v) => state(v) === "new").reduce((n, v) => n + (v.a || 0), 0);
+  const tile = (k, v, sub) => el("div", { class: "vtile" }, el("span", {}, k), el("b", {}, String(v)), el("small", {}, sub));
+  const tiles = el("div", { class: "vtiles" }, tile("Hindi pa nagagamit", count("new"), `₱${worth.toLocaleString(LOC())} ang halaga`),
+    tile("Nagamit na", count("used"), "pasok na sa Benta (Cash)"), tile("Expired", count("exp"), "hindi na magagamit"),
+    tile("Lahat ng voucher", rows.length, st.rows ? "sa listahang ito" : "kinukuha…"));
+  const rates = (((cfgCache[s.shopId] || {}).cfg || {}).rates || []).map((r) => ({ amount: +r.amount, minutes: +r.minutes }));
+  const minsOf = (a) => (rates.length ? bestMinutes(rates, a) : null);
   // make
   const amt = el("div", { class: "presets vamt" }, ...MONEY_PRESETS.filter((a) => a >= 5).map((a) => {
     const b = el("button", { type: "button", "aria-pressed": String(st.amount === a && !st.other) }, `₱${a}`);
-    b.onclick = () => { st.amount = a; st.other = ""; draw(); }; return b; }));
-  const other = el("input", { type: "number", min: "1", max: "10000", inputmode: "numeric", placeholder: "Ibang halaga (₱)", value: st.other || "", id: "vOther" });
+    b.onclick = () => { st.amount = a; st.other = ""; vRedraw(); }; return b; }));
+  const other = el("input", { type: "number", min: "1", max: "10000", inputmode: "numeric", placeholder: "Halimbawa: 30", value: st.other || "", id: "vOther" });
   other.onchange = () => { st.other = other.value; st.amount = parseInt(other.value, 10) || 0; vRedraw(); };
-  const n = el("input", { type: "number", min: "1", max: "200", value: String(st.n || 10), id: "vN", "aria-label": "Ilan" });
-  n.onchange = () => { st.n = Math.max(1, Math.min(200, parseInt(n.value, 10) || 10)); };
-  const ex = el("select", { id: "vEx", "aria-label": "Mag-e-expire" }, ...[[0, "Walang expiry"], [7, "7 araw"], [30, "30 araw"], [60, "60 araw"], [90, "90 araw"], [180, "180 araw"], [365, "1 taon"]]
+  const n = el("input", { type: "number", min: "1", max: "200", value: String(st.n || 10), id: "vN", inputmode: "numeric" });
+  n.onchange = () => { st.n = Math.max(1, Math.min(200, parseInt(n.value, 10) || 10)); vRedraw(); };
+  const ex = el("select", { id: "vEx" }, ...[[0, "Walang expiry"], [7, "7 araw"], [30, "30 araw"], [60, "60 araw"], [90, "90 araw"], [180, "180 araw"], [365, "1 taon"]]
     .map(([d, t]) => el("option", { value: String(d), ...(String(st.ex || 0) === String(d) ? { selected: "" } : {}) }, t)));
-  ex.onchange = () => { st.ex = +ex.value; };
-  const rates = ((cfgCache[s.shopId] || {}).cfg || {}).rates || [];
-  const mm = st.amount ? bestMinutes(rates.map((r) => ({ amount: +r.amount, minutes: +r.minutes })), st.amount) : null;
-  const msg = el("p", { class: "m", id: "vMsg", style: "margin:6px 0 0;min-height:18px;font-size:13px" }, st.msg || "");
+  ex.onchange = () => { st.ex = +ex.value; vRedraw(); };
+  const mm = st.amount ? minsOf(st.amount) : null, qty = st.n || 10;
+  const sum = !st.amount ? "" : rates.length && mm == null ? `Hindi mabubuo ang ₱${st.amount} mula sa mga rate ng shop.`
+    : `${qty} voucher × ₱${st.amount}${mm != null ? ` (${mins(mm)} bawat isa)` : ""} = ₱${(qty * st.amount).toLocaleString(LOC())} kapag nagamit lahat · ${ex.selectedOptions[0] ? ex.selectedOptions[0].textContent : ""}`;
+  const msg = el("p", { class: "m", id: "vMsg", style: "margin:8px 0 0;min-height:18px;font-size:13px" }, st.msg || "");
   if (st.bad) msg.style.color = "#b91c1c";
   const make = el("button", { type: "button", class: "btn-ok", id: "vMake" }, "Gumawa");
   make.onclick = async () => {
@@ -3192,68 +3249,41 @@ function voucherBlock(s, branch) {
     make.disabled = true;
     const [r] = await post(`${STORE}/projects/${PROJECT}/databases/(default)/documents:commit`, JSON.stringify({ writes }), { "Content-Type": "application/json", Authorization: "Bearer " + idToken });
     if (!r.ok) return say(r.status === 403 ? "Hindi pinayagan ng cloud. I-publish ang bagong firestore.rules." : "Hindi nagawa. Subukan ulit.", true);
-    st.msg = `✓ Nagawa ang ${k} voucher na ₱${a}. I-print, tapos ibenta isa-isa.`; st.bad = false;
+    st.msg = `✓ Nagawa ang ${k} voucher na ₱${a}. Magagamit na: i-print at ibigay sa customer pagkabayad.`; st.bad = false;
     vLoad(s, true).catch(() => {});
   };
-  // sell (through a live PC of the shop: a Cash sale there)
-  const sellBox = el("input", { id: "vSell", maxlength: "12", placeholder: "XXXX-XXXX", spellcheck: "false", class: "vcode", value: st.sellCode || "" });
-  sellBox.oninput = () => { st.sellCode = sellBox.value; };
-  const sellBtn = el("button", { type: "button", class: "btn-ok", id: "vSellGo" }, "Ibenta");
-  const sellMsg = el("p", { class: "m", id: "vSellMsg", style: "margin:6px 0 0;min-height:18px;font-size:13px" }, st.sellMsg || "");
-  if (st.sellBad) sellMsg.style.color = "#b91c1c";
-  const sell = async (code) => {
-    st.sellCode = code;
-    const c = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-    const say = (t, bad) => { st.sellMsg = t; st.sellBad = !!bad; vRedraw(); };
-    if (c.length !== 8) return say("Mali ang code (8 letra o numero).", true);
-    if (!s.remote) return say("Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", true);
-    const hub = (s.members || [s]).find((x) => hubState(x).ok);
-    if (!hub) return say("Walang naka-on na PC ng shop ngayon. Subukan kapag may naka-on na.", true);
-    if (!confirm(`Ibenta ang voucher ${vShow(c)}? Kunin muna ang cash.`)) return;
-    const op = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    const r = await fetch(`${RTDB}/decisions/${uid}/${hub.shopId}/${op}~money.json?auth=${encodeURIComponent(idToken)}`, { method: "PUT", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ d: "approve", at: { ".sv": "timestamp" }, k: "vsell", u: c }) }).catch(() => null);
-    if (!r || !r.ok) return say(r && (r.status === 401 || r.status === 403) ? "Hindi pinayagan ng cloud. I-publish ang bagong database.rules.json." : "Hindi naipadala. Subukan ulit.", true);
-    say("Naipadala. Hinihintay ang PC…");
-    for (let i = 0; i < 30; i++) {
-      await sleep(3000); await loadAlive().catch(() => {});
-      const a = (alive[hub.shopId] || {}).op;
-      if (a && a.id === op) { if (a.ok) { st.sellMsg = `✓ Nabenta ang ${vShow(c)}. Pasok na sa Benta (Cash).`; st.sellBad = false; st.sellCode = ""; vLoad(s, true).catch(() => {}); vRedraw(); } else say("Hindi naisagawa: " + (V_WHY[a.w] || MONEY_WHY[a.w] || a.w), true); return; }
-    }
-    say("Hindi pa sumasagot ang PC. Tingnan ang Log bago ulitin.", true);
-  };
-  sellBtn.onclick = () => sell(sellBox.value);
+  const field = (label, ctl, cls) => el("label", { class: "vf" + (cls ? " " + cls : "") }, el("span", { class: "vl" }, label), ctl);
   // list
   const body = el("tbody");
   const shown = rows.filter((v) => st.f === "all" || state(v) === st.f);
   const tm = (iso) => iso ? new Date(iso).toLocaleString(LOC(), { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
   for (const v of shown) {
-    const k = state(v), pill = { new: ["Bago", "p-offline"], sold: ["Nabenta", "p-maintenance"], used: ["Nagamit", "p-vacant"], exp: ["Expired", "p-offline"] }[k];
-    const detail = v.s === "used" ? `${v.uBy || ""} · ${v.uPc || ""} · ${tm(v.uAt)}` : v.s === "sold" ? `nabenta · ${tm(v.sAt)}` : v.ex ? `hanggang ${tm(v.ex)}` : "—";
+    const k = state(v), pill = { new: ["Hindi pa nagagamit", "p-vnew"], used: ["Nagamit", "p-vacant"], exp: ["Expired", "p-offline"] }[k];
+    const made = `Ginawa ${tm(v.cAt)}`;
+    const detail = k === "used" ? `Ginamit ni ${v.uBy || ""} sa ${v.uPc || ""} · ${tm(v.uAt)}` : k === "exp" ? `${made} · nag-expire ${tm(v.ex)}` : `${made} · ${v.ex ? "hanggang " + tm(v.ex) : "walang expiry"}`;
     const acts = el("td", { class: "num" });
-    if (k === "new") {
-      const sb = el("button", { type: "button" }, "Ibenta"); sb.onclick = () => sell(v.code); acts.append(sb);
-      const db = el("button", { type: "button", class: "btn-no", style: "margin-left:6px" }, "Burahin");
+    if (v.s === "new") {
+      const db = el("button", { type: "button", class: "btn-no" }, "Burahin");
       db.onclick = async () => {
-        if (!confirm(`Burahin ang voucher ${vShow(v.code)}? Hindi pa ito nabebenta.`)) return;
+        if (!confirm(`Burahin ang voucher ${vShow(v.code)}? Hindi na ito magagamit.`)) return;
         const [r] = await post(`${STORE}/projects/${PROJECT}/databases/(default)/documents:commit`, JSON.stringify({ writes: [{ delete: `${vBase(s)}/${v.code}` }] }), { "Content-Type": "application/json", Authorization: "Bearer " + idToken });
         if (!r.ok) alert("Hindi nabura."); vLoad(s, true).catch(() => {});
       };
       acts.append(db);
     }
+    const m = minsOf(v.a);
     body.append(el("tr", {}, el("td", {}, el("b", { style: "font-family:ui-monospace,Consolas,monospace" }, vShow(v.code))), el("td", { class: "num" }, peso(v.a)),
-      el("td", {}, el("span", { class: "pill " + pill[1] }, el("i"), pill[0])), el("td", {}, detail), acts));
+      el("td", { class: "num" }, m != null ? mins(m) : "—"), el("td", {}, el("span", { class: "pill " + pill[1] }, el("i"), pill[0])), el("td", { class: "vdet" }, detail), acts));
   }
-  if (!shown.length) body.append(el("tr", {}, el("td", { colspan: 5, class: "empty" }, st.rows ? "Wala pang voucher dito." : "Kinukuha…")));
-  const filt = el("div", { class: "range", role: "group", "aria-label": "Ipakita" }, ...[["all", "Lahat"], ["new", "Bago"], ["sold", "Nabenta"], ["used", "Nagamit"]].map(([k, t]) => {
-    const b = el("button", { type: "button", "aria-pressed": String(st.f === k) }, t); b.onclick = () => { st.f = k; draw(); }; return b; }));
-  const pr = el("button", { type: "button", id: "vPrint" }, "I-print ang mga Bago");
+  if (!shown.length) body.append(el("tr", {}, el("td", { colspan: 6, class: "empty" }, st.rows ? "Wala pang voucher dito." : "Kinukuha…")));
+  const filt = el("div", { class: "range", role: "group", "aria-label": "Ipakita" }, ...[["all", "Lahat"], ["new", "Hindi pa nagagamit"], ["used", "Nagamit"], ["exp", "Expired"]].map(([k, t]) => {
+    const b = el("button", { type: "button", "aria-pressed": String(st.f === k) }, t); b.onclick = () => { st.f = k; vRedraw(); }; return b; }));
+  const pr = el("button", { type: "button", id: "vPrint" }, "I-print ang hindi pa nagagamit");
   pr.onclick = () => {
     const list = rows.filter((v) => state(v) === "new");
-    if (!list.length) return alert("Walang Bagong voucher na ipi-print.");
+    if (!list.length) return alert("Walang voucher na ipi-print (lahat ay nagamit na o expired).");
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const rr = rates.map((r) => ({ amount: +r.amount, minutes: +r.minutes }));
-    const cards = list.map((v) => { const m = bestMinutes(rr, v.a); return `<div class="c"><div class="s">${esc(s.shopName || "")}</div><div class="a">₱${v.a}</div><div class="m">${m != null ? esc(mins(m)) : ""}</div><div class="k">${vShow(v.code)}</div><div class="h">Lock screen → Voucher, o Voucher sa timer${v.ex ? " · hanggang " + esc(new Date(v.ex).toLocaleDateString(LOC())) : ""}</div></div>`; }).join("");
+    const cards = list.map((v) => { const m = minsOf(v.a); return `<div class="c"><div class="s">${esc(s.shopName || "")}</div><div class="a">₱${v.a}</div><div class="m">${m != null ? esc(mins(m)) : ""}</div><div class="k">${vShow(v.code)}</div><div class="h">Lock screen → Voucher, o Voucher sa timer${v.ex ? " · hanggang " + esc(new Date(v.ex).toLocaleDateString(LOC())) : ""}</div></div>`; }).join("");
     const w = window.open("", "_blank");
     w.document.write(`<!doctype html><meta charset="utf-8"><title>Voucher</title><style>body{font-family:Segoe UI,Arial,sans-serif;margin:12mm}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm}.c{border:1.5px dashed #64748b;border-radius:8px;padding:4mm;text-align:center;break-inside:avoid}.s{font-size:11px;color:#475569}.a{font-size:26px;font-weight:800;margin:1mm 0}.m{font-size:12px;color:#334155}.k{font-family:Consolas,monospace;font-size:20px;font-weight:800;letter-spacing:.08em;margin:2mm 0;border-top:1px solid #e2e8f0;padding-top:2mm}.h{font-size:9.5px;color:#64748b}</style><div class="g">${cards}</div><script>window.onload=()=>window.print()<\/script>`);
     w.document.close();
@@ -3261,15 +3291,14 @@ function voucherBlock(s, branch) {
   const rf = el("button", { type: "button" }, "I-refresh"); rf.onclick = () => vLoad(s, true).catch(() => {});
   return el("div", { class: "page" },
     el("section", { class: "block" }, head, ...(st.err ? [el("p", { class: "notice warn" }, st.err)] : []), tiles),
-    el("div", { class: "two vtwo" },
-      el("section", { class: "block" }, el("h2", {}, "Ibenta ang voucher"),
-        el("p", { class: "empty", style: "margin:0 0 8px" }, "I-type ang code ng voucher na iaabot sa customer, tapos kunin ang cash. Doon pa lang ito magagamit, at papasok sa Benta."),
-        el("div", { class: "vsellrow" }, sellBox, sellBtn), sellMsg),
-      el("section", { class: "block" }, el("h2", {}, "Gumawa ng voucher"), amt,
-        el("div", { class: "vmakerow" }, other, n, ex), el("div", { class: "vmakego" }, el("span", { class: "m" }, st.amount ? (mm != null ? `Bawat voucher: ₱${st.amount} = ${mins(mm)}` : `₱${st.amount}`) : ""), make), msg)),
+    el("section", { class: "block" }, el("h2", {}, "Gumawa ng voucher"),
+      el("p", { class: "empty", style: "margin:0 0 14px" }, "Magagamit agad ang voucher pagkagawa. I-print, tapos ibigay sa customer pagkabayad niya. Papasok ito sa Benta (Cash) kapag ginamit na sa PC. Ingatan ang naka-print na voucher: parang pera ito."),
+      el("div", { class: "vmake" }, el("div", { class: "vf vf-amt" }, el("span", { class: "vl" }, "Halaga bawat voucher"), amt),
+        field("Ibang halaga (₱)", other), field("Dami (qty)", n), field("Expiry", ex), el("div", { class: "vf vf-go" }, el("span", { class: "vl" }, " "), make)),
+      ...(sum ? [el("div", { class: "vsum" }, sum)] : []), msg),
     el("section", { class: "block", style: "overflow-x:auto" }, el("div", { class: "vhead" }, el("h2", { style: "margin:0" }, "Mga voucher"), filt, el("span", { style: "flex:1" }), pr, rf),
-      el("table", { id: "vTable" }, el("thead", {}, el("tr", {}, ["Code", "Halaga", "Kalagayan", "Detalye", ""].map((h, i) => el("th", { class: i === 1 || i === 4 ? "num" : "" }, h)))), body),
-      el("p", { class: "empty", style: "margin:8px 0 0" }, "Magagamit ang voucher sa kahit anong PC ng shop, isang beses lang. Ang hindi pa nabebenta ay hindi magagamit.")));
+      el("table", { id: "vTable" }, el("thead", {}, el("tr", {}, ["Voucher code", "Halaga", "Oras na makukuha", "Kalagayan", "Detalye", ""].map((h, i) => el("th", { class: [1, 2, 5].includes(i) ? "num" : "" }, h)))), body),
+      el("p", { class: "empty", style: "margin:10px 0 0" }, "Magagamit ang voucher sa kahit anong PC ng shop, isang beses lang. Ang nagamit ay hindi na mabubura.")));
 }
 function vRedraw() { draw.force = true; try { draw(); } finally { draw.force = false; } }
 const V_WHY = { voucher_not_found: "Walang ganitong voucher.", voucher_sold: "Nabenta o nagamit na ang voucher na ito.", voucher_expired: "Expired na ang voucher na ito.", voucher_changed: "Nagbago ang voucher. Subukan ulit." };
@@ -4106,7 +4135,7 @@ async function saveAnn(s) {
 // password). The PCs take a change from here only while editing from the dashboard is allowed at the PC, like the settings.
 const STAFF_PERMS = [
   ["PC at session", [["walkin_cash", "Walk-in (Cash)"], ["walkin_gcash", "Walk-in (GCash)"], ["add_time", "Dagdag oras"], ["force_logout", "Force logout"], ["maintenance", "Maintenance on/off"], ["rename_pc", "Palitan ang pangalan ng PC"], ["approve_pc", "Tanggapin ang bagong PC"], ["send_message", "Magpadala ng mensahe"]]],
-  ["Load at request", [["cash_load", "Load sa account"], ["deduct_load", "Bawas sa account"], ["approve_request", "Aprubahan ang request"], ["reject_request", "Reject ng request"], ["sell_voucher", "Magbenta ng voucher"]]],
+  ["Load at request", [["cash_load", "Load sa account"], ["deduct_load", "Bawas sa account"], ["approve_request", "Aprubahan ang request"], ["reject_request", "Reject ng request"], ["sell_voucher", "Tingnan at i-print ang voucher"]]],
   ["Customer accounts", [["players_view", "Tingnan ang listahan"], ["players_history", "Tingnan ang history"], ["approve_reset", "Aprubahan ang reset ng password"], ["points_adjust", "Dagdag o bawas na points"], ["delete_player", "Burahin ang account"], ["delete_zero_only", "Kapag ₱0 at 0 minuto lang"], ["keep_player", "Panatilihin ang account na mabubura"], ["create_player", "Gumawa ng account (cashier mode)"]]],
   ["Pagkain", [["food_accept", "Tanggapin ang bayad"], ["food_deliver", "Naihatid na"], ["food_reject", "Tanggihan ang order"], ["food_menu", "Baguhin ang menu at presyo"]]],
   ["Remote", [["remote_view", "Tingnan ang screen"], ["remote_control", "May kontrol (mouse at keyboard)"]]],
@@ -4277,7 +4306,8 @@ function mergeList(a, b, keys) {
 const foodLeft = (t) => { let c = t.foodC || 0, g = t.foodG || 0; for (const x of [...(t.acc || []), t.walk || {}, t.more || {}]) { c -= x.fc || 0; g -= x.fg || 0; } return { c: Math.max(0, c), g: Math.max(0, g) }; };
 const foodOf = (x) => (x.fc || 0) + (x.fg || 0);
 // Who handled the cash: the name, and a short line saying where it was done (the two "Owner" rows look alike otherwise).
-const STAFF_WHERE = { "Owner (phone)": ["Owner", "inaprubahan sa phone"], "Owner (dashboard)": ["Owner", "mula sa dashboard"], "Owner": ["Owner", "sa admin page ng PC"], "Customer (GCash)": ["Customer (GCash)", "ang customer mismo ang nag-GCash"] };
+const STAFF_WHERE = { "Owner (phone)": ["Owner", "inaprubahan sa phone"], "Owner (dashboard)": ["Owner", "mula sa dashboard"], "Owner": ["Owner", "sa admin page ng PC"], "Customer (GCash)": ["Customer (GCash)", "ang customer mismo ang nag-GCash"],
+  "Voucher": ["Voucher", "ginamit na voucher; nasa nagbigay ang cash"] };
 const staffWho = (n) => STAFF_WHERE[n] || [n, "bantay"];
 function addInto(a, b) {
   for (const k of NUMS) a[k] = (a[k] || 0) + (b[k] || 0);
@@ -4417,17 +4447,17 @@ function voucherSection(total, days) {                    // (v0.9.192) each vou
   if (!list.length && !total.vchT) return [];
   const body = el("tbody");
   for (const v of list) body.append(el("tr", {}, el("td", {}, el("b", { style: "font-family:ui-monospace,Consolas,monospace" }, v.c)), el("td", { class: "num" }, peso(v.a)),
-    el("td", {}, days > 1 ? `${(v.d || "").slice(5)} ${v.h}` : v.h), el("td", {}, staffWho(v.b)[0])));
+    el("td", {}, days > 1 ? `${(v.d || "").slice(5)} ${v.h}` : v.h), el("td", {}, v.p || (v.b && v.b !== "Voucher" ? staffWho(v.b)[0] : "—"))));
   if (!list.length) body.append(el("tr", {}, el("td", { colspan: 4, class: "empty" }, "Walang listahan ng voucher sa saklaw na ito (buwan-buwan lang ang nasa cloud).")));
-  return [el("section", { class: "block", style: "overflow-x:auto" }, el("h2", {}, `Voucher na nabenta (${list.length || ""} · ${peso(total.vchT || list.reduce((n, v) => n + v.a, 0))}, kasama sa Cash)`),
-    el("table", { id: "salesVouchers" }, el("thead", {}, el("tr", {}, ["Voucher no.", "Halaga", "Oras", "Nagbenta"].map((h, i) => el("th", { class: i === 1 ? "num" : "" }, h)))), body))];
+  return [el("section", { class: "block", style: "overflow-x:auto" }, el("h2", {}, `Voucher na nagamit (${list.length || ""} · ${peso(total.vchT || list.reduce((n, v) => n + v.a, 0))}, kasama sa Cash)`),
+    el("table", { id: "salesVouchers" }, el("thead", {}, el("tr", {}, ["Voucher no.", "Halaga", "Oras", "PC"].map((h, i) => el("th", { class: i === 1 ? "num" : "" }, h)))), body))];
 }
 function printReport(shopName, r, by, group, rows, total) {
   const T = (cols, body) => el("table", {}, el("thead", {}, el("tr", {}, cols.map((h, i) => el("th", { class: i ? "num" : "" }, h)))), body);
   const td = (v, bold) => el("td", { class: "num" }, bold ? el("b", {}, v) : v);
   const days = by === "month" ? 0 : Math.round((new Date(r.to + "T00:00:00") - new Date(r.from + "T00:00:00")) / 864e5) + 1;
   const rangeLine = by === "month" ? "Buwan-buwan" : days === 1 ? "Isang araw lang" : `${days} araw${group === "day" ? " · hatiin bawat araw" : group === "week" ? " · hatiin bawat linggo" : " · hatiin bawat buwan"}`;
-  const kp = el("div", { class: "pk" }, ...[["Kabuuang benta", peso(total.income)], ["Cash", peso(total.cash)], ["GCash", peso(total.gcash)], ["Walk-in", `${total.walkins} beses`], ...(total.foodT ? [["Pagkain (kasama)", peso(total.foodT)]] : []), ...(total.vchT ? [["Voucher (kasama sa Cash)", peso(total.vchT)]] : [])].map(([k, v]) => el("div", {}, el("span", {}, k), el("b", {}, v))));
+  const kp = el("div", { class: "pk" }, ...[["Kabuuang benta", peso(total.income)], ["Cash", peso(total.cash)], ["GCash", peso(total.gcash)], ["Walk-in", `${total.walkins} beses`], ...(total.foodT ? [["Pagkain (kasama)", peso(total.foodT)]] : []), ...(total.vchT ? [["Voucher na nagamit (kasama sa Cash)", peso(total.vchT)]] : [])].map(([k, v]) => el("div", {}, el("span", {}, k), el("b", {}, v))));
   const part = [];
   if (by === "month" || days > 1) {
     const b = el("tbody");
@@ -4444,7 +4474,7 @@ function printReport(shopName, r, by, group, rows, total) {
   if (w.l || w.c || w.g || w.m) ab.append(el("tr", { class: "walk" }, el("td", {}, `Walk-in (${w.l} beses, walang account)`), td("—"), td(peso(w.c)), td(peso(w.g)), td(fd(w)), td(peso(w.c + w.g), true), td(w.m ? mins(w.m) : "—")));
   if (leftT) ab.append(el("tr", { class: "walk" }, el("td", {}, "Benta ng pagkain (walang account sa talaan)"), td("—"), td(peso(left.c)), td(peso(left.g)), td(peso(leftT)), td(peso(leftT), true), td("—")));
   const vT = total.vchT || 0;
-  if (vT) ab.append(el("tr", { class: "walk" }, el("td", {}, "Voucher na nabenta (walang account)"), td("—"), td(peso(vT)), td(peso(0)), td("—"), td(peso(vT), true), td("—")));
+  if (vT) ab.append(el("tr", { class: "walk" }, el("td", {}, "Voucher na nagamit (walk-in at account)"), td("—"), td(peso(vT)), td(peso(0)), td("—"), td(peso(vT), true), td("—")));
   const sum = (k) => list.reduce((n, x) => n + x[k], 0) + w[k] + mo[k] + (k === "c" ? left.c + vT : k === "g" ? left.g : 0);
   const sumFood = list.reduce((n, x) => n + foodOf(x), 0) + foodOf(w) + foodOf(mo) + leftT;
   ab.append(el("tr", { class: "tot" }, el("td", {}, "Kabuuan"), td(sum("l") - w.l), td(peso(sum("c"))), td(peso(sum("g"))), td(sumFood ? peso(sumFood) : "—"), td(peso(sum("c") + sum("g"))), td("")));
@@ -4452,8 +4482,8 @@ function printReport(shopName, r, by, group, rows, total) {
   const missing = total.income - (sum("c") + sum("g"));
   if ((total.vchList || []).length) {                        // (v0.9.192) each voucher sold: number and pesos
     const vb = el("tbody");
-    for (const v of total.vchList.slice().sort((a, b) => ((a.d || "") + a.h).localeCompare((b.d || "") + b.h))) vb.append(el("tr", {}, el("td", {}, v.c), td(peso(v.a)), el("td", {}, `${days > 1 ? (v.d || "").slice(5) + " " : ""}${v.h}`), el("td", {}, staffWho(v.b)[0])));
-    part.push(el("h2", {}, `Voucher na nabenta (${total.vchList.length})`), T(["Voucher no.", "Halaga", "Oras", "Nagbenta"], vb));
+    for (const v of total.vchList.slice().sort((a, b) => ((a.d || "") + a.h).localeCompare((b.d || "") + b.h))) vb.append(el("tr", {}, el("td", {}, v.c), td(peso(v.a)), el("td", {}, `${days > 1 ? (v.d || "").slice(5) + " " : ""}${v.h}`), el("td", {}, v.p || "—")));
+    part.push(el("h2", {}, `Voucher na nagamit (${total.vchList.length})`), T(["Voucher no.", "Halaga", "Oras", "PC"], vb));
   }
   if (total.foodItems.length) {
     const ib = el("tbody"), wb = el("tbody");
@@ -4661,7 +4691,7 @@ function salesView() {
   if (w2.l || w2.c || w2.g || w2.m) accBody.append(el("tr", {}, el("td", {}, `Walk-in (${w2.l} beses, walang account)`), el("td", { class: "num" }, "—"), el("td", { class: "num" }, peso(w2.c)), el("td", { class: "num" }, peso(w2.g)), nf(w2), el("td", { class: "num" }, peso(w2.c + w2.g)), el("td", { class: "num" }, w2.m ? mins(w2.m) : "—")));
   const left2 = foodLeft(total), left2T = left2.c + left2.g;
   if (left2T) accBody.append(el("tr", {}, el("td", {}, "Benta ng pagkain (walang account sa talaan)"), el("td", { class: "num" }, "—"), el("td", { class: "num" }, peso(left2.c)), el("td", { class: "num" }, peso(left2.g)), el("td", { class: "num" }, peso(left2T)), el("td", { class: "num" }, peso(left2T)), el("td", { class: "num" }, "—")));
-  if (total.vchT) accBody.append(el("tr", {}, el("td", {}, "Voucher na nabenta (walang account)"), el("td", { class: "num" }, "—"), el("td", { class: "num" }, peso(total.vchT)), el("td", { class: "num" }, peso(0)), el("td", { class: "num" }, "—"), el("td", { class: "num" }, peso(total.vchT)), el("td", { class: "num" }, "—")));
+  if (total.vchT) accBody.append(el("tr", {}, el("td", {}, "Voucher na nagamit (walk-in at account)"), el("td", { class: "num" }, "—"), el("td", { class: "num" }, peso(total.vchT)), el("td", { class: "num" }, peso(0)), el("td", { class: "num" }, "—"), el("td", { class: "num" }, peso(total.vchT)), el("td", { class: "num" }, "—")));
   if (!total.acc.length && !left2T) accBody.append(el("tr", {}, el("td", { colspan: 7, class: "empty" }, "Wala pang datos ng account. Lalabas ito pagkatapos ma-upload ng Hub ang bagong ulat (Settings, Cloud).")));
   return el("div", { class: "page" }, ...head,
     ...(st.data.partial ? [el("p", { class: "notice warn" }, `Hanggang ${MAX_DAYS} araw lang ang detalye bawat araw. Ang mas luma ay wala sa talaan; piliin ang Ngayong taon para sa buwan-buwan.`)] : []),
