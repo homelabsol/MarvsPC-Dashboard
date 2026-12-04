@@ -328,6 +328,9 @@
   .vhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
   .vhead .range { margin: 0; }
   #vTable td.vdet { color: var(--muted); } #vTable td:last-child { width: 1%; white-space: nowrap; }
+  #vTable td.vacts button + button { margin-left: 6px; } #vTable td.vacts button { min-height: 34px; padding: 0 12px; font-size: 13px; }
+  #vTable td.vdet { white-space: normal; min-width: 150px; } #vTable td, #vTable th { padding-left: 8px; padding-right: 8px; }
+  .vhead > button { min-height: 36px; padding: 0 14px; font-size: 13px; }
   .pill.p-vnew { background: #e0ecff; color: #1e3a8a; } .pill.p-vnew i { background: #2563eb; }
   @media (max-width: 1000px) { .vmake { grid-template-columns: 1fr 1fr; } .vf-amt { grid-column: 1 / -1; } }
   @media (max-width: 640px) { .vtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vamt { grid-template-columns: repeat(3, 1fr); } }
@@ -1855,6 +1858,14 @@
   ["Nagbago ang voucher habang ginagamit. Subukan ulit.", "The voucher changed while it was being used. Try again."],
   ["Walang koneksyon sa cloud ngayon, kaya hindi ma-check ang voucher. Subukan ulit mamaya.", "No connection to the cloud right now, so the voucher cannot be checked. Try again later."],
   ["Buod ng voucher", "Voucher summary"],
+  ["Kopyahin", "Copy"], ["Nakopya", "Copied"], ["Alisin ang mga nagamit na", "Remove the used ones"], ["Alisin ang nagamit", "Remove used"], ["I-print", "Print"],
+  ["Alisin sa listahan ang {}? Nagamit na ito; mananatili sa Benta.", "Remove {} from the list? It was used; it stays in Sales."],
+  ["Walang nagamit na voucher sa listahan.", "No used vouchers in the list."],
+  ["Alisin sa listahan ang {} nagamit na voucher? Mananatili sila sa Benta at Sales Report.", "Remove {} used vouchers from the list? They stay in Sales and the Sales Report."],
+  ["✓ Naalis ang {} nagamit na voucher sa listahan.", "✓ Removed {} used vouchers from the list."], ["Hindi naalis ang lahat. Subukan ulit.", "Not all were removed. Try again."],
+  ["Magagamit ang voucher sa kahit anong PC ng shop, isang beses lang. Ang inalis na nagamit ay mananatili sa Benta.", "A voucher works on any PC of the shop, once only. A used one taken off the list stays in Sales."],
+  ["Inalis sa listahan ang nagamit na voucher {} (₱{}; nasa Benta pa rin)", "Removed the used voucher {} from the list (₱{}; still in Sales)"],
+  ["Inalis sa listahan ang {} nagamit na voucher (nasa Benta pa rin)", "Removed {} used vouchers from the list (still in Sales)"],
   // (v0.9.194) accounts that look like the one being made
   ["May kahawig na account. Siya na ba ito?", "There is a similar account. Is it the same person?"], ["Hindi siya? Ituloy lang ang paggawa ng bagong account.", "Not them? Just go on making the new account."],
   ["Siya ito → Mag-load", "That's them → Load"], ["walang phone", "no phone"], ["{} na natitira", "{} left"], ["huling laro {}", "last played {}"],
@@ -2189,6 +2200,14 @@ I18N.add([
   ["Walang naka-on na PC ng shop ngayon.", "No PC of the shop is on now."],
   // (v0.9.192) Voucher
   ["Voucher", "Voucher"], ["Voucher: {}", "Voucher: {}"], ["Magbenta ng voucher", "Sell vouchers"],
+  ["Kopyahin", "Copy"], ["Nakopya", "Copied"], ["Alisin ang mga nagamit na", "Remove the used ones"], ["Alisin ang nagamit", "Remove used"], ["I-print", "Print"],
+  ["Alisin sa listahan ang {}? Nagamit na ito; mananatili sa Benta.", "Remove {} from the list? It was used; it stays in Sales."],
+  ["Walang nagamit na voucher sa listahan.", "No used vouchers in the list."],
+  ["Alisin sa listahan ang {} nagamit na voucher? Mananatili sila sa Benta at Sales Report.", "Remove {} used vouchers from the list? They stay in Sales and the Sales Report."],
+  ["✓ Naalis ang {} nagamit na voucher sa listahan.", "✓ Removed {} used vouchers from the list."], ["Hindi naalis ang lahat. Subukan ulit.", "Not all were removed. Try again."],
+  ["Magagamit ang voucher sa kahit anong PC ng shop, isang beses lang. Ang inalis na nagamit ay mananatili sa Benta.", "A voucher works on any PC of the shop, once only. A used one taken off the list stays in Sales."],
+  ["Inalis sa listahan ang nagamit na voucher {} (₱{}; nasa Benta pa rin)", "Removed the used voucher {} from the list (₱{}; still in Sales)"],
+  ["Inalis sa listahan ang {} nagamit na voucher (nasa Benta pa rin)", "Removed {} used vouchers from the list (still in Sales)"],
   ["May kahawig na account. Siya na ba ito?", "There is a similar account. Is it the same person?"], ["Hindi siya? Ituloy lang ang paggawa ng bagong account.", "Not them? Just go on making the new account."],
   ["Siya ito → Mag-load", "That's them → Load"], ["walang phone", "no phone"], ["{} na natitira", "{} left"], ["huling galaw {}", "last activity {}"],
   // (v0.9.193) Voucher usable at once
@@ -3315,16 +3334,23 @@ function voucherBlock(s, branch) {               // (v0.9.193) usable as soon as
     const k = state(v), pill = { new: ["Hindi pa nagagamit", "p-vnew"], used: ["Nagamit", "p-vacant"], exp: ["Expired", "p-offline"] }[k];
     const made = `Ginawa ${tm(v.cAt)}`;
     const detail = k === "used" ? `Ginamit ni ${v.uBy || ""} sa ${v.uPc || ""} · ${tm(v.uAt)}` : k === "exp" ? `${made} · nag-expire ${tm(v.ex)}` : `${made} · ${v.ex ? "hanggang " + tm(v.ex) : "walang expiry"}`;
-    const acts = el("td", { class: "num" });
-    if (v.s === "new") {
-      const db = el("button", { type: "button", class: "btn-no" }, "Burahin");
-      db.onclick = async () => {
-        if (!confirm(`Burahin ang voucher ${vShow(v.code)}? Hindi na ito magagamit.`)) return;
-        const [r] = await post(`${STORE}/projects/${PROJECT}/databases/(default)/documents:commit`, JSON.stringify({ writes: [{ delete: `${vBase(s)}/${v.code}` }] }), { "Content-Type": "application/json", Authorization: "Bearer " + idToken });
-        if (!r.ok) alert("Hindi nabura."); vLoad(s, true).catch(() => {});
+    const acts = el("td", { class: "num vacts" });
+    if (k === "new") {                                              // (v0.9.195) the code, to send by chat or text
+      const cp = el("button", { type: "button" }, "Kopyahin");
+      cp.onclick = async () => {
+        try { await navigator.clipboard.writeText(vShow(v.code)); } catch (e) { const t = el("textarea", {}, vShow(v.code)); document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+        cp.textContent = "Nakopya"; setTimeout(() => { cp.textContent = "Kopyahin"; }, 1500);
       };
-      acts.append(db);
+      acts.append(cp);
     }
+    const db = el("button", { type: "button", class: "btn-no" }, "Burahin");
+    db.onclick = async () => {
+      const q = k === "used" ? `Alisin sa listahan ang ${vShow(v.code)}? Nagamit na ito; mananatili sa Benta.` : `Burahin ang voucher ${vShow(v.code)}? Hindi na ito magagamit.`;
+      if (!confirm(q)) return;
+      const [r] = await post(`${STORE}/projects/${PROJECT}/databases/(default)/documents:commit`, JSON.stringify({ writes: [{ delete: `${vBase(s)}/${v.code}` }] }), { "Content-Type": "application/json", Authorization: "Bearer " + idToken });
+      if (!r.ok) alert("Hindi nabura."); vLoad(s, true).catch(() => {});
+    };
+    acts.append(db);
     const m = minsOf(v.a);
     body.append(el("tr", {}, el("td", {}, el("b", { style: "font-family:ui-monospace,Consolas,monospace" }, vShow(v.code))), el("td", { class: "num" }, peso(v.a)),
       el("td", { class: "num" }, m != null ? mins(m) : "—"), el("td", {}, el("span", { class: "pill " + pill[1] }, el("i"), pill[0])), el("td", { class: "vdet" }, detail), acts));
@@ -3332,7 +3358,7 @@ function voucherBlock(s, branch) {               // (v0.9.193) usable as soon as
   if (!shown.length) body.append(el("tr", {}, el("td", { colspan: 6, class: "empty" }, st.rows ? "Wala pang voucher dito." : "Kinukuha…")));
   const filt = el("div", { class: "range", role: "group", "aria-label": "Ipakita" }, ...[["all", "Lahat"], ["new", "Hindi pa nagagamit"], ["used", "Nagamit"], ["exp", "Expired"]].map(([k, t]) => {
     const b = el("button", { type: "button", "aria-pressed": String(st.f === k) }, t); b.onclick = () => { st.f = k; vRedraw(); }; return b; }));
-  const pr = el("button", { type: "button", id: "vPrint" }, "I-print ang hindi pa nagagamit");
+  const pr = el("button", { type: "button", id: "vPrint" }, "I-print");
   pr.onclick = () => {
     const list = rows.filter((v) => state(v) === "new");
     if (!list.length) return alert("Walang voucher na ipi-print (lahat ay nagamit na o expired).");
@@ -3343,6 +3369,18 @@ function voucherBlock(s, branch) {               // (v0.9.193) usable as soon as
     w.document.close();
   };
   const rf = el("button", { type: "button" }, "I-refresh"); rf.onclick = () => vLoad(s, true).catch(() => {});
+  const cu = el("button", { type: "button", id: "vClearUsed" }, "Alisin ang nagamit");
+  cu.onclick = async () => {                                         // (v0.9.195) their sales stay in the reports of the PCs
+    const used = rows.filter((v) => v.s === "used");
+    if (!used.length) return alert("Walang nagamit na voucher sa listahan.");
+    if (!confirm(`Alisin sa listahan ang ${used.length} nagamit na voucher? Mananatili sila sa Benta at Sales Report.`)) return;
+    for (let i = 0; i < used.length; i += 100) {
+      const [r] = await post(`${STORE}/projects/${PROJECT}/databases/(default)/documents:commit`, JSON.stringify({ writes: used.slice(i, i + 100).map((v) => ({ delete: `${vBase(s)}/${v.code}` })) }), { "Content-Type": "application/json", Authorization: "Bearer " + idToken });
+      if (!r.ok) { alert("Hindi naalis ang lahat. Subukan ulit."); break; }
+    }
+    st.msg = `✓ Naalis ang ${used.length} nagamit na voucher sa listahan.`; st.bad = false;
+    vLoad(s, true).catch(() => {});
+  };
   return el("div", { class: "page" },
     el("section", { class: "block" }, head, ...(st.err ? [el("p", { class: "notice warn" }, st.err)] : []), tiles),
     el("section", { class: "block" }, el("h2", {}, "Gumawa ng voucher"),
@@ -3350,9 +3388,9 @@ function voucherBlock(s, branch) {               // (v0.9.193) usable as soon as
       el("div", { class: "vmake" }, el("div", { class: "vf vf-amt" }, el("span", { class: "vl" }, "Halaga bawat voucher"), amt),
         field("Ibang halaga (₱)", other), field("Dami (qty)", n), field("Expiry", ex), el("div", { class: "vf vf-go" }, el("span", { class: "vl" }, " "), make)),
       ...(sum ? [el("div", { class: "vsum" }, sum)] : []), msg),
-    el("section", { class: "block", style: "overflow-x:auto" }, el("div", { class: "vhead" }, el("h2", { style: "margin:0" }, "Mga voucher"), filt, el("span", { style: "flex:1" }), pr, rf),
+    el("section", { class: "block", style: "overflow-x:auto" }, el("div", { class: "vhead" }, el("h2", { style: "margin:0" }, "Mga voucher"), filt, el("span", { style: "flex:1" }), cu, pr, rf),
       el("table", { id: "vTable" }, el("thead", {}, el("tr", {}, ["Voucher code", "Halaga", "Oras na makukuha", "Kalagayan", "Detalye", ""].map((h, i) => el("th", { class: [1, 2, 5].includes(i) ? "num" : "" }, h)))), body),
-      el("p", { class: "empty", style: "margin:10px 0 0" }, "Magagamit ang voucher sa kahit anong PC ng shop, isang beses lang. Ang nagamit ay hindi na mabubura.")));
+      el("p", { class: "empty", style: "margin:10px 0 0" }, "Magagamit ang voucher sa kahit anong PC ng shop, isang beses lang. Ang inalis na nagamit ay mananatili sa Benta.")));
 }
 function vRedraw() { draw.force = true; try { draw(); } finally { draw.force = false; } }
 const V_WHY = { voucher_not_found: "Walang ganitong voucher.", voucher_sold: "Nabenta o nagamit na ang voucher na ito.", voucher_expired: "Expired na ang voucher na ito.", voucher_changed: "Nagbago ang voucher. Subukan ulit." };
