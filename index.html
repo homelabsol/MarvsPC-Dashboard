@@ -235,6 +235,7 @@
   .split { display:flex; height:26px; border-radius:8px; overflow:hidden; margin:10px 0 8px; background:#e6ecf5; } .split span { display:block; }
   .legend2 { display:flex; flex-wrap:wrap; gap:18px; font-size:13px; color:var(--muted); } .legend2 i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }
   .notice.warn { background:var(--warnbg); color:var(--warn); }
+  td .refused { display:block; white-space:normal; min-width:240px; max-width:360px; margin:0 0 6px; padding:6px 10px; border-radius:8px; background:var(--warnbg); color:var(--warn); font-size:12.5px; font-weight:600; line-height:1.4; }
   .printreport { display:none; }
   @media (max-width: 900px) { .top3, .two { grid-template-columns:minmax(0, 1fr); } }
   @page { size: A4; margin: 14mm; }
@@ -283,6 +284,21 @@
   .plock { margin:0; background:#f1f5f9; border:1px dashed #c9d4e4; border-radius:10px; padding:10px 12px; font-size:13px; color:#5a6b85; }
   @media (max-width:640px) { .pgrid { grid-template-columns:1fr; } }
   @media (max-width:640px) { .staffrow { grid-template-columns:1fr; } .staffrow .acts { justify-content:flex-start; } }
+  /* (v0.9.196) owner actions from here: a new attendant; a customer's new password or a deleted account */
+  .stafftools { display:flex; justify-content:flex-end; margin:0 0 10px; } .stafftools button { min-height:38px; }
+  .oedlg { width:min(480px, calc(100vw - 24px)); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .oedlg h3 { margin:0 0 4px; } .oedlg .sub { margin:0; color:var(--muted); font-size:13px; line-height:1.45; }
+  .oedlg .ofield { display:flex; flex-direction:column; gap:4px; margin:12px 0 0; font-size:13px; font-weight:600; }
+  .oedlg .ofield small { color:var(--muted); font-size:12px; font-weight:400; line-height:1.4; }
+  .oedlg .ofield input { width:100%; min-height:40px; font-weight:400; }
+  .oedlg .pwrow { display:grid; grid-template-columns:minmax(0, 1fr) auto auto; gap:6px; }
+  .oedlg .pwrow input { font-family:ui-monospace, Consolas, monospace; letter-spacing:.5px; }
+  .oedlg .pwrow button { min-height:40px; padding:0 12px; }
+  .oedlg .seg { display:flex; gap:6px; margin:12px 0 0; } .oedlg .seg button { flex:1; min-height:40px; }
+  .oedlg .seg button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .oedlg .warnbox { margin:12px 0 0; padding:10px 12px; border-radius:10px; background:var(--warnbg); color:var(--warn); font-size:13px; line-height:1.45; }
+  .oedlg .notice { margin:12px 0 0; } .oedlg .acts { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; }
+  td .accacts { display:flex; gap:6px; flex-wrap:wrap; } td .accacts button { min-height:36px; padding:0 12px; white-space:nowrap; }
   .raterow { display:grid; grid-template-columns:auto minmax(70px, 1fr) auto minmax(80px, 1fr) auto auto; gap:8px; align-items:center; }
   .raterow button { min-height:38px; padding:0 12px; }
   /* (v0.9.188) cashier mode on the attendant's phone */
@@ -1795,6 +1811,13 @@
   ["lampas sa limit ngayong araw", "over today's limit"], ["mali ang utos", "wrong order"], ["walang ganitong username", "no such username"],
   ["kulang ang oras ng account", "the account does not have enough time"], ["mali ang GCash reference", "wrong GCash reference"],
   ["nagamit na ang GCash reference", "the GCash reference was used already"], ["walang dahilan", "no reason"],
+  ["Hindi nagawa ang bantay na {} mula sa dashboard: {}", "The attendant {} was not made from the dashboard: {}"],
+  ["Hindi napalitan ang password ni {} mula sa dashboard: {}", "The password of {} was not changed from the dashboard: {}"],
+  ["Hindi nabura ang account ni {} mula sa dashboard: {}", "The account of {} was not deleted from the dashboard: {}"],
+  ["Hindi nagawa ang account na {} mula sa dashboard: {}", "The account {} was not made from the dashboard: {}"],
+  ["hindi naka-on ang pag-edit mula sa dashboard", "editing from the dashboard is not on"], ["may bantay na may ganyang username", "there is an attendant with that username"],
+  ["mali ang username", "wrong username"], ["mali ang password", "wrong password"], ["mali ang pangalan", "wrong name"],
+  ["naglalaro pa ang account", "the account is still playing"], ["walang internet", "no internet"],
   ["Nag-login ang bantay sa cloud dashboard (phone)", "The attendant logged in on the cloud dashboard (phone)"], ["cloud dashboard (phone)", "cloud dashboard (phone)"],
   ["Nag-logout ang bantay sa cloud dashboard (phone)", "The attendant logged out of the cloud dashboard (phone)"],
   ["Na-logout ang bantay sa cloud dashboard: walang galaw", "The attendant was logged out of the cloud dashboard: no activity"],
@@ -2255,6 +2278,57 @@ I18N.add([
   ["Voucher no.", "Voucher no."], ["Oras", "Time"], ["Nagbenta", "Sold by"], ["Voucher na nabenta (walang account)", "Vouchers sold (no account)"],
   ["Voucher na nabenta ({})", "Vouchers sold ({})"], ["Voucher (kasama sa Cash)", "Vouchers (in Cash)"],
   ["Walang listahan ng voucher sa saklaw na ito (buwan-buwan lang ang nasa cloud).", "No voucher list for this range (only monthly totals are in the cloud)."], ["Gumawa ng account na {} mula sa cloud dashboard", "Created the account {} from the cloud dashboard"],
+  // (v0.9.196) the reason a request was refused, a new attendant, a customer's password or deleted account, the request history
+  ["Tinanggihan ng PC: lampas sa ₱{} na limit bawat request. Itaas ang \"Pinakamalaki bawat request\" sa Settings → Phone at cloud, tapos Subukan ulit.", "Refused by the PC: over the ₱{} limit per request. Raise \"Largest per request\" in Settings → Phone and cloud, then Try again."],
+  ["Tinanggihan ng PC: aabot na sa ₱{} na limit ngayong araw. Itaas ang \"Limit bawat araw\" sa Settings → Phone at cloud, tapos Subukan ulit.", "Refused by the PC: this would pass today's ₱{} limit. Raise \"Daily limit\" in Settings → Phone and cloud, then Try again."],
+  ["Tinanggihan ng PC: naka-off ang Approve mula sa phone. I-on ito sa Settings → Phone at cloud.", "Refused by the PC: Approve from the phone is off. Turn it on in Settings → Phone and cloud."],
+  ["Tinanggihan ng PC: luma na ang utos. Subukan ulit.", "Refused by the PC: the order is too old. Try again."],
+  ["Hindi naisagawa ng PC. Tingnan ang Log ng PC, tapos Subukan ulit.", "The PC could not do it. Check the PC's Log, then Try again."],
+  ["Naka-off ang \"Payagan ang pag-edit mula sa dashboard\". I-on ito sa admin page ng PC (Settings, Cloud).", "\"Allow editing from the dashboard\" is off. Turn it on on the PC's admin page (Settings, Cloud)."],
+  ["May bantay na may ganyang username. Pumili ng iba.", "There is an attendant with that username. Choose another."],
+  ["Username: 3 hanggang 20 letra, numero, o underscore (_) lang.", "Username: 3 to 20 letters, numbers or underscore (_) only."],
+  ["Ang password ay 6 hanggang 64 na character.", "The password is 6 to 64 characters."],
+  ["Ilagay ang buong pangalan (2 hanggang 60 letra).", "Enter the full name (2 to 60 letters)."],
+  ["Naglalaro pa ang account na ito. Burahin pagkatapos niyang mag-logout.", "This account is still playing. Delete it after the customer logs out."],
+  ["Walang internet ang PC ngayon. Subukan ulit mamaya.", "The PC has no internet now. Try again later."],
+  ["I-type nang tama ang username para sigurado.", "Type the username correctly to be sure."],
+  ["Gumawa ng bagong password", "Make a new password"],
+  ["Magdagdag ng bantay", "Add an attendant"],
+  ["Gagawin ito ng isang naka-on na PC ng shop, tapos kakalat sa lahat ng PC. Hiwalay ang password na ito sa admin password mo.", "A PC of the shop that is on makes it, then it reaches every PC. This password is separate from your admin password."],
+  ["Makikita sa Log at sa Benta bawat bantay.", "Shown in the Log and in Sales per attendant."],
+  ["Gamit niya sa pag-login: 3 hanggang 20 letra, numero, o _.", "What they log in with: 3 to 20 letters, numbers or _."],
+  ["Ibigay ito sa bantay. Hindi na ito makikita ulit pagkasara nito.", "Give it to the attendant. It cannot be seen again after this is closed."],
+  ["Gumawa ng bantay", "Make the attendant"],
+  ["Ilagay ang buong pangalan ng bantay.", "Enter the attendant's full name."],
+  ["Ang password ay hindi bababa sa 6 na character.", "The password is at least 6 characters."],
+  ["✓ Nagawa si {} ({}). Password: {}. Ibigay ito sa bantay. Pindutin ang \"Pahintulot\" sa tabi ng pangalan niya para piliin ang puwede niyang gawin.", "✓ {} ({}) was made. Password: {}. Give it to the attendant. Press \"Permissions\" next to the name to choose what they can do."],
+  ["Nagawa si {} ({}). Lalabas siya rito at sa lahat ng PC sa loob ng mga 1 minuto.", "{} ({}) was made. They show here and on every PC within about 1 minute."],
+  ["Bagong password", "New password"],
+  ["Para sa customer na nakalimot ng password. Gagana agad sa lahat ng PC ng shop.", "For a customer who forgot the password. It works at once on every PC of the shop."],
+  ["Ibigay ito sa customer. Puwede niya itong palitan sa timer pagkatapos.", "Give it to the customer. They can change it on the timer afterwards."],
+  ["I-type ang username para sigurado", "Type the username to be sure"],
+  ["Account: {}", "Account: {}"],
+  ["Mabubura ang account at ang natitirang oras nito ({}). Hindi na ito maibabalik. Mananatili ang benta at ang Log.", "The account and its time left ({}) will be deleted. It cannot be brought back. The sales and the Log stay."],
+  ["Mabubura ang account at ang natitirang oras nito. Hindi na ito maibabalik. Mananatili ang benta at ang Log.", "The account and its time left will be deleted. It cannot be brought back. The sales and the Log stay."],
+  ["I-save ang password", "Save the password"],
+  ["✓ Napalitan ang password ni {}. Bagong password: {}. Ibigay ito sa customer.", "✓ The password of {} was changed. New password: {}. Give it to the customer."],
+  ["✓ Nabura ang account ni {}.", "✓ The account of {} was deleted."],
+  ["Password / Burahin", "Password / Delete"],
+  ["Wala pang bantay sa cloud. Gumawa rito o sa admin page ng kahit anong PC (Settings, Mga bantay); lalabas ito sa lahat ng PC ng shop.", "No attendant in the cloud yet. Make one here or on the admin page of any PC (Settings, Attendants); it shows on every PC of the shop."],
+  ["Iisang listahan para sa lahat ng PC ng shop. Puwede kang gumawa ng bantay dito o sa admin page ng kahit anong PC. Ang pag-reset ng password ng bantay ay sa admin page ng PC.", "One list for every PC of the shop. You can make an attendant here or on the admin page of any PC. Resetting an attendant's password is on the PC's admin page."],
+  ["Iisang listahan para sa lahat ng PC ng shop. Para makagawa ng bantay at mapalitan ang pahintulot dito, i-on ang \"Payagan ang pag-edit mula sa dashboard\" sa admin page ng PC (Settings, Cloud).", "One list for every PC of the shop. To make attendants and change permissions here, turn on \"Allow editing from the dashboard\" on the PC's admin page (Settings, Cloud)."],
+  ["Kasaysayan ng mga request (7 araw)", "Request history (7 days)"],
+  ["Lahat ng na-approve o na-reject, saan man ginawa: sa PC, ng bantay, o mula sa phone mo. Ang huling 60.", "Everything approved or rejected, wherever it was done: on the PC, by an attendant, or from your phone. The last 60."],
+  ["Reset ng password", "Password reset"],
+  ["Naaprubahan", "Approved"],
+  ["Na-reject", "Rejected"],
+  ["Desisyon", "Decision"],
+  ["Sino", "Who"],
+  ["Wala pang na-approve o na-reject sa nakaraang 7 araw.", "Nothing approved or rejected in the last 7 days."],
+  ["Hindi pinayagan ng cloud. I-publish ang bagong database.rules.json sa Firebase para makita ang kasaysayan.", "The cloud did not allow it. Publish the new database.rules.json in Firebase to see the history."],
+  ["Hindi makuha ang kasaysayan ngayon. Susubukan ulit.", "The history cannot be read now. It will try again."],
+  ["₱{} · Cash", "₱{} · Cash"],
+  ["₱{} · GCash", "₱{} · GCash"],
 ]);
 
 </script>
@@ -2879,14 +2953,36 @@ function settleDecisions() {
   }
   if (!Object.keys(decided).length && Date.now() > fastUntil) fastUntil = 0;
 }
+// (v0.9.196) The Hub refused a decision (user, Dec 8, 2026: a ₱240 request stayed at "Hinihintay ang Hub…"): its answer rides in the
+// "I am alive" signal (op {id, ok: false, w, m = the limit that was hit}). Kept with the decision until "Subukan ulit".
+function refusalOf(shopId, id, sent) {
+  if (!sent) return null;
+  if (sent.why) return sent;
+  const op = (alive[shopId] || {}).op;
+  if (op && op.ok === false && op.id === String(id).slice(0, 40)) { sent.why = op.w || "failed"; sent.lim = op.m || 0; return sent; }
+  return null;
+}
+function refusalText(x) {
+  if (x.why === "too_big") return `Tinanggihan ng PC: lampas sa ₱${x.lim} na limit bawat request. Itaas ang "Pinakamalaki bawat request" sa Settings → Phone at cloud, tapos Subukan ulit.`;
+  if (x.why === "daily_limit") return `Tinanggihan ng PC: aabot na sa ₱${x.lim} na limit ngayong araw. Itaas ang "Limit bawat araw" sa Settings → Phone at cloud, tapos Subukan ulit.`;
+  if (x.why === "off") return "Tinanggihan ng PC: naka-off ang Approve mula sa phone. I-on ito sa Settings → Phone at cloud.";
+  if (x.why === "stale") return "Tinanggihan ng PC: luma na ang utos. Subukan ulit.";
+  return "Hindi naisagawa ng PC. Tingnan ang Log ng PC, tapos Subukan ulit.";
+}
+function refusalCell(act, x, id) {
+  const again = el("button", { type: "button" }, "Subukan ulit");
+  again.onclick = () => { delete decided[id]; draw(); };
+  act.append(el("span", { class: "refused" }, refusalText(x)), again);
+}
 function requestsBlock(s, branch) {
   const list = s.pendingList || [], body = el("tbody");
   for (const q of list) {
     const act = el("td", { class: "act" });
     const row = el("tr", {}, el("td", {}, timeText(q.c)), el("td", {}, el("b", {}, q.u)), el("td", {}, `₱${q.a} (${mins(q.m)})`),
       el("td", {}, q.k === "cash" ? "Cash: ibibigay sa bantay" : `GCash ref ${q.r}`), act);
-    const sent = decided[q.id];
-    if (sent) {
+    const sent = decided[q.id], refused = refusalOf(q._shop || s.shopId, q.id, sent);
+    if (refused) refusalCell(act, refused, q.id);
+    else if (sent) {
       // Pressed already: do not show the buttons again while the Hub has not answered.
       const late = Date.now() - sent.at > 60000;
       act.append(el("span", {}, late ? "Hindi pa sumasagot ang Hub. Patay ba ito, o walang internet? " : `Naipadala (${sent.d === "approve" ? "Approve" : "Reject"}). Hinihintay ang Hub… `));
@@ -2904,8 +3000,9 @@ function requestsBlock(s, branch) {
   const done = notice && Date.now() < notice.until ? el("p", { class: "notice" }, notice.text) : null;
   const resetRows = el("tbody");
   for (const q0 of s.resetList || []) {                                       // customers who forgot the password: the owner approves, the customer types the new one at the PC
-    const q = { ...q0, reset: true }, act = el("td", { class: "act" }), sent = decided[q.id];
-    if (sent) act.append(el("span", {}, `Naipadala (${sent.d === "approve" ? "Approve" : "Reject"}). Hinihintay ang Hub… `));
+    const q = { ...q0, reset: true }, act = el("td", { class: "act" }), sent = decided[q.id], refused = refusalOf(q._shop || s.shopId, q.id, sent);
+    if (refused) refusalCell(act, refused, q.id);
+    else if (sent) act.append(el("span", {}, `Naipadala (${sent.d === "approve" ? "Approve" : "Reject"}). Hinihintay ang Hub… `));
     else if (s.remote) {
       const ok = el("button", { type: "button", class: "btn-ok", style: "margin-right:6px" }, "Aprubahan"), no = el("button", { type: "button", class: "btn-no" }, "Reject");
       ok.onclick = () => decideRequest(q._shop || s.shopId, q, "approve", ok); no.onclick = () => decideRequest(q._shop || s.shopId, q, "reject", no);
@@ -2922,8 +3019,10 @@ function requestsBlock(s, branch) {
   const foodRows = el("tbody");
   for (const q of fd.p) {
     const act = el("td", { class: "act" });
-    const sent = Object.values(decided).find((x) => x.food && x.order === q.id);
-    if (sent) act.append(el("span", {}, `Naipadala. Hinihintay ang Hub… `));
+    const sentKey = Object.keys(decided).find((k) => decided[k].food && decided[k].order === q.id), sent = sentKey && decided[sentKey];
+    const refused = sent && refusalOf(q._shop || s.shopId, sentKey, sent);
+    if (refused) refusalCell(act, refused, sentKey);
+    else if (sent) act.append(el("span", {}, `Naipadala. Hinihintay ang Hub… `));
     else if (s.remote) {                                            // the same switch as for loads: "Approve mula sa phone"
       const mk = (label, cls, action) => { const b = el("button", { type: "button", class: cls, style: "margin-right:6px" }, label); b.onclick = () => decideFood(q._shop || s.shopId, q, action, b); return b; };
       if (q.s === "new" && q.k !== "cash") act.append(mk("Tanggapin ang bayad", "btn-ok", "accept"));
@@ -2936,10 +3035,45 @@ function requestsBlock(s, branch) {
   const foods = (fd.p.length || fd.n) ? [el("h2", { style: "margin-top:18px" }, "Order ng pagkain"),
     el("p", { class: "empty", style: "margin:0 0 8px" }, `Naihatid ngayon: ${fd.n} order, ₱${fd.a} (hiwalay sa benta ng oras). ${s.remote ? "Puwede mong tanggapin at i-mark na naihatid dito." : "Naka-off ang pag-approve mula sa phone (admin page ng shop, Settings, Cloud); sa admin page ng PC lang ito matatanggap at maihahatid."}`),
     ...(fd.p.length ? [el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Oras"), el("th", {}, "PC"), el("th", {}, "Order"), el("th", {}, "Halaga"), el("th", {}, "Bayad"), el("th", {}, ""))), foodRows)] : [])] : [];
-  return el("section", { class: "block", style: "overflow-x:auto" }, el("h2", {}, branch ? `Mga request na naghihintay: ${branch}` : "Mga request na naghihintay"), ...(done ? [done] : []),
+  const waiting = el("section", { class: "block", style: "overflow-x:auto" }, el("h2", {}, branch ? `Mga request na naghihintay: ${branch}` : "Mga request na naghihintay"), ...(done ? [done] : []),
     el("p", { class: "empty", style: "margin:0 0 8px" }, s.remote ? "Tingnan muna sa GCash app mo kung pumasok ang bayad at tugma ang reference number bago i-approve."
       : "Naka-off ang pag-approve mula sa phone. I-on sa admin page ng shop (Settings, Cloud)."),
     el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Oras"), el("th", {}, "Username"), el("th", {}, "Halaga"), el("th", {}, "Bayad"), el("th", {}, ""))), body), ...resets, ...foods);
+  return el("div", { class: "page" }, waiting, historyBlock(s));
+}
+// ----- (v0.9.196, C14) Who approved or rejected the requests, the last 7 days, wherever it was done (the PC, an attendant, the phone).
+// The PCs write one small line each in the free Realtime Database (rqh); one small read here, at most once a minute.
+const rqhCache = {};
+const RQH_DAYS = 7;
+async function rqhLoad(s) {
+  const c = rqhCache[s.shopId];
+  rqhCache[s.shopId] = { lines: (c && c.lines) || [], err: (c && c.err) || "", at: Date.now(), busy: true };
+  const start = String(Date.now() - RQH_DAYS * 86400000).padStart(13, "0");
+  let lines = null, err = "";
+  try {
+    const r = await fetch(`${RTDB}/rqh/${uid}/${gk(s.shopId)}.json?orderBy=${encodeURIComponent('"$key"')}&startAt=${encodeURIComponent(JSON.stringify(start))}&limitToLast=60&auth=${encodeURIComponent(idToken)}`);
+    if (r.ok) lines = Object.values((await r.json()) || {}).sort((a, b) => b.at - a.at);
+    else err = r.status === 401 || r.status === 403 ? "rules" : "net";
+  } catch (e) { err = "net"; }
+  rqhCache[s.shopId] = { lines: lines || rqhCache[s.shopId].lines, err: lines ? "" : err, at: Date.now(), busy: false };
+  if (section === "requests") draw();
+}
+function historyBlock(s) {
+  const c = rqhCache[s.shopId];
+  if (!c || (!c.busy && Date.now() - c.at > 60000)) rqhLoad(s);
+  const lines = (c && c.lines) || [], body = el("tbody");
+  const when = (at) => new Date(at).toLocaleString(LOC(), { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  for (const x of lines) {
+    body.append(el("tr", {}, el("td", {}, when(x.at)), el("td", {}, el("b", {}, x.u || "—")),
+      el("td", {}, x.t === "rs" ? "Reset ng password" : `₱${x.a} · ${x.m === "gcash" ? "GCash" : "Cash"}`),
+      el("td", {}, el("span", { class: "spill " + (x.d ? "ok" : "warn") }, x.d ? "Naaprubahan" : "Na-reject")), el("td", {}, x.by || "—")));
+  }
+  if (!lines.length) body.append(el("tr", {}, el("td", { colspan: 5, class: "empty" }, !c || c.busy ? "Sandali…" : "Wala pang na-approve o na-reject sa nakaraang 7 araw.")));
+  const note = c && c.err ? el("p", { class: "notice warn" }, c.err === "rules" ? "Hindi pinayagan ng cloud. I-publish ang bagong database.rules.json sa Firebase para makita ang kasaysayan." : "Hindi makuha ang kasaysayan ngayon. Susubukan ulit.") : null;
+  return el("section", { class: "block", style: "overflow-x:auto", id: "rqhBlock" }, el("h2", {}, "Kasaysayan ng mga request (7 araw)"),
+    el("p", { class: "empty", style: "margin:0 0 8px" }, "Lahat ng na-approve o na-reject, saan man ginawa: sa PC, ng bantay, o mula sa phone mo. Ang huling 60."),
+    ...(note ? [note] : []),
+    el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Oras"), el("th", {}, "Username"), el("th", {}, "Request"), el("th", {}, "Desisyon"), el("th", {}, "Sino"))), body));
 }
 function dayText(iso) { return iso ? new Date(iso).toLocaleDateString(LOC(), { month: "short", day: "numeric" }) : "—"; }
 // The true balance of an account is the one in the cloud (every Hub adds to it); a Hub's own copy can be older. Read once for the
@@ -2972,7 +3106,9 @@ function accountsBlock(s, branch) {
       body.append(el("tr", {}, el("td", {}, el("b", {}, a.u)), el("td", {}, a.n || "—"), el("td", {}, dayText(a.c)),
       pc ? el("td", { "data-ends": pc.endsAt, title: "Naglalaro ngayon" }, clock(pc.endsAt - Date.now() / 1000)) : el("td", {}, m === undefined ? "—" : mins(m)),
       el("td", {}, a.w || a.weak ? el("span", { class: "pill p-maintenance" }, el("i"), "Mahina (4 digit)") : el("span", { class: "empty" }, "Maayos")),
-      el("td", {}, (() => { const b = el("button", { type: "button", class: "moneyBtn", "data-u": a.u }, "Load / Bawas"); b.onclick = () => openMoney(s, a.u, pc ? null : m); return b; })())));
+      el("td", {}, el("div", { class: "accacts" },
+        (() => { const b = el("button", { type: "button", class: "moneyBtn", "data-u": a.u }, "Load / Bawas"); b.onclick = () => openMoney(s, a.u, pc ? null : m); return b; })(),
+        (() => { const b = el("button", { type: "button", class: "accBtn", "data-u": a.u }, "Password / Burahin"); b.onclick = () => openAccEdit(s, a.u, pc ? null : m); return b; })()))));
     }
     if (!rows.length) body.append(el("tr", {}, el("td", { colspan: 6, class: "empty" }, searching ? "Walang nakita." : "Wala pang account.")));
   };
@@ -4273,15 +4409,161 @@ function staffLoad(s) {
     .catch(() => { staffCache[s.shopId] = { error: "denied" }; })
     .finally(() => { if (section === "settings") draw(); });
 }
+// ----- (v0.9.196) Owner actions done by ONE live PC of the shop (decisions/<uid>/<hub>/<op>~money): a new attendant (k "staffnew",
+// needs "Payagan ang pag-edit mula sa dashboard"), a customer's new password (k "pwreset") or a deleted account (k "delacc"), both
+// with "Approve mula sa phone". The PC does what its own admin page does and deletes the note; its answer is the alive op.
+const OE_WHY = { dash_off: "Naka-off ang \"Payagan ang pag-edit mula sa dashboard\". I-on ito sa admin page ng PC (Settings, Cloud).",
+  off: "Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.",
+  stale: "Luma na ang utos. Ulitin.", bad: "Mali ang utos.", staff_exists: "May bantay na may ganyang username. Pumili ng iba.",
+  invalid_username: "Username: 3 hanggang 20 letra, numero, o underscore (_) lang.", invalid_password: "Ang password ay 6 hanggang 64 na character.",
+  invalid_name: "Ilagay ang buong pangalan (2 hanggang 60 letra).", player_not_found: "Walang ganitong username sa shop.",
+  player_playing: "Naglalaro pa ang account na ito. Burahin pagkatapos niyang mag-logout.", cloud_needed: "Walang internet ang PC ngayon. Subukan ulit mamaya.",
+  confirm_username: "I-type nang tama ang username para sigurado." };
+function newPassword() {                              // 8 letters and numbers that are easy to read aloud (no 0/o, 1/l/i)
+  const A = "abcdefghjkmnpqrstuvwxyz23456789", b = new Uint32Array(8);
+  crypto.getRandomValues(b);
+  return Array.from(b, (x) => A[x % A.length]).join("");
+}
+async function ownerOrder(s, body) {
+  const hub = (s.members || [s]).find((x) => hubState(x).ok);
+  if (!hub) return { err: "Walang naka-on na PC ng shop ngayon. Subukan kapag may naka-on na." };
+  const op = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  try {
+    const r = await fetch(`${RTDB}/decisions/${uid}/${hub.shopId}/${op}~money.json?auth=${encodeURIComponent(idToken)}`,
+      { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ d: "approve", at: { ".sv": "timestamp" }, ...body }) });
+    if (!r.ok) return { err: r.status === 401 || r.status === 403 ? "Hindi pinayagan ng cloud. I-publish ang bagong database.rules.json sa Firebase." : "Hindi naipadala. Subukan ulit." };
+  } catch (e) { return { err: "Hindi naipadala. Subukan ulit." }; }
+  const t0 = Date.now();
+  while (Date.now() - t0 < 90000) {
+    await new Promise((res) => setTimeout(res, 2500));
+    await loadAlive().catch(() => {});
+    const a = (alive[hub.shopId] || {}).op;
+    if (a && a.id === op) return a.ok ? { ok: true, m: a.m } : { err: "Hindi naisagawa: " + (OE_WHY[a.w] || a.w) };
+  }
+  return { err: "Hindi pa sumasagot ang PC. Patay ba ito, o walang internet? Tingnan ang Log bago ulitin." };
+}
+function oeSay(d, t, bad) { const n = d.querySelector(".notice"); n.textContent = t; n.className = "notice" + (bad ? " warn" : ""); n.style.display = t ? "" : "none"; }
+function oeField(label, help, input) { return el("label", { class: "ofield" }, el("span", {}, label), input, help ? el("small", {}, help) : ""); }
+function pwRow(id) {
+  const input = el("input", { id, type: "text", maxlength: "64", autocomplete: "off", spellcheck: "false" });
+  const gen = el("button", { type: "button", title: "Gumawa ng bagong password" }, "Bago");
+  const copy = el("button", { type: "button" }, "Kopyahin");
+  gen.onclick = () => { input.value = newPassword(); input.dispatchEvent(new Event("input")); };
+  copy.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(input.value).catch(() => {}); copy.textContent = "Nakopya"; setTimeout(() => { copy.textContent = "Kopyahin"; }, 1500); };
+  return el("div", { class: "pwrow" }, input, gen, copy);
+}
+let stNew = null;
+function openStaffNew(s) {
+  let d = document.getElementById("stNewDlg");
+  if (!d) {
+    d = el("dialog", { id: "stNewDlg", class: "oedlg", "aria-labelledby": "stNewTitle" },
+      el("h3", { id: "stNewTitle" }, "Magdagdag ng bantay"),
+      el("p", { class: "sub" }, "Gagawin ito ng isang naka-on na PC ng shop, tapos kakalat sa lahat ng PC. Hiwalay ang password na ito sa admin password mo."),
+      oeField("Buong pangalan", "Makikita sa Log at sa Benta bawat bantay.", el("input", { id: "stNewN", maxlength: "60", autocomplete: "off" })),
+      oeField("Username", "Gamit niya sa pag-login: 3 hanggang 20 letra, numero, o _.", el("input", { id: "stNewU", maxlength: "20", autocomplete: "off", spellcheck: "false" })),
+      oeField("Password", "Ibigay ito sa bantay. Hindi na ito makikita ulit pagkasara nito.", pwRow("stNewP")),
+      el("p", { class: "notice", style: "display:none" }),
+      el("div", { class: "acts" }, el("button", { type: "button", id: "stNewClose" }, "Isara"), el("button", { type: "button", class: "btn-ok", id: "stNewGo" }, "Gumawa ng bantay")));
+    document.body.append(d);
+    d.querySelector("#stNewClose").onclick = () => { stNew = null; d.close(); };
+    d.querySelector("#stNewGo").onclick = sendStaffNew;
+  }
+  stNew = { s, busy: false };
+  d.querySelector("#stNewN").value = ""; d.querySelector("#stNewU").value = ""; d.querySelector("#stNewP").value = newPassword();
+  d.querySelectorAll("input").forEach((i) => { i.disabled = false; });
+  d.querySelector("#stNewGo").disabled = false; d.querySelector("#stNewGo").hidden = false;
+  oeSay(d, "");
+  d.showModal();
+}
+async function sendStaffNew() {
+  const d = document.getElementById("stNewDlg"), x = stNew;
+  if (!x || x.busy) return;
+  const n = d.querySelector("#stNewN").value.trim().replace(/\s+/g, " "), u = d.querySelector("#stNewU").value.trim(), p = d.querySelector("#stNewP").value;
+  if (n.length < 2) return oeSay(d, "Ilagay ang buong pangalan ng bantay.", true);
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(u)) return oeSay(d, OE_WHY.invalid_username, true);
+  if (p.length < 6) return oeSay(d, "Ang password ay hindi bababa sa 6 na character.", true);
+  x.busy = true; d.querySelector("#stNewGo").disabled = true;
+  oeSay(d, "Naipadala. Hinihintay ang PC…");
+  const res = await ownerOrder(x.s, { k: "staffnew", u, n, p });
+  x.busy = false;
+  if (stNew !== x) return;
+  if (!res.ok) { d.querySelector("#stNewGo").disabled = false; return oeSay(d, res.err, true); }
+  d.querySelectorAll("input").forEach((i) => { i.disabled = true; });
+  d.querySelector("#stNewGo").hidden = true;
+  oeSay(d, `✓ Nagawa si ${n} (${u}). Password: ${p}. Ibigay ito sa bantay. Pindutin ang "Pahintulot" sa tabi ng pangalan niya para piliin ang puwede niyang gawin.`);
+  staffMsg[x.s.shopId] = { ok: `Nagawa si ${n} (${u}). Lalabas siya rito at sa lahat ng PC sa loob ng mga 1 minuto.` };
+  for (const ms of [5000, 20000, 60000]) setTimeout(() => { delete staffCache[x.s.shopId]; if (section === "settings") draw(); }, ms);
+}
+let accEdit = null;
+function openAccEdit(s, user, m) {
+  let d = document.getElementById("accDlg");
+  if (!d) {
+    d = el("dialog", { id: "accDlg", class: "oedlg", "aria-labelledby": "accTitle" },
+      el("h3", { id: "accTitle" }),
+      el("div", { class: "seg" }, el("button", { type: "button", "data-t": "pw", "aria-pressed": "true" }, "Bagong password"),
+        el("button", { type: "button", "data-t": "del", "aria-pressed": "false" }, "Burahin ang account")),
+      el("div", { id: "accPw" },
+        el("p", { class: "sub", style: "margin-top:10px" }, "Para sa customer na nakalimot ng password. Gagana agad sa lahat ng PC ng shop."),
+        oeField("Bagong password", "Ibigay ito sa customer. Puwede niya itong palitan sa timer pagkatapos.", pwRow("accP"))),
+      el("div", { id: "accDel", hidden: "" },
+        el("p", { class: "warnbox", id: "accDelWarn" }),
+        oeField("I-type ang username para sigurado", "", el("input", { id: "accC", maxlength: "20", autocomplete: "off", spellcheck: "false" }))),
+      el("p", { class: "notice", style: "display:none" }),
+      el("div", { class: "acts" }, el("button", { type: "button", id: "accClose" }, "Isara"), el("button", { type: "button", id: "accGo" })));
+    document.body.append(d);
+    d.querySelector("#accClose").onclick = () => { accEdit = null; d.close(); };
+    d.querySelectorAll(".seg button").forEach((b) => { b.onclick = () => { if (accEdit && !accEdit.busy) { accEdit.tab = b.dataset.t; oeSay(d, ""); accDraw(); } }; });
+    d.querySelector("#accGo").onclick = sendAccEdit;
+  }
+  accEdit = { s, u: user, m, tab: "pw", busy: false, done: false };
+  d.querySelector("#accP").value = newPassword(); d.querySelector("#accC").value = "";
+  d.querySelectorAll("input").forEach((i) => { i.disabled = false; });
+  oeSay(d, s.remote ? "" : OE_WHY.off, !s.remote);
+  accDraw();
+  d.showModal();
+}
+function accDraw() {
+  const d = document.getElementById("accDlg"), x = accEdit, pw = x.tab === "pw";
+  d.querySelector("#accTitle").textContent = `Account: ${x.u}`;
+  d.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === x.tab)));
+  d.querySelector("#accPw").hidden = !pw; d.querySelector("#accDel").hidden = pw;
+  d.querySelector("#accDelWarn").textContent = `Mabubura ang account at ang natitirang oras nito${typeof x.m === "number" ? ` (${mins(x.m)})` : ""}. Hindi na ito maibabalik. Mananatili ang benta at ang Log.`;
+  d.querySelector("#accC").placeholder = x.u;
+  const go = d.querySelector("#accGo");
+  go.textContent = pw ? "I-save ang password" : "Burahin ang account"; go.className = pw ? "primary" : "btn-no";
+  go.hidden = x.done; go.disabled = x.busy || !x.s.remote;
+}
+async function sendAccEdit() {
+  const d = document.getElementById("accDlg"), x = accEdit;
+  if (!x || x.busy || !x.s.remote) return;
+  const pw = x.tab === "pw", p = d.querySelector("#accP").value;
+  if (pw && p.length < 6) return oeSay(d, "Ang password ay hindi bababa sa 6 na character.", true);
+  if (!pw && d.querySelector("#accC").value.trim().toLowerCase() !== x.u.toLowerCase()) return oeSay(d, OE_WHY.confirm_username, true);
+  x.busy = true; accDraw();
+  oeSay(d, "Naipadala. Hinihintay ang PC…");
+  const res = await ownerOrder(x.s, pw ? { k: "pwreset", u: x.u, p } : { k: "delacc", u: x.u });
+  x.busy = false;
+  if (accEdit !== x) return;
+  if (!res.ok) { accDraw(); return oeSay(d, res.err, true); }
+  x.done = true; d.querySelectorAll("input").forEach((i) => { i.disabled = true; });
+  accDraw();
+  if (pw) return oeSay(d, `✓ Napalitan ang password ni ${x.u}. Bagong password: ${p}. Ibigay ito sa customer.`);
+  oeSay(d, `✓ Nabura ang account ni ${x.u}.`);
+  x.s.recent = (x.s.recent || []).filter((a) => a.u.toLowerCase() !== x.u.toLowerCase());
+  const c = accCloud[x.s.shopId]; if (c) delete c[x.u.toLowerCase()];
+  lastStamp = ""; load().catch(() => {}); draw();
+}
 function staffCard(s, editable) {
   const st = staffCache[s.shopId];
   if (!st) staffLoad(s);
   const msg = staffMsg[s.shopId];
   const extra = msg ? [el("p", { class: "notice" + (msg.bad ? " warn" : ""), style: "margin:10px 0 0", id: "staffNote" }, msg.bad || msg.ok)] : [];
   if (!st || st.busy) return card("staff", "Mga bantay", null, el("p", { class: "empty" }, "Sandali…"));
+  const addBtn = () => { const b = el("button", { type: "button", class: "btn-ok", id: "stNewOpen" }, "Magdagdag ng bantay"); b.onclick = () => openStaffNew(s); return el("div", { class: "stafftools" }, b); };
   if (st.error) return card("staff", "Mga bantay", null, desc(st.error === "none"
-    ? "Wala pang bantay sa cloud. Gumawa ng bantay sa admin page ng kahit anong PC (Settings, Mga bantay); lalabas ito rito at sa lahat ng PC ng shop. Kailangan ang v0.9.183 sa mga PC at ang bagong Firestore Rules."
-    : "Hindi makuha ang mga bantay mula sa cloud. Tingnan kung napa-publish na ang bagong Firestore Rules."), ...extra);
+    ? (editable ? "Wala pang bantay sa cloud. Gumawa rito o sa admin page ng kahit anong PC (Settings, Mga bantay); lalabas ito sa lahat ng PC ng shop."
+      : "Wala pang bantay sa cloud. Gumawa ng bantay sa admin page ng kahit anong PC (Settings, Mga bantay); lalabas ito rito at sa lahat ng PC ng shop. Kailangan ang v0.9.183 sa mga PC at ang bagong Firestore Rules.")
+    : "Hindi makuha ang mga bantay mula sa cloud. Tingnan kung napa-publish na ang bagong Firestore Rules."), ...(editable && st.error === "none" ? [addBtn()] : []), ...extra);
   const list = (st.doc.list || []).filter((e) => !e.x);
   const rows = list.map((e) => {
     const n = ((e.p || {}).k || []).length, cap = (e.p || {}).m ? ` · hanggang ${peso(e.p.m)} bawat load` : "";
@@ -4302,7 +4584,9 @@ function staffCard(s, editable) {
     return [row];
   }).flat();
   const k = card("staff", "Mga bantay", [`${list.length} bantay`, list.length ? "ok" : "off"],
-    desc("Iisang listahan para sa lahat ng PC ng shop. Ang bagong bantay at ang password ay ginagawa sa admin page ng PC (Settings, Mga bantay)." + (editable ? "" : " Para mapalitan dito ang pahintulot, i-on ang pag-edit mula sa dashboard sa admin page ng PC.")),
+    desc(editable ? "Iisang listahan para sa lahat ng PC ng shop. Puwede kang gumawa ng bantay dito o sa admin page ng kahit anong PC. Ang pag-reset ng password ng bantay ay sa admin page ng PC."
+      : "Iisang listahan para sa lahat ng PC ng shop. Para makagawa ng bantay at mapalitan ang pahintulot dito, i-on ang \"Payagan ang pag-edit mula sa dashboard\" sa admin page ng PC (Settings, Cloud)."),
+    ...(editable ? [addBtn()] : []),
     list.length ? el("div", { class: "stafflist", id: "staffList" }, ...rows) : el("p", { class: "empty" }, "Wala pang bantay."), ...extra);
   k.classList.add("wide");
   return k;
