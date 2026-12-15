@@ -770,7 +770,16 @@
   }
   // (v0.9.181) a page with many more words (the admin page) brings its own list: i18n-admin.js
   function add(list) { addPairs(list); if (LANG === "en") walk(document.documentElement); }
-  window.I18N = { set, add, tr: (s) => (LANG === "en" ? tr(s) : s), get lang() { return LANG; }, load };
+  // (v0.9.200) What the page itself wrote in an element (Tagalog), whatever is shown: the admin page's status pills read this, so
+  // they are right in English too (they showed "Not connected" and "Not active" on an English page that was connected and active).
+  function orig(el) {
+    if (!el) return "";
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let out = "";
+    for (let n = w.nextNode(); n; n = w.nextNode()) { const r = seen.get(n); out += r && n.data === r.shown ? r.orig : n.data; }
+    return out;
+  }
+  window.I18N = { set, add, tr: (s) => (LANG === "en" ? tr(s) : s), get lang() { return LANG; }, load, orig };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();
   if (!window.I18N_SELF) setInterval(load, 60000);       // a change in Settings reaches the open screens within a minute
 })();
@@ -1984,6 +1993,37 @@
   ["Mga harang sa Windows: {} → {}", "Windows restrictions: {} → {}"],
   ["Mali ang anyo ng Mga harang sa Windows.", "The Windows restrictions are in the wrong form."], ["Mali ang halaga ng {}.", "Wrong value for {}."],
   ["Hanggang 100 PC lang bawat harang.", "Up to 100 PCs per restriction."],
+  // (v0.9.200) the lines of Settings, Cloud and Lisensya that stayed in Tagalog on an English page
+  ["Naka-connect", "Connected"],
+  ["Key: {} (unit {} sa {})", "Key: {} (unit {} of {})"],
+  ["Key: {} (unit {} sa {}) Server: bawat client PC ay isang unit; {} sa {} client ang may puwesto.", "Key: {} (unit {} of {}) Server: each client PC is one unit; {} of {} clients have a seat."],
+  ["Server: bawat client PC ay isang unit; {} sa {} client ang may puwesto.", "Server: each client PC is one unit; {} of {} clients have a seat."],
+  ["Mag-e-expire sa {} araw.", "Expires in {} days."],
+  ["Expired na ang lisensya.", "The license has expired."], ["May {} araw pa bago huminto.", "{} days left before it stops."], ["Bumili ng bago.", "Buy a new one."],
+  ["Bumili ng bago o makipag-ugnayan sa provider.", "Buy a new one or contact the provider."], ["Makipag-ugnayan sa provider.", "Contact the provider."],
+  ["Walang lisensya pa.", "No license yet."], ["Subok na may {} araw pa.", "Trial with {} days left."], ["Ilagay ang license key sa Settings, Lisensya.", "Enter the license key in Settings, License."],
+  ["Walang lisensya.", "No license."], ["Ilagay ang license key sa Settings, Lisensya, o makipag-ugnayan sa provider.", "Enter the license key in Settings, License, or contact the provider."],
+  ["Naka-suspend ang lisensya.", "The license is suspended."], ["Inalis ang unit na ito sa lisensya.", "This unit was removed from the license."],
+  ["Ang key na ito ay para sa ibang computer.", "This key is for another computer."], ["Wala na ang key na ito sa cloud.", "This key is no longer in the cloud."],
+  ["Hindi nasuri ang lisensya sa loob ng 14 na araw.", "The license was not checked for 14 days."], ["Ikonekta ang internet.", "Connect the internet."],
+  ["Hindi mabasa ang lisensya.", "The license cannot be read."], ["Magsisimula ang lisensya sa {}.", "The license starts on {}."],
+  ["Emergency: bukas ang system nang {} araw pa.", "Emergency: the system is open for {} more days."], ["Ilagay ang license key bago matapos ito.", "Enter the license key before it ends."],
+  ["HINDI AKTIBO ang lisensya.", "The license is NOT ACTIVE."], ["EMERGENCY (pansamantala).", "EMERGENCY (temporary)."], ["Expired na, nasa palugit.", "Expired, in the grace period."],
+  ["Journal sa cloud: huling grupo #{}; {} na linya ang naipadala (huli: {}); {} ang naghihintay.", "Journal in the cloud: last group #{}; {} lines sent (last: {}); {} waiting."],
+  ["Journal sa cloud: huling grupo #{}; {} na linya ang naipadala; {} ang naghihintay.", "Journal in the cloud: last group #{}; {} lines sent; {} waiting."],
+  ["Journal sa cloud: huling grupo #{}; {} na linya ang naipadala (huli: {}); {} ang naghihintay (ina-upload ang lumang kasaysayan, paunti-unti).", "Journal in the cloud: last group #{}; {} lines sent (last: {}); {} waiting (uploading the old history, a little at a time)."],
+  ["Journal sa cloud: huling grupo #{}; {} na linya ang naipadala; {} ang naghihintay (ina-upload ang lumang kasaysayan, paunti-unti).", "Journal in the cloud: last group #{}; {} lines sent; {} waiting (uploading the old history, a little at a time)."],
+  ["Pagsulat ngayong araw: {} sa hangganang {}.", "Writes today: {} of the limit of {}."],
+  ["Journal sa cloud: naka-off.", "Journal in the cloud: off."], ["Hindi naipapadala ang balance at ledger.", "The balances and ledger are not sent."],
+  ["Log sa cloud: {} na mahahalagang tala ang naipadala (huli: {}); {} ang naghihintay.", "Log in the cloud: {} important lines sent (last: {}); {} waiting."],
+  ["Log sa cloud: {} na mahahalagang tala ang naipadala; {} ang naghihintay.", "Log in the cloud: {} important lines sent; {} waiting."],
+  ["Huling selyo: #{}, {}.", "Last seal: #{}, {}."], ["Huling selyo: wala pa.", "Last seal: none yet."],
+  ["Huling pagsuri: tugma ({}).", "Last check: matches ({})."], ["Huling pagsuri: MAY PROBLEMA ({}).", "Last check: PROBLEM ({})."],
+  ["Huling pagsuri: wala pa (pindutin ang Suriin din sa cloud sa Log).", "Last check: none yet (press Also check in the cloud on the Log page)."],
+  ["Settings at rates sa cloud: bersyon {}, huling sinuri {}; tugma ang cloud at ang Hub.", "Settings and rates in the cloud: version {}, last checked {}; the cloud and the Hub match."],
+  ["Settings at rates sa cloud: bersyon {}, huling sinuri {}; may binago na hindi pa naipapadala.", "Settings and rates in the cloud: version {}, last checked {}; a change is not sent yet."],
+  ["Settings at rates sa cloud: bersyon {}; tugma ang cloud at ang Hub.", "Settings and rates in the cloud: version {}; the cloud and the Hub match."],
+  ["Settings at rates sa cloud: bersyon {}; may binago na hindi pa naipapadala.", "Settings and rates in the cloud: version {}; a change is not sent yet."],
 ];
   if (window.I18N) window.I18N.add(PAIRS);
 })();
