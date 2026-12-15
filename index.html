@@ -31,12 +31,13 @@
   #moneyDlg { max-width:520px; width:calc(100% - 28px); border:1px solid var(--line); border-radius:14px; padding:18px; }
   #moneyDlg h3 { margin:0 0 4px; } #moneyDlg .seg { display:flex; gap:6px; margin:10px 0; } #moneyDlg .seg button { flex:1; min-height:40px; }
   #moneyDlg .seg button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
-  #moneyDlg .presets { display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; } #moneyDlg .presets button { min-height:40px; padding:0; }
+  #moneyDlg .presets { display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; } .presets.many { grid-template-columns:repeat(var(--cols), minmax(0, 1fr)) !important; } #moneyDlg .presets button { min-height:40px; padding:0; }
   #moneyDlg .presets button[aria-pressed="true"] { background:#fff4d6; border-color:var(--gold, #f5b82e); font-weight:700; }
   #moneyDlg .row { display:grid; grid-template-columns:auto 1fr; gap:8px; align-items:center; margin-top:10px; font-size:14px; }
   #moneyDlg input[type=number], #moneyDlg input[type=text] { min-height:40px; border:1px solid #c9d4e4; border-radius:10px; padding:0 10px; width:100%; }
   #moneyDlg .quote { margin:10px 0 0; font-weight:600; } #moneyDlg .acts { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
   @media (max-width:420px) { #moneyDlg .presets { grid-template-columns:repeat(3, 1fr); } }
+  @media (max-width:480px) { .presets.many { grid-template-columns:repeat(4, minmax(0, 1fr)) !important; } }
   .msgpcs { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:6px; max-height:230px; overflow-y:auto; margin:8px 0; }
   .msgpcs label { border:1px solid var(--line); border-radius:8px; padding:6px 8px; display:flex; gap:6px; align-items:center; font-size:13.5px; }
   .msgpcs label.off { color:var(--muted); }
@@ -262,6 +263,29 @@
   .cfgrow.check input { width:20px; min-height:20px; }
   .cfgrow select { min-height:42px; border:1px solid #c9d4e4; border-radius:10px; padding:0 10px; background:#fff; width:100%; }
   .raterows { display:grid; gap:8px; }
+  /* (v0.9.199) Mga harang sa Windows */
+  .wbrow { display:grid; grid-template-columns:34px minmax(0, 1fr) 170px minmax(48px, auto); gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
+  .wbrows > .wbrow:first-child { border-top:0; }
+  .wbico { width:34px; height:34px; border-radius:9px; background:#f1f4f8; display:grid; place-items:center; color:var(--muted); }
+  .wbico svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .wbname { font-weight:600; font-size:14.5px; margin:0; } .wbdesc { color:var(--muted); font-size:13px; margin:2px 0 0; } .wbwarn { color:#92400e; font-size:12.5px; margin:3px 0 0; }
+  .wbrow select { min-height:38px; width:100%; font-size:13.5px; padding:0 10px; border:1px solid #c9d4e4; border-radius:10px; background:#fff; color:var(--ink); }
+  .wbsw { appearance:none; -webkit-appearance:none; width:44px; height:24px; min-height:0; border-radius:12px; background:#cfd6e0; position:relative; cursor:pointer; margin:0; border:0; padding:0; justify-self:end; transition:background .15s; }
+  .wbsw::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:left .15s; }
+  .wbsw:checked { background:#1f9d6b; } .wbsw:checked::after { left:23px; }
+  .wbpcs { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center; }
+  .wbpc { min-height:30px; padding:0 12px; font-size:12.5px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); font-weight:500; }
+  .wbpc[aria-pressed="true"] { background:#e7efff; border-color:#9db8f2; color:#1d4ed8; font-weight:600; }
+  .wbpcs input { min-height:30px; height:30px; width:160px; font-size:12.5px; padding:0 8px; border-radius:8px; }
+  .wbtag { font-size:12px; font-weight:600; color:var(--muted); justify-self:start; } .wbstate { justify-self:end; }
+  @media (max-width:640px) { .wbrow { grid-template-columns:34px minmax(0, 1fr) minmax(48px, auto); } .wbrow select, .wbrow .wbtag { grid-column:2 / 4; grid-row:2; } }
+  .pchips { display:grid; grid-template-columns:repeat(8, minmax(0, 1fr)); gap:8px; } .padd { max-width:720px; }
+  .pchip { display:flex; align-items:center; justify-content:space-between; height:40px; padding:0 4px 0 14px; border:1px solid var(--line); border-radius:8px; font-weight:700; background:#fff; }
+  .pchip span:only-child { margin:0 auto 0 0; } .pchip button { width:30px; height:30px; min-height:0; padding:0; border:0; background:transparent; color:var(--muted); font-size:18px; line-height:1; }
+  .padd { display:grid; grid-template-columns:minmax(0, 1fr) auto auto; gap:8px; align-items:end; } .padd label { display:grid; gap:4px; font-size:13px; color:var(--muted); }
+  .padd input, .padd button { min-height:40px; } .pmsg { margin:0; font-size:12.5px; color:var(--bad, #b42318); } .pmsg:empty { display:none; }
+  @media (max-width:900px) { .pchips { grid-template-columns:repeat(4, minmax(0, 1fr)); } }
+  @media (max-width:560px) { .pchips { grid-template-columns:repeat(2, minmax(0, 1fr)); } .padd { grid-template-columns:1fr 1fr; } .padd label { grid-column:1 / -1; } }
   .stafflist { display:grid; gap:8px; }
   .page:has(.spanel[data-tab=staff].on) .savebar { display:none; }
   .staffrow { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:10px; align-items:center; padding:10px 12px; border:1px solid #e1e7f0; border-radius:10px; }
@@ -1917,6 +1941,49 @@
   ["Halimbawa: 30", "Example: 30"],
  ["Ilagay ang password.", "Enter the password."],
   ["May password na ang account na ito. Gamitin ang reset ng password kung nakalimutan.", "This account already has a password. Use the password reset if it was forgotten."],
+  // (v0.9.197) Preset na halaga
+  ["Preset na halaga", "Quick amounts"],
+  ["Ang mga mabilis na pindutan ng halaga sa Gumawa ng account, Load / Bawas, Gumawa ng voucher at phone ng bantay. Iisa para sa buong shop. Laging may \"Ibang halaga\".", "The quick amount buttons in Create account, Load / Deduct, Make vouchers and the attendant's phone. One list for the whole shop. \"Other amount\" is always there."],
+  ["{} preset", "{} quick amounts"],
+  ["Magdagdag ng halaga (₱)", "Add an amount (₱)"],
+  ["Halimbawa: 35", "Example: 35"],
+  ["Idagdag", "Add"],
+  ["Ibalik sa default", "Back to the default"],
+  ["Hanggang 8 preset, ₱1 hanggang ₱1,000. Kusang nakaayos mula maliit hanggang malaki. Nasa Log ang bawat pagbabago.", "Up to 8, ₱1 to ₱1,000. Sorted from small to big by itself. Every change is in the Log."],
+  ["Kailangan ng kahit isang preset.", "At least one quick amount is needed."],
+  ["Ilagay ang halaga mula ₱1 hanggang ₱1,000.", "Enter an amount from ₱1 to ₱1,000."],
+  ["Nasa listahan na ang ₱{}.", "₱{} is on the list already."],
+  ["Hanggang 8 preset lang. Alisin muna ang isa.", "Up to 8 only. Remove one first."],
+  ["Alisin ang ₱{}", "Remove ₱{}"],
+  ["1 hanggang 8 halaga, ₱1 hanggang ₱1,000 bawat isa", "1 to 8 amounts, ₱1 to ₱1,000 each"],
+  ["Na-save. Susundin ito ng lahat ng PC ng shop.", "Saved. Every PC of the shop follows it."],
+  // (v0.9.199) Mga harang sa Windows
+  ["Mga harang sa Windows", "Windows restrictions"],
+  ["Ang mga bawal sa naka-lock na account ng customer. Piliin kung para sa lahat ng PC o sa ilang PC lang. Sa Owner mode at sa account ng owner, walang harang.", "What the customer's locked account may not use. Choose all PCs or only some. In Owner mode and on the owner's account there are none."],
+  ["Kapag in-OFF, aalisin ito sa mga PC sa loob ng mga 15 segundo. Iisa ito para sa buong shop (kasama sa cloud). Pinakamatibay kapag hiwalay at hindi admin ang Customer account.", "Switched off, it is taken off the PCs in about 15 seconds. One setting for the whole shop (in the cloud too). Strongest with a separate Customer account that is not an admin."],
+  ["Kapag in-OFF, aalisin ito sa mga PC sa loob ng mga 1 minuto. Ise-save kasama ng rates at settings.", "Switched off, it is taken off the PCs in about 1 minute. Saved with the rates and settings."],
+  ["Control Panel at Settings", "Control Panel and Settings"], ["Group Policy at Device Manager", "Group Policy and Device Manager"],
+  ["Lock ng taskbar at Start menu", "Lock the taskbar and Start menu"], ["Pag-install ng program (.msi)", "Installing programs (.msi)"],
+  ["Hindi mabubuksan ang Control Panel at Windows Settings.", "Control Panel and Windows Settings cannot be opened."],
+  ["Hindi maisasara ng customer ang lock screen at timer.", "The customer cannot close the lock screen and timer."],
+  ["Hindi mabubuksan ang Group Policy, Device Manager at Services.", "Group Policy, Device Manager and Services cannot be opened."],
+  ["Nakatago ang pang-uninstall ng mga program.", "The page to uninstall programs is hidden."],
+  ["Hindi mababago ang taskbar at Start menu. Gagana sa susunod na login.", "The taskbar and Start menu cannot be changed. Works from the next sign-in."],
+  ["Hindi mababasa o masusulatan ang flash drive at ang file transfer ng phone. Gumagana pa rin ang mouse, keyboard, headset at pag-charge.", "Flash drives and phone file transfer cannot be read or written. Mouse, keyboard, headset and charging still work."],
+  ["Hindi mai-install ang mga .msi na installer. Tuloy pa rin ang update ng mga online game.", ".msi installers cannot install. Online games still update."],
+  ["Bahagya lang: ang ibang installer (.exe) ay hindi nahaharang.", "Partly only: other installers (.exe) are not blocked."],
+  ["Hindi mabubuksan ang Registry Editor.", "The Registry Editor cannot be opened."],
+  ["Kailangan ito ng ilang launcher ng game (hal. STOVE). Iwanang OFF kung may ganitong game.", "Some game launchers need it (e.g. STOVE). Leave it OFF if you have such a game."],
+  ["Hindi makakalipat ng window gamit ang Alt+Tab habang naglalaro.", "Alt+Tab cannot switch windows while playing."],
+  ["Hindi makakabalik sa Game Menu habang nasa game, at puwedeng bumaba nang kaunti ang FPS.", "The Game Menu cannot be reached while in a game, and the FPS may drop a little."],
+  ["Piliin ang PC", "Choose PCs"], ["Ibang PC, hal. PC-07", "Another PC, e.g. PC-07"], ["Pangalan ng ibang PC", "Name of another PC"], ["Saan: {}", "Where: {}"],
+  ["{} naka-on", "{} on"],
+  ["Na-save. Susundin ito ng mga PC sa loob ng mga 15 segundo.", "Saved. The PCs follow it within about 15 seconds."],
+  ["Pumili ng kahit isang PC para sa {}, o piliin ang \"Lahat ng PC\".", "Choose at least one PC for {}, or choose \"All PCs\"."],
+  ["Mga harang sa Windows: pumili ng kahit isang PC para sa {}, o piliin ang \"Lahat ng PC\".", "Windows restrictions: choose at least one PC for {}, or choose \"All PCs\"."],
+  ["Mga harang sa Windows: {} → {}", "Windows restrictions: {} → {}"],
+  ["Mali ang anyo ng Mga harang sa Windows.", "The Windows restrictions are in the wrong form."], ["Mali ang halaga ng {}.", "Wrong value for {}."],
+  ["Hanggang 100 PC lang bawat harang.", "Up to 100 PCs per restriction."],
 ];
   if (window.I18N) window.I18N.add(PAIRS);
 })();
@@ -2329,6 +2396,10 @@ I18N.add([
   ["Hindi makuha ang kasaysayan ngayon. Susubukan ulit.", "The history cannot be read now. It will try again."],
   ["₱{} · Cash", "₱{} · Cash"],
   ["₱{} · GCash", "₱{} · GCash"],
+  // (v0.9.197) Preset na halaga
+  ["Hanggang 8 preset, ₱1 hanggang ₱1,000. Kusang nakaayos mula maliit hanggang malaki. Ise-save kasama ng rates at settings.", "Up to 8, ₱1 to ₱1,000. Sorted from small to big by itself. Saved with the rates and settings."],
+  ["Para mapalitan dito, i-on ang \"Payagan ang pag-edit mula sa dashboard\" sa admin page ng PC (Settings, Cloud).", "To change it here, turn on \"Allow editing from the dashboard\" on the PC's admin page (Settings, Cloud)."],
+  ["Preset na halaga: {} → {}", "Quick amounts: {} → {}"],
 ]);
 
 </script>
@@ -3138,7 +3209,20 @@ function accountsBlock(s, branch) {
 // the shop (decisions/<uid>/<hub>/<id>~money); that Hub does what its own admin page does, with its own rates: a Load goes to the
 // sales (Cash or GCash), a Bawas takes the same off the sales. Only while "Approve mula sa phone" is on, within its limits. The Hub
 // answers in its "I am alive" signal (op), so nothing more is read from Firestore.
-const MONEY_PRESETS = [1, 5, 10, 20, 50, 100];
+// (v0.9.197) the shop's quick amounts (settings.amount_presets, one list for the shop; Settings → Rates at settings → Preset na halaga)
+const DEFAULT_PRESETS = [1, 5, 10, 20, 50, 100];
+function cleanPresets(v) {
+  const a = Array.isArray(v) ? [...new Set(v.map((x) => Math.round(Number(x))).filter((x) => x >= 1 && x <= 1000))].sort((x, y) => x - y) : [];
+  return a.length && a.length <= 8 ? a : [...DEFAULT_PRESETS];
+}
+const presetsOf = (s) => cleanPresets((((cfgCache[s.shopId] || {}).cfg || {}).settings || {}).amount_presets);
+function presetCols(box, n) { box.style.setProperty("--cols", String(n <= 7 ? n : Math.ceil(n / 2))); box.classList.add("many"); }
+function fillMoneyPresets(list) {
+  const d = moneyDialog(), box = d.querySelector("#moneyPresets");
+  box.replaceChildren(...list.map((a) => { const b = el("button", { type: "button", "data-a": String(a), "aria-pressed": "false" }, `₱${a}`);
+    b.onclick = () => { money.amount = a; d.querySelector("#moneyAmount").value = ""; moneyDraw(); }; return b; }));
+  presetCols(box, list.length);
+}
 let money = null;                                 // {s, u, kind, amount, m (balance shown), op, hub, sentAt, rates}
 function bestMinutes(rates, amount) {             // the Hub's own way (hub/loads.py _best_combination), for the preview only
   const own = rates.find((r) => r.amount === amount);
@@ -3156,7 +3240,7 @@ function moneyDialog() {
   d = el("dialog", { id: "moneyDlg", "aria-labelledby": "moneyTitle" },
     el("h3", { id: "moneyTitle" }), el("p", { class: "empty", id: "moneyLeft", style: "margin:0" }),
     el("div", { class: "seg" }, el("button", { type: "button", "data-k": "load", "aria-pressed": "true" }, "Load"), el("button", { type: "button", "data-k": "deduct", "aria-pressed": "false" }, "Bawas")),
-    el("div", { class: "presets", id: "moneyPresets" }, ...MONEY_PRESETS.map((a) => el("button", { type: "button", "data-a": String(a), "aria-pressed": "false" }, `₱${a}`))),
+    el("div", { class: "presets", id: "moneyPresets" }),
     el("label", { class: "row" }, el("span", {}, "Ibang halaga (₱)"), el("input", { type: "number", id: "moneyAmount", min: "1", max: "10000", inputmode: "numeric" })),
     el("div", { class: "row", id: "moneyMethodRow" }, el("span", {}, "Bayad"), el("div", { class: "seg", style: "margin:0" },
       el("button", { type: "button", "data-m": "cash", "aria-pressed": "true" }, "Cash"), el("button", { type: "button", "data-m": "gcash", "aria-pressed": "false" }, "GCash"))),
@@ -3168,7 +3252,6 @@ function moneyDialog() {
   d.querySelector("#moneyClose").onclick = () => { money = null; d.close(); };
   d.querySelectorAll(".seg [data-k]").forEach((b) => { b.onclick = () => { money.kind = b.dataset.k; moneyDraw(); }; });
   d.querySelectorAll(".seg [data-m]").forEach((b) => { b.onclick = () => { money.method = b.dataset.m; moneyDraw(); }; });
-  d.querySelectorAll("#moneyPresets button").forEach((b) => { b.onclick = () => { money.amount = +b.dataset.a; d.querySelector("#moneyAmount").value = ""; moneyDraw(); }; });
   d.querySelector("#moneyAmount").oninput = (e) => { money.amount = parseInt(e.target.value, 10) || 0; moneyDraw(); };
   d.querySelector("#moneyGo").onclick = sendMoney;
   return d;
@@ -3195,12 +3278,14 @@ function openMoney(s, user, m) {
   money = { s, u: user, m, kind: "load", method: "cash", amount: 0, rates: null, maxPhp: sw.maxPhp };
   const d = moneyDialog();
   d.querySelector("#moneyAmount").value = ""; d.querySelector("#moneyRef").value = ""; d.querySelector("#moneyWhy").value = "";
+  fillMoneyPresets(presetsOf(s));
   moneySay("");
   if (!s.remote) moneySay("Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", true);
   moneyDraw();
   d.showModal();
   const c = cfgCache[s.shopId] && cfgCache[s.shopId].cfg;          // the shop's rates for the preview (1 read, then kept)
-  const take = (cfg) => { if (money && money.s === s) { money.rates = (cfg.rates || []).map((r) => ({ amount: +r.amount, minutes: +r.minutes })); money.maxPhp = (cfg.switches || {}).maxPhp; moneyDraw(); } };
+  const take = (cfg) => { if (money && money.s === s) { money.rates = (cfg.rates || []).map((r) => ({ amount: +r.amount, minutes: +r.minutes })); money.maxPhp = (cfg.switches || {}).maxPhp;
+    fillMoneyPresets(cleanPresets((cfg.settings || {}).amount_presets)); moneyDraw(); } };
   if (c) take(c);
   else get(`${STORE}/${docUrl(s.shopId)}/config/main`).then(([r, x]) => { if (r.ok) { const cfg = fromFs({ mapValue: { fields: x.fields } }); cfgCache[s.shopId] = { cfg, ut: x.updateTime }; take(cfg); } }).catch(() => {});
 }
@@ -3271,14 +3356,13 @@ function naDialog() {
     el("div", { class: "natwo" }, field("Password", inp("naP", "6 pataas", "64", { type: "password", autocomplete: "new-password" })),
       field("Ulitin ang password", inp("naP2", "", "64", { type: "password", autocomplete: "new-password" }))),
     el("div", { class: "nafield" }, el("span", {}, "Unang load (cash)"),
-      el("div", { class: "presets", id: "naAmt" }, ...[0, ...MONEY_PRESETS].map((a) => el("button", { type: "button", "data-a": String(a), "aria-pressed": String(a === 0) }, a ? `₱${a}` : "Wala")))),
+      el("div", { class: "presets", id: "naAmt" })),
     el("label", { class: "naother" }, el("span", {}, "Ibang halaga (₱)"), el("input", { type: "number", id: "naOther", min: "1", max: "10000", inputmode: "numeric", placeholder: "Halimbawa: 15" })),
     el("p", { class: "quote", id: "naQuote" }),
     el("p", { class: "notice", id: "naNote", style: "display:none" }),
     el("div", { class: "acts" }, el("button", { type: "button", id: "naClose" }, "Isara"), el("button", { type: "button", class: "btn-ok", id: "naGo" }, "Gumawa ng account")));
   document.body.append(d);
   d.querySelector("#naClose").onclick = () => { na = null; d.close(); };
-  d.querySelectorAll("#naAmt button").forEach((b) => { b.onclick = () => { na.amount = +b.dataset.a; d.querySelector("#naOther").value = ""; naDraw(); }; });
   d.querySelector("#naOther").oninput = (e) => { na.amount = parseInt(e.target.value, 10) || 0; naDraw(); };
   d.querySelectorAll("#naU, #naN, #naPh, #naP, #naP2").forEach((i) => { i.addEventListener("input", () => { if (!na || !na.op) naSay(""); }); });
   d.querySelectorAll("#naU, #naN, #naPh").forEach((i) => i.addEventListener("input", naSimilar));
@@ -3331,6 +3415,12 @@ function naDraw() {
   d.querySelector("#naQuote").textContent = !na.amount ? "Walang load. Puwedeng mag-load mamaya."
     : mm == null ? (na.rates ? `Hindi mabubuo ang ₱${na.amount} mula sa mga rate ng shop.` : `₱${na.amount}`) : `₱${na.amount} = ${mins(mm)} (Cash, pasok sa Benta)`;
 }
+function fillNaPresets(list) {                    // (v0.9.197) "Wala" and the shop's quick amounts
+  const d = naDialog(), box = d.querySelector("#naAmt");
+  box.replaceChildren(...[0, ...list].map((a) => { const b = el("button", { type: "button", "data-a": String(a), "aria-pressed": String(a === 0) }, a ? `₱${a}` : "Wala");
+    b.onclick = () => { na.amount = a; d.querySelector("#naOther").value = ""; naDraw(); }; return b; }));
+  presetCols(box, list.length + 1);
+}
 function openNewAcc(s) {
   na = { s, amount: 0, op: null, rates: null };
   const d = naDialog();
@@ -3338,8 +3428,10 @@ function openNewAcc(s) {
   d.querySelector("#naSim").hidden = true;
   naSay(s.remote ? "" : "Naka-off ang Approve mula sa phone. I-on ito sa admin page ng PC (Settings, Cloud) o sa Settings → Phone at cloud dito.", !s.remote);
   d.querySelector("#naGo").disabled = false;
+  fillNaPresets(presetsOf(s));
   naDraw(); d.showModal(); d.querySelector("#naU").focus();
-  const take = (cfg) => { if (na && na.s === s) { na.rates = (cfg.rates || []).map((r) => ({ amount: +r.amount, minutes: +r.minutes })); na.maxPhp = (cfg.switches || {}).maxPhp; naDraw(); } };
+  const take = (cfg) => { if (na && na.s === s) { na.rates = (cfg.rates || []).map((r) => ({ amount: +r.amount, minutes: +r.minutes })); na.maxPhp = (cfg.switches || {}).maxPhp;
+    fillNaPresets(cleanPresets((cfg.settings || {}).amount_presets)); naDraw(); } };
   const c = cfgCache[s.shopId] && cfgCache[s.shopId].cfg;
   if (c) take(c);
   else get(`${STORE}/${docUrl(s.shopId)}/config/main`).then(([r, x]) => { if (r.ok) { const cfg = fromFs({ mapValue: { fields: x.fields } }); cfgCache[s.shopId] = { cfg, ut: x.updateTime }; take(cfg); } }).catch(() => {});
@@ -3430,9 +3522,12 @@ function voucherBlock(s, branch) {               // (v0.9.193) usable as soon as
   const rates = (((cfgCache[s.shopId] || {}).cfg || {}).rates || []).map((r) => ({ amount: +r.amount, minutes: +r.minutes }));
   const minsOf = (a) => (rates.length ? bestMinutes(rates, a) : null);
   // make
-  const amt = el("div", { class: "presets vamt" }, ...MONEY_PRESETS.filter((a) => a >= 5).map((a) => {
+  const shopPr = presetsOf(s), vpr = shopPr.filter((a) => a >= 5).length ? shopPr.filter((a) => a >= 5) : shopPr;      // (v0.9.197) the shop's quick amounts
+  if (!st.other && !vpr.includes(st.amount)) st.amount = vpr.includes(20) ? 20 : vpr[Math.min(1, vpr.length - 1)];
+  const amt = el("div", { class: "presets vamt" }, ...vpr.map((a) => {
     const b = el("button", { type: "button", "aria-pressed": String(st.amount === a && !st.other) }, `₱${a}`);
     b.onclick = () => { st.amount = a; st.other = ""; vRedraw(); }; return b; }));
+  presetCols(amt, vpr.length);
   const other = el("input", { type: "number", min: "1", max: "10000", inputmode: "numeric", placeholder: "Halimbawa: 30", value: st.other || "", id: "vOther" });
   other.onchange = () => { st.other = other.value; st.amount = parseInt(other.value, 10) || 0; vRedraw(); };
   const n = el("input", { type: "number", min: "1", max: "200", value: String(st.n || 10), id: "vN", inputmode: "numeric" });
@@ -3691,7 +3786,7 @@ function bNewAcc(parts) {                    // (v0.9.190) the password is typed
   const u = f("bNaUser", "Username", "20"), n = f("bNaName", "Buong pangalan", "60"), ph = f("bNaPhone", "Phone (opsyonal)", "11", { inputmode: "numeric" });
   const pw = f("bNaPw", "Password (6 pataas)", "64", { type: "password", autocomplete: "new-password" }), pw2 = f("bNaPw2", "Ulitin ang password", "64", { type: "password", autocomplete: "new-password" });
   const amt = el("select", { id: "bNaAmt", "aria-label": "Unang load" }, el("option", { value: "0" }, "Walang load"),
-    ...(bCan("cash_load") ? MONEY_PRESETS.map((a) => el("option", { value: String(a) }, `₱${a} cash`)) : []));
+    ...(bCan("cash_load") ? cleanPresets((B.data.me || {}).pr).map((a) => el("option", { value: String(a) }, `₱${a} cash`)) : []));
   const other = el("input", { id: "bNaOther", type: "number", min: "1", max: "10000", inputmode: "numeric", placeholder: "Ibang halaga (₱)" });
   if (!bCan("cash_load")) other.hidden = true;
   other.oninput = () => { if (other.value) amt.value = "0"; };
@@ -3764,6 +3859,7 @@ function openMoneyB(user, m) {
   money = { bantay: true, u: user, m, kind: kinds[0], kinds, method: "cash", amount: 0, maxPhp: me.m || 0, rates: (me.rates || []).map((r) => ({ amount: +r.a, minutes: +r.mn })) };
   const d = moneyDialog();
   d.querySelector("#moneyAmount").value = ""; d.querySelector("#moneyRef").value = ""; d.querySelector("#moneyWhy").value = "";
+  fillMoneyPresets(cleanPresets(me.pr));
   moneySay(""); moneyDraw(); d.showModal();
 }
 async function sendMoneyB() {
@@ -4008,7 +4104,7 @@ function logBlock(s, branch) {
     el("p", { class: "empty", style: "margin:8px 0 0" }, "Mahahalagang tala (Settings, rates, password, mga bantay, Owner mode, pag-approve mula sa phone, at iba pa) at ang mga load (Cash, GCash, voucher, refund), walang password. Ang buong log ay nasa admin page ng shop."));
 }
 // ----- Settings: the shop's settings and rates as the cloud has them (read only) -----
-const SETTING_LABELS = { shop_name: "Pangalan ng shop", idle_logout_minutes: "Auto-logout kapag idle (minuto)", after_session: "Pagkatapos ng session", clear_browsers: "Burahin ang browser data",
+const SETTING_LABELS = { amount_presets: "Preset na halaga", shop_name: "Pangalan ng shop", idle_logout_minutes: "Auto-logout kapag idle (minuto)", after_session: "Pagkatapos ng session", clear_browsers: "Burahin ang browser data",
   auto_shutdown_minutes: "Auto-shutdown (minuto)", connection_grace_seconds: "Palugit kapag nawala ang koneksyon (segundo)", internet_policy: "Kapag walang internet", custom_amount_enabled: "Ibang halaga ng customer", retention_days: "Kusang pagbura ng account (araw; 0 = naka-off)", retention_with_time: "Kasama sa pagbura ang may natitirang oras", language: "Wika / Language", self_register: "Sariling account sa lock screen" };
 const VALUE_LABELS = { language: { tl: "Tagalog", en: "English" }, after_session: { close_apps: "Isara ang apps", restart: "I-restart ang PC" }, internet_policy: { continue: "Tuloy ang shop", walkin_only: "Walk-in lang" } };
 function toFs(v) {
@@ -4047,6 +4143,7 @@ function cfgErrors(d) {
     if (!(isInt(d.sw.maxPhp) && Number(d.sw.maxPhp) >= 1 && Number(d.sw.maxPhp) <= 5000)) e.push("Approve: pinakamalaking halaga bawat request: ₱1 hanggang ₱5,000.");
     if (!(isInt(d.sw.dailyPhp) && Number(d.sw.dailyPhp) >= 1 && Number(d.sw.dailyPhp) <= 50000)) e.push("Approve: limit bawat araw: ₱1 hanggang ₱50,000.");
   }
+  for (const [k, name] of WB) { const b = (d.settings.win_blocks || {})[k]; if (b && b.on && b.pick && !b.pcs.length) e.push(`Mga harang sa Windows: pumili ng kahit isang PC para sa ${name}, o piliin ang "Lahat ng PC".`); }
   if (!d.rates.length || d.rates.length > 20) e.push("Mga rate: 1 hanggang 20.");
   const seen = new Set();
   for (const r of d.rates) {
@@ -4056,7 +4153,7 @@ function cfgErrors(d) {
   }
   return [...new Set(e)];
 }
-const shown = (k, v) => (typeof v === "boolean" ? (v ? "Oo" : "Hindi") : ((VALUE_LABELS[k] || {})[v] || String(v)));
+const shown = (k, v) => (Array.isArray(v) ? v.map((x) => `₱${x}`).join(", ") : typeof v === "boolean" ? (v ? "Oo" : "Hindi") : ((VALUE_LABELS[k] || {})[v] || String(v)));
 function cfgChanges(old, d) {
   const out = [];
   for (const [k, label] of SETTING_FIELDS) { const a = (old.settings || {})[k], b = d.settings[k]; if (String(a) !== String(b)) out.push(`${label}: ${shown(k, a)} → ${shown(k, typeof a === "number" ? Number(b) : b)}`); }
@@ -4065,6 +4162,10 @@ function cfgChanges(old, d) {
     const a = old.switches[k], b = typeof a === "boolean" ? !!d.sw[k] : Number(d.sw[k]);
     if (a !== b) out.push(`${SW[k]}: ${typeof a === "boolean" ? `${a ? "Naka-on" : "Patay"} → ${b ? "Naka-on" : "Patay"}` : `₱${a} → ₱${b}`}`);
   }
+  const pa = cleanPresets((old.settings || {}).amount_presets), pb = cleanPresets(d.settings.amount_presets);        // (v0.9.197)
+  if (pa.join() !== pb.join()) out.push(`Preset na halaga: ${shown("", pa)} → ${shown("", pb)}`);
+  const ba = blocksText((old.settings || {}).win_blocks), bb = blocksText(d.settings.win_blocks);        // (v0.9.199)
+  if (ba !== bb) out.push(`Mga harang sa Windows: ${ba} → ${bb}`);
   const ra = JSON.stringify((old.rates || []).map((r) => [r.amount, r.minutes]).sort((x, y) => x[0] - y[0])), rb = JSON.stringify(d.rates.map((r) => [Number(r.amount), Number(r.minutes)]).sort((x, y) => x[0] - y[0]));
   if (ra !== rb) out.push("Mga rate: " + d.rates.map((r) => ({ a: Number(r.amount), m: Number(r.minutes) })).sort((x, y) => x.a - y.a).map((r) => `₱${r.a} = ${mins(r.m)}`).join(", "));
   return out;
@@ -4083,7 +4184,9 @@ async function saveConfig(s) {
   const lines = cfgChanges(now, d);
   if (!lines.length) { cfgMsg[s.shopId] = { bad: ["Walang binago."] }; draw(); return; }
   if (!confirm(`Ibabago sa shop:\n\n${lines.join("\n")}\n\nIpatutupad ito ng Hub sa loob ng mga 1 minuto. Ituloy?`)) return;
-  const settings = {};
+  const settings = { ...(now.settings || {}) };                // the settings not edited here (e.g. the deleting of old accounts) stay as they are
+  settings.amount_presets = cleanPresets(d.settings.amount_presets);
+  if (d.settings.win_blocks) settings.win_blocks = cleanBlocks(d.settings.win_blocks);           // (v0.9.199)
   for (const [k, , kind] of SETTING_FIELDS) { const v = d.settings[k]; settings[k] = kind === "number" ? Number(v) : kind === "text" ? String(v).trim() : v; }
   const doc = { ...now, v: 1, version: now.version + 1, hubId: now.hubId || "", updatedAt: new Date().toISOString(), updatedBy: "dashboard", settings,     // ...now: the notes of the wallpaper, the GCash QR and the switches stay as they are
                 rates: d.rates.map((r) => ({ amount: Number(r.amount), minutes: Number(r.minutes) })) };
@@ -4216,6 +4319,125 @@ const ICONS = {
   staff: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
   qr: '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>',
 };
+// (v0.9.197) Preset na halaga: the quick amounts of the load buttons, one list for the shop (settings.amount_presets).
+// Saved with the settings and the rates (the same I-save); every Hub checks it again (1 to 8 amounts, ₱1 to ₱1,000).
+function presetCard(d, readOnly) {
+  const list = d ? (d.settings.amount_presets = cleanPresets(d.settings.amount_presets)) : readOnly;
+  const chips = el("div", { class: "pchips", id: "cfgPresets" }), msg = el("p", { class: "pmsg", id: "cfgPresetMsg" });
+  const pill = el("span", { class: "spill ok" }, `${list.length} preset`);
+  const say = (t) => { msg.textContent = t; };
+  const redraw = () => {
+    const now = d ? d.settings.amount_presets : list;
+    chips.replaceChildren(...now.map((a) => {
+      const x = d ? el("button", { type: "button", title: "Alisin", "aria-label": `Alisin ang ₱${a}` }, "×") : "";
+      if (x) x.onclick = () => { if (d.settings.amount_presets.length <= 1) return say("Kailangan ng kahit isang preset."); d.settings.amount_presets = d.settings.amount_presets.filter((v) => v !== a); say(""); redraw(); };
+      return el("div", { class: "pchip" }, el("span", {}, `₱${a.toLocaleString(LOC())}`), x);
+    }));
+    pill.textContent = `${now.length} preset`;
+  };
+  redraw();
+  const head = el("div", { class: "shead" });
+  head.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.rates || ""}</svg>`);
+  head.append(el("h2", {}, "Preset na halaga"), pill);
+  const kids = [head, desc("Ang mga mabilis na pindutan ng halaga sa Gumawa ng account, Load / Bawas, Gumawa ng voucher at phone ng bantay. Iisa para sa buong shop. Laging may \"Ibang halaga\"."), chips];
+  if (d) {
+    const inp = el("input", { type: "number", id: "cfgPresetNew", min: "1", max: "1000", inputmode: "numeric", placeholder: "Halimbawa: 35" });
+    const add = el("button", { type: "button", id: "cfgPresetAdd" }, "Idagdag"), reset = el("button", { type: "button", id: "cfgPresetReset" }, "Ibalik sa default");
+    add.onclick = () => {
+      const v = Math.round(Number(inp.value)), now = d.settings.amount_presets;
+      if (!(v >= 1 && v <= 1000)) return say("Ilagay ang halaga mula ₱1 hanggang ₱1,000.");
+      if (now.includes(v)) return say(`Nasa listahan na ang ₱${v}.`);
+      if (now.length >= 8) return say("Hanggang 8 preset lang. Alisin muna ang isa.");
+      d.settings.amount_presets = [...now, v].sort((a, b) => a - b); inp.value = ""; say(""); redraw();
+    };
+    inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); add.onclick(); } };
+    inp.oninput = () => say("");
+    reset.onclick = () => { d.settings.amount_presets = [...DEFAULT_PRESETS]; say(""); redraw(); };
+    kids.push(el("div", { class: "padd" }, el("label", {}, el("span", {}, "Magdagdag ng halaga (₱)"), inp), add, reset), msg,
+      desc("Hanggang 8 preset, ₱1 hanggang ₱1,000. Kusang nakaayos mula maliit hanggang malaki. Ise-save kasama ng rates at settings."));
+  } else kids.push(desc("Para mapalitan dito, i-on ang \"Payagan ang pag-edit mula sa dashboard\" sa admin page ng PC (Settings, Cloud)."));
+  return el("section", { class: "scard wide", id: "presetCard" }, ...kids);
+}
+// (v0.9.199) Mga harang sa Windows: one setting of the shop (settings.win_blocks), saved with the settings and the rates (the same I-save).
+// Every Hub checks it again (hub/winblocks.py); the Guard of each PC writes or takes off the blocks that are its own.
+const WB_ICON = {
+  cpl: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  taskmgr: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  gpedit: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/><path d="M7.5 11v4.5H13M16.5 13V8.5H11"/>',
+  progs: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 17h6"/>',
+  taskbar: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16h18M7 18h2"/>',
+  usb: '<path d="M12 3v14M9 6l3-3 3 3M8 11v2l4 3 4-3v-3"/><circle cx="12" cy="19" r="2"/>',
+  msi: '<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/>',
+  regedit: '<path d="M6 3v6M6 15v6M18 3v6M18 15v6M3 12h6M15 12h6"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/>',
+  alttab: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+};
+const WB = [
+  ["cpl", "Control Panel at Settings", "Hindi mabubuksan ang Control Panel at Windows Settings.", ""],
+  ["taskmgr", "Task Manager", "Hindi maisasara ng customer ang lock screen at timer.", ""],
+  ["gpedit", "Group Policy at Device Manager", "Hindi mabubuksan ang Group Policy, Device Manager at Services.", ""],
+  ["progs", "Programs and Features", "Nakatago ang pang-uninstall ng mga program.", ""],
+  ["taskbar", "Lock ng taskbar at Start menu", "Hindi mababago ang taskbar at Start menu. Gagana sa susunod na login.", ""],
+  ["usb", "USB flash drive", "Hindi mababasa o masusulatan ang flash drive at ang file transfer ng phone. Gumagana pa rin ang mouse, keyboard, headset at pag-charge.", ""],
+  ["msi", "Pag-install ng program (.msi)", "Hindi mai-install ang mga .msi na installer. Tuloy pa rin ang update ng mga online game.", "Bahagya lang: ang ibang installer (.exe) ay hindi nahaharang."],
+  ["regedit", "Registry Editor", "Hindi mabubuksan ang Registry Editor.", "Kailangan ito ng ilang launcher ng game (hal. STOVE). Iwanang OFF kung may ganitong game."],
+  ["alttab", "Alt+Tab", "Hindi makakalipat ng window gamit ang Alt+Tab habang naglalaro.", "Hindi makakabalik sa Game Menu habang nasa game, at puwedeng bumaba nang kaunti ang FPS."],
+];
+const WB_DEFAULT = { cpl: true, taskmgr: true, gpedit: true, progs: true, taskbar: true, usb: false, msi: false, regedit: false, alttab: false };
+function cleanBlocks(v) {
+  const out = {};
+  for (const [k] of WB) {
+    const x = v && v[k];
+    out[k] = x && typeof x.on === "boolean" ? { on: x.on, pcs: Array.isArray(x.pcs) ? [...new Set(x.pcs.map((n) => String(n).trim().slice(0, 30)).filter(Boolean))] : [] } : { on: WB_DEFAULT[k], pcs: [] };
+  }
+  return out;
+}
+const blocksText = (v) => { const b = cleanBlocks(v), on = WB.filter(([k]) => b[k].on).map(([k, n]) => n + (b[k].pcs.length ? ` (${b[k].pcs.join(", ")})` : "")); return on.length ? on.join("; ") : "wala"; };
+function winBlocksCard(d, c, s) {
+  const draft = d ? (d.settings.win_blocks = d.settings.win_blocks && d.settings.win_blocks.__wb ? d.settings.win_blocks : Object.assign(cleanBlocks(d.settings.win_blocks), { __wb: true })) : cleanBlocks((c.settings || {}).win_blocks);
+  const rows = el("div", { class: "wbrows", id: "cfgBlocks" }), pill = el("span", { class: "spill ok", id: "cfgBlocksPill" });
+  const count = () => { pill.textContent = `${WB.filter(([k]) => draft[k].on).length} naka-on`; };
+  const names = (item) => [...new Set([...(s.pcs || []).map((p) => p.name), ...item.pcs])].filter(Boolean).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const redraw = () => {
+    rows.replaceChildren(...WB.map(([k, name, text, warn]) => {
+      const item = draft[k], ico = el("div", { class: "wbico" });
+      ico.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24" aria-hidden="true">${WB_ICON[k]}</svg>`);
+      const info = el("div", {}, el("p", { class: "wbname" }, name), el("p", { class: "wbdesc" }, text), warn ? el("p", { class: "wbwarn" }, warn) : "");
+      let sw = el("input", { type: "checkbox", class: "wbsw", "aria-label": name }); sw.checked = item.on;
+      let scope;
+      if (d) {
+        scope = el("select", { "aria-label": `Saan: ${name}` }, el("option", { value: "all" }, "Lahat ng PC"), el("option", { value: "some" }, "Piliin ang PC"));
+        scope.value = item.pcs.length || item.pick ? "some" : "all";
+        scope.onchange = () => { item.pick = scope.value === "some"; if (!item.pick) item.pcs = []; redraw(); };
+        sw.onchange = () => { item.on = sw.checked; count(); };
+        if (scope.value === "some") {
+          const box = el("div", { class: "wbpcs" });
+          for (const n of names(item)) {
+            const b = el("button", { type: "button", class: "wbpc", "aria-pressed": String(item.pcs.includes(n)) }, n);
+            b.onclick = () => { item.pcs = item.pcs.includes(n) ? item.pcs.filter((x) => x !== n) : [...item.pcs, n]; redraw(); };
+            box.append(b);
+          }
+          info.append(box);
+        }
+      } else {
+        sw = el("span", { class: "spill wbstate " + (item.on ? "ok" : "off") }, item.on ? "Naka-on" : "Naka-off");          // read only: no inputs on the page
+        scope = el("span", { class: "wbtag" }, item.pcs.length ? item.pcs.join(", ") : "Lahat ng PC");
+      }
+      return el("div", { class: "wbrow", "data-block": k }, ico, info, scope, sw);
+    }));
+    count();
+  };
+  redraw();
+  const head = el("div", { class: "shead" });
+  head.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9.5 10.5l1.8 1.8 3.4-3.6"/></svg>`);
+  head.append(el("h2", {}, "Mga harang sa Windows"), pill);
+  const kids = [head, desc("Ang mga bawal sa naka-lock na account ng customer. Piliin kung para sa lahat ng PC o sa ilang PC lang. Sa Owner mode at sa account ng owner, walang harang."), rows];
+  if (d) {
+    const reset = el("button", { type: "button", id: "cfgBlocksReset" }, "Ibalik sa default");
+    reset.onclick = () => { for (const [k] of WB) draft[k] = { on: WB_DEFAULT[k], pcs: [] }; redraw(); };
+    kids.push(desc("Kapag in-OFF, aalisin ito sa mga PC sa loob ng mga 1 minuto. Ise-save kasama ng rates at settings."), el("div", {}, reset));
+  } else kids.push(desc("Para mapalitan dito, i-on ang \"Payagan ang pag-edit mula sa dashboard\" sa admin page ng PC (Settings, Cloud)."));
+  return el("section", { class: "scard wide", id: "blocksCard" }, ...kids);
+}
 function card(icon, title, pill, ...kids) {
   const head = el("div", { class: "shead" });
   head.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[icon] || ""}</svg>`);
@@ -4226,7 +4448,7 @@ function card(icon, title, pill, ...kids) {
 const desc = (t) => el("p", { class: "sdesc" }, t);
 const onPill = (v) => (v ? ["Naka-on", "ok"] : ["Naka-off", "off"]);
 let cfgTab = "rates";
-const CFG_TABS = [["rates", "Rates at settings"], ["cloud", "Phone at cloud"], ["pics", "Wallpaper at QR"], ["staff", "Mga bantay"]];
+const CFG_TABS = [["rates", "Rates at settings"], ["cloud", "Phone at cloud"], ["pics", "Wallpaper at QR"], ["staff", "Mga bantay"], ["security", "Seguridad"]];
 function tabbed(panels) {                              // panels: {rates: [...cards], cloud: [...], pics: [...]}
   const bar = el("div", { class: "stabs", role: "group", "aria-label": "Mga bahagi ng Settings" });
   const boxes = {};
@@ -4296,12 +4518,13 @@ function settingsBlock(s, branch) {
     const rates = el("tbody"), sets = el("tbody");
     for (const r of (c.rates || []).slice().sort((a, b) => a.amount - b.amount)) rates.append(el("tr", {}, el("td", {}, el("b", {}, peso(r.amount))), el("td", { class: "num" }, mins(r.minutes))));
     if (!(c.rates || []).length) rates.append(el("tr", {}, el("td", { colspan: 2, class: "empty" }, "Walang rate.")));
-    for (const [k, v] of Object.entries(c.settings || {})) sets.append(el("tr", {}, el("td", { style: "white-space:normal" }, SETTING_LABELS[k] || k), el("td", { style: "white-space:normal" }, shown(k, v))));
+    for (const [k, v] of Object.entries(c.settings || {}).filter(([k]) => k !== "amount_presets" && k !== "win_blocks")) sets.append(el("tr", {}, el("td", { style: "white-space:normal" }, SETTING_LABELS[k] || k), el("td", { style: "white-space:normal" }, shown(k, v))));
     const sc = switchCards(c, null, s);
     return el("div", { class: "page" }, head, ...tabbed({
       rates: [card("rates", "Mga rate", [`${(c.rates || []).length} rate`, "ok"], el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Bayad"), el("th", { class: "num" }, "Oras na makukuha"))), rates)),
-              card("shop", "Settings ng shop", null, el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Setting"), el("th", {}, "Halaga"))), sets))],
-      cloud: [...sc.cloud, callCard], pics: [...sc.pics, annCard(s, false)], staff: [staffCard(s, false)] }));
+              card("shop", "Settings ng shop", null, el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Setting"), el("th", {}, "Halaga"))), sets)),
+              presetCard(null, cleanPresets((c.settings || {}).amount_presets))],
+      cloud: [...sc.cloud, callCard], pics: [...sc.pics, annCard(s, false)], staff: [staffCard(s, false)], security: [winBlocksCard(null, c, s)] }));
   }
   const d = draftOf(s.shopId, c), field = (k, label, kind) => {
     const id = "cfg_" + k;
@@ -4327,8 +4550,9 @@ function settingsBlock(s, branch) {
   return el("div", { class: "page", id: "cfgForm" }, head, ...tabbed({
     rates: [card("rates", "Mga rate", [`${d.rates.length} rate`, "ok"], rateRows, el("div", {}, add),
               desc("Bayad: ₱1 hanggang ₱10,000. Oras: 1 hanggang 100,000 minuto. Hanggang 20 rate, walang parehong bayad.")),
-            card("shop", "Settings ng shop", null, el("div", { class: "cfggrid" }, SETTING_FIELDS.map(([k, label, kind]) => field(k, label, kind))))],
-    cloud: [...sc.cloud, callCard], pics: [...sc.pics, annCard(s, true)], staff: [staffCard(s, true)] }),
+            card("shop", "Settings ng shop", null, el("div", { class: "cfggrid" }, SETTING_FIELDS.map(([k, label, kind]) => field(k, label, kind)))),
+            presetCard(d)],
+    cloud: [...sc.cloud, callCard], pics: [...sc.pics, annCard(s, true)], staff: [staffCard(s, true)], security: [winBlocksCard(d, c, s)] }),
     el("div", { class: "savebar" }, el("span", { class: "empty" }, "Ang rates, settings at mga switch ay sine-save nang sabay. Ang wallpaper at QR ay may sariling I-upload."), undo, save));
 }
 
