@@ -150,6 +150,24 @@
   #callBar .row.talk button { color:#067647; }
   #callBar .row.talk + .row, #callBar .row + .row.talk { margin-top:10px; }
   #callBar.hidden { display:none; }
+  #callBar .row.chat { background:#1d4ed8; margin:-10px -16px; padding:10px 16px; } #callBar .row.chat button { color:#1d4ed8; }
+  /* (v0.9.201) Chat admin */
+  .chatwrap { display:grid; grid-template-columns:240px minmax(0, 1fr); gap:12px; }
+  .chatlist { border:1px solid var(--line); border-radius:12px; overflow-y:auto; max-height:480px; background:var(--surface); }
+  .chatitem { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); background:transparent; padding:10px 12px; cursor:pointer; color:var(--ink); font:inherit; min-height:0; border-radius:0; }
+  .chatitem:last-child { border-bottom:0; } .chatitem.on { background:#eef4ff; }
+  .chatitem b { display:flex; align-items:center; gap:6px; font-size:14px; } .chatitem span { display:block; color:var(--muted); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+  .chatitem.unread b::after { content:""; width:9px; height:9px; border-radius:50%; background:#dc2626; }
+  .chatconv { border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; min-width:0; background:var(--surface); }
+  .chathead { font-weight:600; padding-bottom:8px; border-bottom:1px solid var(--line); }
+  .chatlines { min-height:220px; max-height:360px; overflow-y:auto; display:flex; flex-direction:column; padding:6px 2px; }
+  .chatlines .cb { max-width:80%; padding:7px 11px; border-radius:12px; font-size:14px; line-height:1.4; margin-top:6px; word-wrap:break-word; }
+  .chatlines .cb.c { align-self:flex-start; background:#f1f4f8; border-bottom-left-radius:4px; }
+  .chatlines .cb.a { align-self:flex-end; background:#2563eb; color:#fff; border-bottom-right-radius:4px; }
+  .chatlines .ct { font-size:11.5px; color:var(--muted); margin:2px 0 0; } .chatlines .ct.c { align-self:flex-start; } .chatlines .ct.a { align-self:flex-end; }
+  .chatquick { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 8px; } .chatquick button { min-height:34px; font-size:13px; padding:0 12px; }
+  .chatform { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:8px; } .chatform input { min-width:0; }
+  @media (max-width:640px) { .chatwrap { grid-template-columns:1fr; } .chatlist { max-height:180px; } }
   .notice { margin:0 0 10px; padding:10px 14px; border-radius:10px; background:var(--okbg); color:var(--ok); font-weight:600; }
 
   @media (max-width: 1100px) { .kpis, .kpis.six { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
@@ -160,7 +178,7 @@
     .shell { display:block; }
     .side { position:fixed; left:0; right:0; bottom:0; z-index:5; flex-direction:row; padding:6px; gap:2px; overflow-x:auto; border-top:1px solid #2a4570; }
     .side { overflow:hidden; padding:6px 3px; gap:1px; }
-    .side a { flex:1 1 0; min-width:0; flex-direction:column; justify-content:center; gap:3px; font-size:10px; letter-spacing:-.1px; padding:6px 0; border-radius:10px; text-align:center; position:relative; min-height:52px; }
+    .side a { flex:1 1 0; min-width:0; flex-direction:column; justify-content:center; gap:3px; font-size:9.5px; letter-spacing:-.2px; padding:6px 0; border-radius:10px; text-align:center; position:relative; min-height:52px; }
     .side a .t { display:none; } .side a::after { content:attr(data-short); display:block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .side .badge { position:absolute; top:2px; right:calc(50% - 22px); margin:0; }
     .side .shopid { display:none; }
@@ -628,6 +646,16 @@
     ["Bagong PC ito sa server. Hinihintay na tanggapin ito ng owner o technician sa admin page (Mga PC, Tanggapin).", "This is a new PC of the server. Waiting for the owner or technician to accept it on the admin page (PCs, Accept)."],
     ["Hindi na pending ang request na ito (baka nag-expire na).", "This request is no longer pending (it may have expired)."],
     ["Subukan ulit sa ilang segundo.", "Try again in a few seconds."], ["Mag-login ulit.", "Please log in again."],
+    // (v0.9.201) Chat admin on the lock screen and in the timer
+    ["Mag-type ng mensahe", "Type a message"], ["Mensahe sa admin", "Message to the admin"], ["Ipadala", "Send"],
+    ["Sumulat sa admin o bantay. Puwedeng pindutin ang isa sa ibaba.", "Write to the admin or attendant. You can tap one below."],
+    ["Sumulat sa admin o bantay", "Write to the admin or attendant"], ["May bagong sagot", "New answer"], ["Isulat ang mensahe.", "Write the message."],
+    ["Pa-load po", "Please load my account"], ["Pa-extend po", "Please extend my time"], ["Walk-in po", "Walk-in, please"], ["May problema ang PC", "The PC has a problem"],
+    ["Papunta na po", "On my way"], ["Sandali lang po", "Just a moment, please"], ["Sa counter po", "Please come to the counter"],
+    ["Bantay {}", "Attendant {}"], ["Owner", "Owner"],
+    ["Naka-off ang Chat admin sa shop na ito. Tawagin ang bantay.", "Chat admin is off in this shop. Call the attendant."],
+    ["Sandali lang bago magpadala ulit.", "Wait a moment before sending again."],
+    ["Masyadong maraming mensahe ngayong oras. Tawagin ang bantay.", "Too many messages this hour. Call the attendant."],
   ];
 
   // Short pieces inside longer text (times, words): used when no whole sentence matched.
@@ -2024,6 +2052,18 @@
   ["Settings at rates sa cloud: bersyon {}, huling sinuri {}; may binago na hindi pa naipapadala.", "Settings and rates in the cloud: version {}, last checked {}; a change is not sent yet."],
   ["Settings at rates sa cloud: bersyon {}; tugma ang cloud at ang Hub.", "Settings and rates in the cloud: version {}; the cloud and the Hub match."],
   ["Settings at rates sa cloud: bersyon {}; may binago na hindi pa naipapadala.", "Settings and rates in the cloud: version {}; a change is not sent yet."],
+  // (v0.9.201) Chat admin on the admin page and the dashboard
+  ["May bagong chat!", "New chat!"], ["May bagong chat mula sa customer!", "New chat from a customer!"], ["May bagong chat mula sa {} PC!", "New chats from {} PCs!"],
+  ["Naka-on ang Chat admin sa mga PC", "Chat admin is on for the PCs"],
+  ["Ang mga mensahe ng customer mula sa lock screen at timer. Sumasagot din ang owner at bantay mula sa cloud dashboard sa phone. Nasa Log ang bawat mensahe.", "The customers' messages from the lock screen and the timer. The owner and attendants also answer from the cloud dashboard on a phone. Every message is in the Log."],
+  ["Pumili ng PC sa kaliwa.", "Choose a PC on the left."], ["Sagot sa customer", "Answer to the customer"], ["Wala pang chat.", "No chats yet."],
+  ["Ikaw: {}", "You: {}"], ["Isulat ang sagot.", "Write the answer."], ["Wala na ang PC na ito.", "This PC is gone."],
+  ["Buksan ang chat", "Open the chat"], ["💬 May chat mula sa {}.", "💬 A chat from {}."], ["💬 May chat mula sa {} PC (pinakabago: {}).", "💬 Chats from {} PCs (newest: {})."],
+  ["Mga mensahe ng customer mula sa lock screen at timer ng mga PC. Ang sagot mo ay lalabas sa PC sa loob ng ilang segundo.", "The customers' messages from the PCs' lock screen and timer. Your answer shows on the PC within seconds."],
+  ["Hindi mabasa ang chat. I-publish ang bagong database.rules.json sa Firebase (Realtime Database).", "The chat cannot be read. Publish the new database.rules.json in Firebase (Realtime Database)."],
+  ["Sagot: {}", "Answer: {}"], ["Ipinapadala…", "Sending…"], ["Hindi naipadala. I-publish ang bagong database.rules.json sa Firebase.", "Not sent. Publish the new database.rules.json in Firebase."],
+  ["Wala pang chat mula sa mga PC.", "No chats from the PCs yet."], ["✓ Naipadala", "✓ Sent"], ["Chat mula sa {} ({}): {}", "Chat from {} ({}): {}"], ["Chat mula sa {}: {}", "Chat from {}: {}"],
+  ["Sagot sa chat ng {} ({}): {}", "Answer to the chat of {} ({}): {}"], ["Binuksan ang Chat admin sa mga PC", "Chat admin switched on for the PCs"], ["Pinatay ang Chat admin sa mga PC", "Chat admin switched off for the PCs"],
 ];
   if (window.I18N) window.I18N.add(PAIRS);
 })();
@@ -2686,8 +2726,9 @@ function activeCalls() {
 function renderCalls() {
   const bar = $("#callBar"); if (!bar) return;
   const calls = activeCalls().filter((c) => !(talk && talk.c.id === c.id));
-  bar.classList.toggle("hidden", !calls.length && !talk && !callErr);
-  if (!calls.length) { clearInterval(callBeep); callBeep = null; }
+  const chats = activeChats();                                                         // (v0.9.201) Chat admin
+  bar.classList.toggle("hidden", !calls.length && !talk && !callErr && !chats.length);
+  if (!calls.length && !chats.some((c) => !c.muted)) { clearInterval(callBeep); callBeep = null; }
   const locked = !audioCtx || audioCtx.state !== "running";
   const rows = [];
   if (talk) {
@@ -2700,10 +2741,104 @@ function renderCalls() {
     if (c.voice && !talk) { const say = el("button", { type: "button", class: "callTalk" }, "Sagutin (boses)"); say.onclick = () => answerCall(c); kids.push(say); }
     rows.push(el("div", { class: "row", "data-call": c.id }, ...kids, ack));
   }
+  if (chats.length) {
+    const n = chats.reduce((a, c) => a + c.n, 0), newest = chats.reduce((a, c) => (c.at > a.at ? c : a));
+    const openB = el("button", { type: "button", class: "chatOpen" }, "Buksan ang chat"); openB.onclick = () => { location.hash = "#/chat"; };
+    const kids = [el("span", {}, `💬 ${n === 1 ? `May chat mula sa ${newest.pc}.` : `May chat mula sa ${n} PC (pinakabago: ${newest.pc}).`}`), openB];
+    if (chats.some((c) => !c.muted)) { const mute = el("button", { type: "button", class: "chatMute" }, "Patahimikin"); mute.onclick = () => { chatMutedAt = Math.max(...chats.map((c) => c.at)); renderCalls(); }; kids.push(mute); }
+    rows.push(el("div", { class: "row chat" }, ...kids));
+  }
   bar.replaceChildren(...rows,
-    ...(calls.length && locked ? [el("small", {}, "Pindutin kahit saan sa pahina para tumunog.")] : []), ...(callErr ? [el("small", {}, callErr)] : []));
-  if (calls.length && !callBeep) { beepOnce(); callBeep = setInterval(beepOnce, 2500); }
+    ...((calls.length || chats.length) && locked ? [el("small", {}, "Pindutin kahit saan sa pahina para tumunog.")] : []), ...(callErr ? [el("small", {}, callErr)] : []));
+  if ((calls.length || chats.some((c) => !c.muted)) && !callBeep) { beepOnce(); callBeep = setInterval(beepOnce, 2500); }
+  const badge = $("#chatBadge"), w = chatWaiting();
+  if (badge && !w) badge.remove();
+  if (section === "chat" && idToken && Date.now() - chatLoadedAt > 3500) loadChat().catch(() => {});
   if (callErr && !calls.length && !talk && !errTimer) errTimer = setTimeout(() => { errTimer = null; callErr = ""; renderCalls(); }, 8000);   // a message without a call fades by itself
+}
+// ---- (v0.9.201) Chat admin: a customer writes from the lock screen or the timer. The Hub says on its "I am alive" signal how many PCs
+// wait (chat {n, at, pc}): a blue bar here and a beep, until someone answers or presses Patahimikin. The conversations are small notes
+// in the free Realtime Database (chat/<owner>/<hub>/<pc>), read only while the Chat page is open; an answer is a note to the Hub
+// (chatin/<owner>/<hub>/<id>), which shows it on the PC within seconds.
+let chatMutedAt = 0, chatData = [], chatSel = "", chatLoadedAt = 0, chatDraft = "", chatSending = null;
+function activeChats() {
+  const out = [];
+  for (const [hub, a] of Object.entries(alive)) {
+    const c = a && a.chat;
+    if (c && c.n > 0 && Date.now() - c.at < 30 * 60000) out.push({ hub, ...c, muted: c.at <= chatMutedAt });
+  }
+  return out;
+}
+const chatWaiting = () => activeChats().reduce((a, c) => a + c.n, 0);
+const chatLines = (m) => (Array.isArray(m) ? m : Object.keys(m || {}).sort((a, b) => a - b).map((k) => m[k])).filter(Boolean);
+async function loadChat() {
+  chatLoadedAt = Date.now();
+  const r = await fetch(`${RTDB}/chat/${uid}.json?auth=${encodeURIComponent(idToken)}`);
+  if (!r.ok) throw new Error("chat");
+  const all = (await r.json()) || {}, out = [];
+  for (const [hub, pcs] of Object.entries(all)) for (const [i, t] of Object.entries(pcs || {})) if (t && t.m) out.push({ hub, i, pc: t.pc, u: t.u || "", n: !!t.n, at: t.at || 0, m: chatLines(t.m) });
+  out.sort((a, b) => (b.n - a.n) || (b.at - a.at));
+  chatData = out;
+  drawChat();
+}
+function chatBranch() {                                    // only the PCs of the branch chosen at the top (all of them under "Lahat ng branch")
+  if (current === "all") return chatData;
+  const s = shops.find((x) => x.shopId === current), ids = new Set(((s && s.members) || [s]).filter(Boolean).map((m) => m.shopId));
+  return chatData.filter((t) => ids.has(t.hub));
+}
+function chatPage() {
+  if (Date.now() - chatLoadedAt > 3000) loadChat().catch(() => { const a = $("#chatArea"); if (a) a.replaceChildren(el("p", { class: "empty" }, "Hindi mabasa ang chat. I-publish ang bagong database.rules.json sa Firebase (Realtime Database).")); });
+  return el("div", { class: "page" }, el("section", { class: "block" }, el("h2", {}, "Chat admin"),
+    el("p", { class: "m", style: "margin:-4px 0 12px;color:var(--muted)" }, "Mga mensahe ng customer mula sa lock screen at timer ng mga PC. Ang sagot mo ay lalabas sa PC sa loob ng ilang segundo."),
+    el("div", { id: "chatArea" }, ...chatBody())));
+}
+function chatSend(t, text) {
+  text = (text || "").trim();
+  if (!text) return;
+  chatSending = { i: t.i, t: text };
+  fetch(`${RTDB}/chatin/${uid}/${t.hub}/${rid(9)}.json?auth=${encodeURIComponent(idToken)}`, { method: "PUT", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pc: t.i, t: text, at: { ".sv": "timestamp" } }) })
+    .then((r) => { if (!r.ok) throw new Error("denied"); chatDraft = ""; setTimeout(() => loadChat().catch(() => {}), 4500); })
+    .catch(() => { chatSending = { i: t.i, err: "Hindi naipadala. I-publish ang bagong database.rules.json sa Firebase." }; })
+    .finally(drawChat);
+}
+function chatSeen(t) {
+  t.n = false;
+  fetch(`${RTDB}/chatin/${uid}/${t.hub}/${rid(9)}.json?auth=${encodeURIComponent(idToken)}`, { method: "PUT", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pc: t.i, seen: true, at: { ".sv": "timestamp" } }) }).catch(() => {});
+}
+function chatBody() {
+  const list = chatBranch();
+  if (!list.length) return [el("p", { class: "empty" }, chatLoadedAt ? "Wala pang chat." : "Kinukuha…")];
+  if (!list.some((t) => t.hub + t.i === chatSel)) chatSel = list[0].hub + list[0].i;
+  const sel = list.find((t) => t.hub + t.i === chatSel);
+  if (sel.n) chatSeen(sel);
+  const items = list.map((t) => {
+    const last = t.m[t.m.length - 1] || { t: "" };
+    const b = el("button", { type: "button", class: "chatitem" + (t === sel ? " on" : "") + (t.n ? " unread" : ""), "data-pc": t.i },
+      el("b", {}, t.pc + (t.u ? ` · ${t.u}` : "")), el("span", {}, (last.f === "a" ? "Sagot: " : "") + last.t));
+    b.onclick = () => { chatSel = t.hub + t.i; chatSending = null; drawChat(); };
+    return b;
+  });
+  const lines = el("div", { class: "chatlines", id: "chatLines" });
+  for (const m of sel.m) lines.append(el("div", { class: "cb " + m.f }, m.t), el("p", { class: "ct " + m.f }, (m.f === "a" ? m.by || "Admin" : sel.u || "Customer") + " · " + new Date(m.at).toLocaleTimeString(LOC(), { hour: "numeric", minute: "2-digit" })));
+  const pend = chatSending && chatSending.i === sel.i ? chatSending : null;
+  if (pend && pend.t && !sel.m.some((m) => m.f === "a" && m.t === pend.t)) lines.append(el("div", { class: "cb a", style: "opacity:.6" }, pend.t), el("p", { class: "ct a" }, "Ipinapadala…"));
+  const input = el("input", { id: "chatText", maxlength: "200", placeholder: "Sagot sa customer", "aria-label": "Sagot sa customer" });
+  input.value = chatDraft; input.oninput = () => { chatDraft = input.value; };
+  const form = el("form", { class: "chatform", autocomplete: "off" }, input, el("button", { type: "submit", class: "btn-ok" }, "Ipadala"));
+  form.onsubmit = (e) => { e.preventDefault(); chatSend(sel, input.value); };
+  const quick = el("div", { class: "chatquick" }, ...["Papunta na po", "Sandali lang po", "Sa counter po"].map((q) => { const b = el("button", { type: "button" }, q); b.onclick = () => chatSend(sel, q); return b; }));
+  setTimeout(() => { const l = $("#chatLines"); if (l) l.scrollTop = l.scrollHeight; }, 0);
+  return [el("div", { class: "chatwrap" }, el("div", { class: "chatlist", role: "list" }, ...items),
+    el("div", { class: "chatconv" }, el("div", { class: "chathead" }, sel.pc + (sel.u ? ` · ${sel.u}` : "")), lines, quick, form,
+      ...(pend && pend.err ? [el("p", { class: "m", style: "color:var(--bad);margin:6px 0 0" }, pend.err)] : [])))];
+}
+function drawChat() {
+  const area = $("#chatArea"); if (!area) return;
+  const focused = document.activeElement && document.activeElement.id === "chatText";
+  area.replaceChildren(...chatBody());
+  if (focused) { const i = $("#chatText"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
 }
 async function ackCall(c) {
   try {
@@ -3732,8 +3867,36 @@ async function bLoad() {
 const bParts = () => Object.entries((B.data && B.data.h) || {}).map(([hub, v]) => ({ hub, ...v }));
 const bCan = (...k) => { const p = (B.data && B.data.me && B.data.me.p) || []; return k.some((x) => p.includes(x)); };
 function bNav() {
-  const items = [["req", "Request"], ...(bCan("players_view", "cash_load", "deduct_load", "create_player") ? [["acc", "Account"]] : []), ["pcs", "Mga PC"]];
-  $("#bNav").replaceChildren(...items.map(([k, t]) => { const a = el("a", { href: "#", ...(B.view === k ? { "aria-current": "page" } : {}) }, t); a.onclick = (e) => { e.preventDefault(); B.view = k; bDraw(); }; return a; }));
+  const chats = bChats(), waiting = chats.filter((t) => t.n).length;
+  const items = [["req", "Request"], ...(chats.length || bParts().some((p) => p.chat) ? [["chat", "Chat"]] : []), ...(bCan("players_view", "cash_load", "deduct_load", "create_player") ? [["acc", "Account"]] : []), ["pcs", "Mga PC"]];
+  $("#bNav").replaceChildren(...items.map(([k, t]) => { const a = el("a", { href: "#", ...(B.view === k ? { "aria-current": "page" } : {}) }, t, k === "chat" && waiting ? el("span", { class: "badge", style: "margin-left:6px" }, waiting) : ""); a.onclick = (e) => { e.preventDefault(); B.view = k; bDraw(); }; return a; }));
+}
+// (v0.9.201) Chat admin on the attendant's phone: every attendant sees the customers' messages and answers (through the PC, like the other actions)
+const bChats = () => bParts().flatMap((p) => (p.chat || []).map((t) => ({ ...t, hub: t.hub || p.hub, m: chatLines(t.m) })));
+let bChatKey = "", bChatBeep = 0;
+function bChatAlarm() {
+  const waiting = bChats().filter((t) => t.n), key = waiting.map((t) => t.hub + t.i + ":" + ((t.m[t.m.length - 1] || {}).at || 0)).join(",");
+  if (key && key !== bChatKey && B.view !== "chat") { beepOnce(); clearInterval(bChatBeep); bChatBeep = setInterval(() => { if (!B || B.view === "chat" || !bChats().some((t) => t.n)) { clearInterval(bChatBeep); bChatBeep = 0; return; } beepOnce(); }, 7000); }
+  bChatKey = key;
+}
+function bChat() {
+  const list = bChats().sort((a, b) => (b.n - a.n) || (((b.m[b.m.length - 1] || {}).at || 0) - ((a.m[a.m.length - 1] || {}).at || 0)));
+  if (!list.length) return [el("section", { class: "bcard" }, el("h2", {}, "Chat"), el("p", { class: "empty", style: "margin:0" }, "Wala pang chat mula sa mga PC."))];
+  if (!list.some((t) => t.hub + t.i === B.chatSel)) B.chatSel = list[0].hub + list[0].i;
+  const sel = list.find((t) => t.hub + t.i === B.chatSel);
+  if (sel.n && !B.busy["cs" + sel.i]) { B.busy["cs" + sel.i] = 1; bSend({ k: "chat", hub: sel.hub, pc: sel.i, r: "" }).catch(() => {}).finally(() => setTimeout(() => { if (B) delete B.busy["cs" + sel.i]; }, 8000)); }
+  const pick = el("select", { id: "bChatPick", "aria-label": "PC" }, ...list.map((t) => el("option", { value: t.hub + t.i }, `${t.n ? "● " : ""}${t.pc}${t.u ? " · " + t.u : ""}`)));
+  pick.value = B.chatSel; pick.onchange = () => { B.chatSel = pick.value; bDraw(); };
+  const lines = el("div", { class: "chatlines", id: "bChatLines" });
+  for (const m of sel.m) lines.append(el("div", { class: "cb " + m.f }, m.t), el("p", { class: "ct " + m.f }, (m.f === "a" ? m.by || "Admin" : sel.u || "Customer") + " · " + new Date(m.at).toLocaleTimeString(LOC(), { hour: "numeric", minute: "2-digit" })));
+  const input = el("input", { id: "bChatText", maxlength: "200", placeholder: "Sagot sa customer", "aria-label": "Sagot sa customer" });
+  input.value = B.chatDraft || ""; input.oninput = () => { B.chatDraft = input.value; };
+  const send = (text) => { text = (text || "").trim(); if (!text) return; B.chatDraft = ""; bDo("chat" + sel.i, { k: "chat", hub: sel.hub, pc: sel.i, r: text }, "✓ Naipadala"); };
+  const form = el("form", { class: "chatform", autocomplete: "off" }, input, el("button", { type: "submit", class: "btn-ok" }, "Ipadala"));
+  form.onsubmit = (e) => { e.preventDefault(); send(input.value); };
+  const quick = el("div", { class: "chatquick" }, ...["Papunta na po", "Sandali lang po", "Sa counter po"].map((q) => { const b = el("button", { type: "button" }, q); b.onclick = () => send(q); return b; }));
+  setTimeout(() => { const l = $("#bChatLines"); if (l) l.scrollTop = l.scrollHeight; }, 0);
+  return [el("section", { class: "bcard" }, el("h2", {}, "Chat"), pick, lines, B.busy["chat" + sel.i] ? el("p", { class: "m", style: "margin:0;font-weight:600" }, B.busy["chat" + sel.i]) : "", quick, form)];
 }
 async function bDo(key, body, okText) {
   if (B.busy[key]) return;
@@ -3757,7 +3920,14 @@ function bButtons(key, list) {
 function bDraw() {
   if (!B || !B.data) return;
   bNav();
+  bChatAlarm();
   const parts = bParts(), view = $("#bView");
+  if (B.view === "chat") {
+    const focused = document.activeElement && document.activeElement.id === "bChatText";
+    view.replaceChildren(...bChat());
+    if (focused) { const i = $("#bChatText"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+    return;
+  }
   if (B.view === "acc") return view.replaceChildren(...bAccounts(parts));
   if (B.view === "pcs") {
     const pcs = parts.flatMap((p) => p.pc || []).sort((a, b) => String(a.n).localeCompare(String(b.n), undefined, { numeric: true }));
@@ -3959,6 +4129,7 @@ async function searchAccounts(shopId, prefix) {
 const SECTIONS = [
   ["dashboard", "Dashboard", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'],
   ["requests", "Mga request", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l3-8h10l3 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg>'],
+  ["chat", "Chat", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'],
   ["accounts", "Mga account", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.3 4 2.3 4 4.8"/></svg>'],
   ["pcs", "Mga PC", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>'],
   ["voucher", "Voucher", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>'],
@@ -3967,7 +4138,7 @@ const SECTIONS = [
   ["log", "Log", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>'],
   ["settings", "Settings", '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>'],
 ];
-const SHORT = { dashboard: "Home", requests: "Request", accounts: "Account", pcs: "PC", voucher: "Voucher" };
+const SHORT = { dashboard: "Home", requests: "Request", chat: "Chat", accounts: "Account", pcs: "PC", voucher: "Voucher" };
 let section = "dashboard";
 function sectionFromHash() { const k = (location.hash.match(/^#\/(\w+)/) || [])[1]; return SECTIONS.some((s) => s[0] === k) ? k : "dashboard"; }
 function drawSide() {
@@ -3979,6 +4150,7 @@ function drawSide() {
     a.insertAdjacentHTML("afterbegin", icon);
     if (key === section) a.setAttribute("aria-current", "page");
     if (key === "requests" && waiting) a.append(el("span", { class: "badge" }, waiting));
+    if (key === "chat" && chatWaiting()) a.append(el("span", { class: "badge", id: "chatBadge" }, chatWaiting()));
     side.append(a);
   }
   // The Shop ID (small, at the bottom of the menu): what is typed in the installer of a new PC of this shop.
@@ -4044,7 +4216,7 @@ function draw() {
   if (shops.length > 1) { mk("all", "Lahat ng branch"); for (const s of shops) mk(s.shopId, s.shopName); }
   section = sectionFromHash();
   drawSide();
-  const page = section === "requests" ? stacked(requestsBlock) : section === "accounts" ? stacked(accountsBlock) : section === "pcs" ? stacked(pcsPage)
+  const page = section === "chat" ? chatPage() : section === "requests" ? stacked(requestsBlock) : section === "accounts" ? stacked(accountsBlock) : section === "pcs" ? stacked(pcsPage)
     : section === "voucher" ? stacked(voucherBlock) : section === "log" ? stacked(logBlock) : section === "settings" ? stacked(settingsBlock)
     : section === "top" ? stacked(topBlock) : section === "sales" ? salesView() : current === "all" ? allShops() : oneShop(shops.find((s) => s.shopId === current));
   $("#view").replaceChildren(page);
